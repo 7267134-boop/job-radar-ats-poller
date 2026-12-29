@@ -124,10 +124,11 @@ HARD_NON_TECH_RE = re.compile(
     r"office[\s\-]*(?:manager|operations)|administrative|receptionist|"
     r"copywriter|social[\s\-]*media|graphic[\s\-]*design|marketing|"
     r"sales[\s\-]*(?:representative|ops|engineer|intern)|account[\s\-]*executive|sdr|bdr|"
-    r"founder[\s\-]*associate|unpaid|cnc[\s\-]*operator|"
+    r"founder[\s\-]*associate|unpaid|cnc[\s\-]*operator|fp&a|"
     r"industrial[\s\-]*waste|mechanical\s+team|physical[\s\-]*security|"
     r"מכירות|גיוס|מגייס(?:ת)?|משאבי\s+אנוש|הנהלת\s+חשבונות|שיווק|"
-    r"מזכיר(?:ה)?|מנהל(?:ת)?\s+משרד|עורך\s+דין|כרסם|חרט|דייל(?:ים|ות)?"
+    r"מזכיר(?:ה)?|מנהל(?:ת)?\s+משרד|עורך\s+דין|כרסם|חרט|דייל(?:ים|ות)?|"
+    r"מנועי\s+בוכנה|תעשיי?ה\s+וניהול"
     r")(?=$|[\s\-_/|)\],.:])",
     re.IGNORECASE,
 )
@@ -303,8 +304,14 @@ class RateLimitedHttpClient:
             self._local.session = s
         return self._local.session
 
-    def _throttle(self, url: str, override_delay: float | None = None, jitter: float = 0.0) -> None:
+    def _throttle_bucket(self, url: str) -> str:
         host = (urllib.parse.urlparse(url).hostname or "").lower()
+        if host.endswith(".myworkdayjobs.com") or host == "myworkdayjobs.com":
+            return "myworkdayjobs.com"
+        return host
+
+    def _throttle(self, url: str, override_delay: float | None = None, jitter: float = 0.0) -> None:
+        host = self._throttle_bucket(url)
         delay = override_delay if override_delay is not None else self.min_host_interval
         if jitter > 0:
             delay += random.uniform(0.0, jitter)
@@ -850,7 +857,11 @@ def poll_workday_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) -> 
                 "offset": offset,
                 "searchText": entry.get("search", "Israel"),
             }
-            data = client.post_json(url, payload, host_delay=0.35).json()
+            headers = {
+                "Origin": f"https://{entry['host']}",
+                "Referer": f"https://{entry['host']}/en-US/{entry['site']}",
+            }
+            data = client.post_json(url, payload, headers=headers, host_delay=1.5, jitter=0.6).json()
             if offset == 0:
                 cached_total = int(data.get("total") or 0)
             postings = data.get("jobPostings") or []

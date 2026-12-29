@@ -476,6 +476,28 @@ class TestIndependentAuditFixes(unittest.TestCase):
         with self.assertRaises(ValueError):
             ats.validate_webhook_url("https://0.0.0.0/api/ingest")
 
+    def test_workday_shared_throttle_bucket_and_extra_non_tech_filters(self):
+        c = ats.RateLimitedHttpClient()
+        self.assertEqual(
+            c._throttle_bucket("https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/site/jobs"),
+            "myworkdayjobs.com",
+        )
+        self.assertEqual(
+            c._throttle_bucket("https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/jobs"),
+            "myworkdayjobs.com",
+        )
+        self.assertEqual(
+            c._throttle_bucket("https://boards-api.greenhouse.io/v1/boards/wiz/jobs"),
+            "boards-api.greenhouse.io",
+        )
+        for bad_title in (
+            "Junior FP&A Analyst",
+            "מהנדס/ת מנועי בוכנה",
+            "מהנדס תעשיה וניהול",
+        ):
+            ok, _, _ = ats.is_target_job(bad_title, "Tel Aviv, Israel", "il_tech", "0-2 years")
+            self.assertFalse(ok, f"Should reject non-tech title: {bad_title}")
+
     def test_shabbat_guard_url_and_state_machine(self):
         from zoneinfo import ZoneInfo
         il_tz = ZoneInfo("Asia/Jerusalem")

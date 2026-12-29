@@ -41,3 +41,18 @@
 ## חלק 4: סנכרון חשבונות Muse-2 / Muse-3 / Muse-4
 - ודא שחשבונות Muse קוראים רק את **Doc 08** כמקור האמת היחיד (המסמך המתנגש `12_GEMINI_TASKS_MASTER_DATA_TAXONOMY_AND_ENRICHMENT_PROTOCOL_v14.1` סומן כ-DEPRECATED).
 - לאחר שסבב הלוגואים v14.2 ימשיך (כשהמכסה תתחדש), השלם את שאר 150 החברות המוכנות לייצור.
+
+---
+
+## חלק 5: עדכון v16.1 (2026-12-29) — הפרדת מקורות API מול משימות ג'מיני מתוזמנות
+לאחר פריסה חיה ומאומתת של **v16.1** (`poll_ats_v2.py`, `poll_drushim.py`, `poll_il_boards.py`, `shabbat_guard.py` עם `&maj=on&i=on`, ו-Cloudflare Worker `16.1.0-d1-edge-opt` עם הזדהות דו-סודית `INGEST_KEY` + `INGEST_TOKEN` ואותות webhook אל `/api/ingest` ו-`/api/poller/diff`), נקבעה החלוקה המעודכנת:
+
+### מקורות שעוברים למשימות ג'מיני מתוזמנות (`7267133@gmail.com`) במקום API לא-תקין/חסום
+1. **Workday CXS (6 חברות — `HTTP 429` מ-IP משותף של GitHub Actions Azure גם לאחר serialization `1.5s+jitter` ו-`Origin`/`Referer`):** `NVIDIA`, `Applied Materials`, `KLA`, `Cisco`, `Intel`, `Marvell`.
+2. **חברות Greenhouse לשעבר ללא API ציבורי פתוח (`HTTP 404`):** `Guesty`, `Papaya Global`, `Tipalti`, `SentinelOne`, `Cellebrite`. *(הערה: `Redis` ו-`monday.com` הועברו ל-Ashby, ו-`WalkMe` הועברה ל-Lever — ונשארו באוטומציית GitHub Actions).*
+3. **לוחות ישראליים / ממשלתי חסומים ב-WAF (`HTTP 403`), SPA או Timeout מול HTTP ישיר:** `SQLink`, `MalamTeam`, `Jobify360` (`403` מ-GitHub Actions), `DIGIJOB` (`govextra.gov.il` — SPA), `Ness Tech` (`Timeout`).
+4. **ערוצי טלגרם ללא פיד ציבורי פתוח (`0` הודעות ב-`t.me/s/`):** `jobsincyber`, `juniorjobseekersacademy` (הוסרו מהפולר האוטומטי).
+
+### מה נשאר 100% אוטומטי ב-GitHub Actions → Cloudflare Worker (`16.1.0-d1-edge-opt`)
+- `44` Greenhouse, `21` Ashby, `3` Lever, `8` Comeet (עם טוקני API ציבוריים חיים שחולצו ואומתו), `8` SmartRecruiters, `2` Workable, `2` Teamtailor, `Amazon Israel`, `2` Getro VC Sitemaps, `9` ערוצי טלגרם פעילים, `10` RSS/Public APIs (כולל `Secret Tel Aviv RSS` המתוקן), `Drushim IL` (`__NEXT_DATA__`), `Ethosia` (`/content/`) ו-`Matrix` (`/משרה/`).
+- בכל המשימות המתוזמנות של ג'מיני נשמרים כללי הברזל: אפס עלות, הקפאת שבת ויום טוב 100% (לוד `294421`, Fail-Closed), Zero-Deletion, ואיסור גישה למשאבים האסורים (`AllJobs`/`Goozali`/`Indeed`/`Glassdoor` HTML, `misrotech.com`, `JobRadar_CV_Vault`, `JobRadar_Private_CV_Queue`).

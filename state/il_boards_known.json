@@ -8,7 +8,7 @@
     "bucket": "IL",
     "url": "https://ethosia.co.il/content/junior-product-testing-practical-engineer/",
     "updated_at": "2026-04-19T13:15:07+00:00",
-    "last_seen_utc": "2026-12-29T21:02:30.140574+00:00",
+    "last_seen_utc": "2026-12-29T21:08:35.386126+00:00",
     "first_seen_utc": "2026-12-29T21:02:30.140574+00:00"
   },
   "49780b30902dbd5a": {
@@ -20,7 +20,7 @@
     "bucket": "IL",
     "url": "https://ethosia.co.il/content/%2a-it-help-desk/",
     "updated_at": "2026-06-14T12:46:03+00:00",
-    "last_seen_utc": "2026-12-29T21:02:30.140574+00:00",
+    "last_seen_utc": "2026-12-29T21:08:35.386126+00:00",
     "first_seen_utc": "2026-12-29T21:02:30.140574+00:00"
   },
   "51a4b2926e3aa2cf": {
@@ -32,7 +32,7 @@
     "bucket": "IL",
     "url": "https://ethosia.co.il/content/helpdesk-%d7%a0%d7%a6%d7%99%d7%92-%d7%aa%d7%9e%d7%99%d7%9b%d7%94-%d7%98%d7%9b%d7%a0%d7%99%d7%aa/",
     "updated_at": "2026-07-09T11:44:36+00:00",
-    "last_seen_utc": "2026-12-29T21:02:30.140574+00:00",
+    "last_seen_utc": "2026-12-29T21:08:35.386126+00:00",
     "first_seen_utc": "2026-12-29T21:02:30.140574+00:00"
   },
   "f601b5c49b76c1d7": {
@@ -44,7 +44,7 @@
     "bucket": "IL",
     "url": "https://ethosia.co.il/content/junior-image-processing-algorithm-and-architecture-engineer/",
     "updated_at": "2026-08-04T13:06:54+00:00",
-    "last_seen_utc": "2026-12-29T21:02:30.140574+00:00",
+    "last_seen_utc": "2026-12-29T21:08:35.386126+00:00",
     "first_seen_utc": "2026-12-29T21:02:30.140574+00:00"
   },
   "8acef00744090f4b": {
@@ -56,19 +56,7 @@
     "bucket": "IL",
     "url": "https://ethosia.co.il/content/junior-vlsi-verification-engineer/",
     "updated_at": "2026-10-25T13:53:01+00:00",
-    "last_seen_utc": "2026-12-29T21:02:30.140574+00:00",
-    "first_seen_utc": "2026-12-29T21:02:30.140574+00:00"
-  },
-  "ed9b7b53ad42e607": {
-    "id": "ed9b7b53ad42e607",
-    "source": "Matrix Careers",
-    "company": "Matrix Careers",
-    "title": "לחברת הבת AVIV- מהנדס תעשיה וניהול עם התמחות באו”ש",
-    "location": "Israel",
-    "bucket": "IL",
-    "url": "https://www.matrix.co.il/jobs/משרה/%d7%9c%d7%97%d7%91%d7%a8%d7%aa-%d7%94%d7%91%d7%aa-aviv-%d7%9e%d7%94%d7%a0%d7%93%d7%a1-%d7%aa%d7%a2%d7%a9%d7%99%d7%94-%d7%95%d7%a0%d7%99%d7%94%d7%95%d7%9c-%d7%a2%d7%9d-%d7%94%d7%aa%d7%9e%d7%97%d7/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:02:30.140574+00:00",
+    "last_seen_utc": "2026-12-29T21:08:35.386126+00:00",
     "first_seen_utc": "2026-12-29T21:02:30.140574+00:00"
   }
 }

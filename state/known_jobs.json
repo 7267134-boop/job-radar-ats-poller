@@ -9,7 +9,7 @@
     "match_reason": "stage1_title",
     "url": "https://salt.security/job-board?gh_jid=5323330007",
     "updated_at": "2026-12-15T06:17:03-05:00",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "ead406eed9f42621": {
@@ -22,7 +22,7 @@
     "match_reason": "stage1_title",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/8456286",
     "updated_at": "2026-12-18T08:07:35-05:00",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "29536844879b6b5d": {
@@ -35,7 +35,7 @@
     "match_reason": "stage1_title",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/5370815",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "872f438f3794f53d": {
@@ -48,7 +48,7 @@
     "match_reason": "stage1_title",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "e97b19d9bb241bc2": {
@@ -61,7 +61,7 @@
     "match_reason": "stage2_body",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/5150422",
     "updated_at": "2026-11-16T07:02:49-05:00",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "f9d45da7684a8b9a": {
@@ -75,7 +75,7 @@
     "match_reason": "stage2_body",
     "url": "https://jobs.ashbyhq.com/monday.com/23ffcb8e-5ca5-48f5-8cb4-6a21baf27c66",
     "updated_at": "2026-10-21T13:18:50.258+00:00",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "ab55218a21a8973c": {
@@ -88,229 +88,8 @@
     "match_reason": "stage1_title",
     "url": "https://www.comeet.com/jobs/vastdata/43.001/graduate-qa-automation-engineer/8F.946",
     "updated_at": "2026-09-16T11:49:55Z",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
-  },
-  "e0bf0d0c46fa8c93": {
-    "id": "e0bf0d0c46fa8c93",
-    "source": "smartrecruiters",
-    "company": "Wix",
-    "title": "IT Support Engineer",
-    "location": "Tel Aviv, il",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://jobs.smartrecruiters.com/Wix2/744000169041128",
-    "updated_at": "2026-12-27T09:19:46.340Z",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
-  },
-  "ed70c911f1c600b1": {
-    "id": "ed70c911f1c600b1",
-    "source": "getro_vc_sitemap",
-    "company": "TLV Partners",
-    "title": "103294498 It Support Specialist",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://jobs.tlv.partners/companies/aidoc/jobs/103294498-it-support-specialist",
-    "updated_at": "2026-12-17T08:28:48-05:00",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
-  },
-  "93f3383225c9c6e0": {
-    "id": "93f3383225c9c6e0",
-    "source": "getro_vc_sitemap",
-    "company": "TLV Partners",
-    "title": "99251352 Software Engineering Intern Summer 2026",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://jobs.tlv.partners/companies/spacial/jobs/99251352-software-engineering-intern-summer-2026",
-    "updated_at": "2026-11-07T06:41:31-05:00",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
-  },
-  "4547768a2f8dc260": {
-    "id": "4547768a2f8dc260",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‏ 📬 משרות ג׳וניור - 4 משרות חדשות ‏א. ‎ Junior Technical Solution Engineer ‎ ‏ 🏢 ‎ WalkMe ‎ · ‏ 📍 תל אביב-יפו ‏ב. ‎ Junior Manual QA Enginee",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://goozali.com/he/jobs/72f72f80-c5be-44a6-8ab5-ddcd354fea21",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "67d867ed5a5845f0": {
-    "id": "67d867ed5a5845f0",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 Planner Junior ‎ 🏢 Rafael · ‎ 📍 Kiryat Bialik · ‎ 🧑 No experience required ‎ 🔹 תמיכה טכנית ‎ 🏢 StoreNext ",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://career.rafael.co.il/job/14283/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "2f27503411f6dd84": {
-    "id": "2f27503411f6dd84",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 8 new roles ‎ 🔹 סטודנט.ית תפ\"י ‎ 🏢 Rafael · ‎ 📍 Kiryat Bialik ‎ 🔹 סטודנט.ית להנדסת RAMS ‎ 🏢 Elbit Systems · ‎ 📍 Holon ‎ 🔹",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://career.rafael.co.il/job/14300/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "615a43af808b43ed": {
-    "id": "615a43af808b43ed",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 10 new roles ‎ 🔹 Junior AI Builder ‎ 🏢 NoTraffic · ‎ 📍 Tel Aviv-Yafo · ‎ 🧑 No experience required ‎ 🔹 R&D Integration Eng",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://www.notraffic.com/careers/co/rd/F1.77F/junior-ai-builder/all/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "2b0ed71ee5b3420c": {
-    "id": "2b0ed71ee5b3420c",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 7 new roles ‎ 🔹 Software QA Engineer ‎ 🏢 Insightec · ‎ 📍 Tirat Carmel · ‎ 🧑 No experience required ‎ 🔹 V&I Student ‎ 🏢 Va",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://insightec.com/careers/co/israel-haifa/72.775/software-qa-engineer/all/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "5f10b6b541fe9c3b": {
-    "id": "5f10b6b541fe9c3b",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 3 new roles ‎ 🔹 Digital Design Verification Engineer ‎ 🏢 Altera · ‎ 📍 Jerusalem · ‎ 🧑 No experience required ‎ 🔹 R&D Stud",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://altera.wd1.myworkdayjobs.com/en-GB/Altera/job/Jerusalem-Israel/Digital-Design-Verification-Engineer_R03462",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "c6e7e34205547c47": {
-    "id": "c6e7e34205547c47",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 7 new roles ‎ 🔹 Yield Data Analysis Engineer ‎ 🏢 Intel · ‎ 📍 Kiryat Gat · ‎ 🧑 No experience required ‎ 🔹 BackEnd Engineer",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://intel.wd1.myworkdayjobs.com/en-GB/External/job/Israel-Kiryat-Gat/Yield-Data-Analysis-Engineer_JR0290319-1",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "280127f7b08f7263": {
-    "id": "280127f7b08f7263",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 סטודנט/ית לאדמיניסטרציה ‎ 🏢 IAI · ‎ 📍 Ashdod ‎ 🔹 מפתח/ת Junior Data Engineer & AI ‎ 🏢 Elad Systems · ‎ 📍 ",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://jobs.iai.co.il/job/76043177",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "8a01dc9bff0b897d": {
-    "id": "8a01dc9bff0b897d",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 כלכלן/ית ג’וניור/ית- כפר סבא ‎ 🏢 Matrix · ‎ 🧑 No experience required ‎ 🔹 Quality Engineering Student ‎ 🏢 ",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://www.matrix.co.il/jobs/%D7%9E%D7%A9%D7%A8%D7%94/%D7%9B%D7%9C%D7%9B%D7%9C%D7%9F%D7%99%D7%AA-%D7%92%D7%95%D7%A0%D7%99%D7%95%D7%A8%D7%99%D7%AA-%D7%9B%D7%A4%D7%A8-%D7%A1%D7%91%D7%90/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "6558c6c2547218ca": {
-    "id": "6558c6c2547218ca",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 Junior – Junior Cyber Security Specialist ‎ 🏢 Elad Systems · ‎ 📍 Jerusalem · ‎ 🧑 No experience required ‎",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://careers.eladsoft.com/jobs/1008808/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "8abd13e219fdb13c": {
-    "id": "8abd13e219fdb13c",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 Data Science INTERN ‎ 🏢 Microsoft · ‎ 📍 Tel Aviv-Yafo ‎ 🔹 Associate Software Development Engineer Intern ",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://www.linkedin.com/jobs/view/4486883716/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "5b590ae542d29911": {
-    "id": "5b590ae542d29911",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 2 new roles ‎ 🔹 Machine Learning Student, (MSc Students) ‎ 🏢 Edwards Lifesciences · ‎ 📍 Caesarea ‎ 🔹 Finance Operations a",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://www.linkedin.com/jobs/view/4504743512/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "9d40d5d6096e0f77": {
-    "id": "9d40d5d6096e0f77",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 8 new roles ‎ 🔹 בוגר/ת תואר ראשון בהנדסת חשמל- עבודה באזור הדרום ‎ 🏢 Unitask Group · ‎ 📍 Southern District ‎ 🔹 Technical ",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://www.unitask-inc.com/jb-1387/",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "95f879d723663eed": {
-    "id": "95f879d723663eed",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 Full Stack Developer (C# / .NET /React) ‎ 🏢 Galooli · ‎ 📍 Tel Aviv-Yafo · ‎ 🧑 No experience required ‎ 🔹 ",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://galooli.com/careers/#opening-full-stack-developer-c-net-react",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T18:00:41.758041+00:00"
   },
   "475106012c0992eb": {
     "id": "475106012c0992eb",
@@ -322,7 +101,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10634386/junior-si-pi-and-packaging-engineer",
     "updated_at": "8 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "4bcfbe4209eecb44": {
@@ -335,7 +114,7 @@
     "match_reason": "stage2_body",
     "url": "https://www.amazon.jobs/en/jobs/10634213/capacity-installation-technician-data-center-infrastructure-delivery",
     "updated_at": "8 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "53bbb2b213c70f52": {
@@ -348,7 +127,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10629362/data-center-engineering-operations-technician-2027-internship-dceo",
     "updated_at": "12 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "5b057681504655e8": {
@@ -361,7 +140,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10592105/2027-software-dev-engineer-intern-haifa-israel",
     "updated_at": "12 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "0de0a91a7f29f528": {
@@ -374,7 +153,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10592104/2027-software-dev-engineer-intern-tel-aviv-israel",
     "updated_at": "12 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "f57e49c8701a8ba0": {
@@ -387,7 +166,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10503596/sw-automation-student-annapurna-labs",
     "updated_at": "25 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "3be640ed68fdba5d": {
@@ -400,7 +179,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10619929/data-engineer-intern",
     "updated_at": "26 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "a5e6759723419048": {
@@ -413,7 +192,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10478260/chip-design-student-chip-design-student",
     "updated_at": "26 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "81f42fdc726710c6": {
@@ -426,7 +205,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10596368/chip-design-student-chip-design-student",
     "updated_at": "26 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "4fb6156272a2f5f9": {
@@ -438,8 +217,8 @@
     "bucket": "IL",
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10611002/verification-student-nitro-team",
-    "updated_at": "26 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "updated_at": "27 days",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "19cc3e9a31f0ae0e": {
@@ -452,7 +231,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10616374/soc-power-analysis-student-graviton-server",
     "updated_at": "27 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "ef986073caa870de": {
@@ -465,7 +244,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10594018/chip-validation-software-student",
     "updated_at": "27 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "e3d021b64616e006": {
@@ -478,7 +257,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10599709/chip-design-student-graviton-server",
     "updated_at": "27 days",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "164acf2d58edf18a": {
@@ -491,7 +270,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10597413/junior-si-pi-and-packaging-engineer",
     "updated_at": "about 1 month",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "feaddc7c92f6b463": {
@@ -504,7 +283,228 @@
     "match_reason": "stage1_title",
     "url": "https://www.amazon.jobs/en/jobs/10403805/electrical-engineering-graduate",
     "updated_at": "3 months",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
+  },
+  "ed70c911f1c600b1": {
+    "id": "ed70c911f1c600b1",
+    "source": "getro_vc_sitemap",
+    "company": "TLV Partners",
+    "title": "103294498 It Support Specialist",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://jobs.tlv.partners/companies/aidoc/jobs/103294498-it-support-specialist",
+    "updated_at": "2026-12-17T08:28:48-05:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
+  },
+  "93f3383225c9c6e0": {
+    "id": "93f3383225c9c6e0",
+    "source": "getro_vc_sitemap",
+    "company": "TLV Partners",
+    "title": "99251352 Software Engineering Intern Summer 2026",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://jobs.tlv.partners/companies/spacial/jobs/99251352-software-engineering-intern-summer-2026",
+    "updated_at": "2026-11-07T06:41:31-05:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
+  },
+  "4547768a2f8dc260": {
+    "id": "4547768a2f8dc260",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‏ 📬 משרות ג׳וניור - 4 משרות חדשות ‏א. ‎ Junior Technical Solution Engineer ‎ ‏ 🏢 ‎ WalkMe ‎ · ‏ 📍 תל אביב-יפו ‏ב. ‎ Junior Manual QA Enginee",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://goozali.com/he/jobs/72f72f80-c5be-44a6-8ab5-ddcd354fea21",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "67d867ed5a5845f0": {
+    "id": "67d867ed5a5845f0",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 Planner Junior ‎ 🏢 Rafael · ‎ 📍 Kiryat Bialik · ‎ 🧑 No experience required ‎ 🔹 תמיכה טכנית ‎ 🏢 StoreNext ",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://career.rafael.co.il/job/14283/",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "2f27503411f6dd84": {
+    "id": "2f27503411f6dd84",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 8 new roles ‎ 🔹 סטודנט.ית תפ\"י ‎ 🏢 Rafael · ‎ 📍 Kiryat Bialik ‎ 🔹 סטודנט.ית להנדסת RAMS ‎ 🏢 Elbit Systems · ‎ 📍 Holon ‎ 🔹",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://career.rafael.co.il/job/14300/",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "615a43af808b43ed": {
+    "id": "615a43af808b43ed",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 10 new roles ‎ 🔹 Junior AI Builder ‎ 🏢 NoTraffic · ‎ 📍 Tel Aviv-Yafo · ‎ 🧑 No experience required ‎ 🔹 R&D Integration Eng",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://www.notraffic.com/careers/co/rd/F1.77F/junior-ai-builder/all/",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "2b0ed71ee5b3420c": {
+    "id": "2b0ed71ee5b3420c",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 7 new roles ‎ 🔹 Software QA Engineer ‎ 🏢 Insightec · ‎ 📍 Tirat Carmel · ‎ 🧑 No experience required ‎ 🔹 V&I Student ‎ 🏢 Va",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://insightec.com/careers/co/israel-haifa/72.775/software-qa-engineer/all/",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "5f10b6b541fe9c3b": {
+    "id": "5f10b6b541fe9c3b",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 3 new roles ‎ 🔹 Digital Design Verification Engineer ‎ 🏢 Altera · ‎ 📍 Jerusalem · ‎ 🧑 No experience required ‎ 🔹 R&D Stud",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://altera.wd1.myworkdayjobs.com/en-GB/Altera/job/Jerusalem-Israel/Digital-Design-Verification-Engineer_R03462",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "c6e7e34205547c47": {
+    "id": "c6e7e34205547c47",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 7 new roles ‎ 🔹 Yield Data Analysis Engineer ‎ 🏢 Intel · ‎ 📍 Kiryat Gat · ‎ 🧑 No experience required ‎ 🔹 BackEnd Engineer",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://intel.wd1.myworkdayjobs.com/en-GB/External/job/Israel-Kiryat-Gat/Yield-Data-Analysis-Engineer_JR0290319-1",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "280127f7b08f7263": {
+    "id": "280127f7b08f7263",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 סטודנט/ית לאדמיניסטרציה ‎ 🏢 IAI · ‎ 📍 Ashdod ‎ 🔹 מפתח/ת Junior Data Engineer & AI ‎ 🏢 Elad Systems · ‎ 📍 ",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://jobs.iai.co.il/job/76043177",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "8a01dc9bff0b897d": {
+    "id": "8a01dc9bff0b897d",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 כלכלן/ית ג’וניור/ית- כפר סבא ‎ 🏢 Matrix · ‎ 🧑 No experience required ‎ 🔹 Quality Engineering Student ‎ 🏢 ",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://www.matrix.co.il/jobs/%D7%9E%D7%A9%D7%A8%D7%94/%D7%9B%D7%9C%D7%9B%D7%9C%D7%9F%D7%99%D7%AA-%D7%92%D7%95%D7%A0%D7%99%D7%95%D7%A8%D7%99%D7%AA-%D7%9B%D7%A4%D7%A8-%D7%A1%D7%91%D7%90/",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "6558c6c2547218ca": {
+    "id": "6558c6c2547218ca",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 Junior – Junior Cyber Security Specialist ‎ 🏢 Elad Systems · ‎ 📍 Jerusalem · ‎ 🧑 No experience required ‎",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://careers.eladsoft.com/jobs/1008808/",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "8abd13e219fdb13c": {
+    "id": "8abd13e219fdb13c",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 Data Science INTERN ‎ 🏢 Microsoft · ‎ 📍 Tel Aviv-Yafo ‎ 🔹 Associate Software Development Engineer Intern ",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://www.linkedin.com/jobs/view/4486883716/",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "5b590ae542d29911": {
+    "id": "5b590ae542d29911",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 2 new roles ‎ 🔹 Machine Learning Student, (MSc Students) ‎ 🏢 Edwards Lifesciences · ‎ 📍 Caesarea ‎ 🔹 Finance Operations a",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://www.linkedin.com/jobs/view/4504743512/",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "9d40d5d6096e0f77": {
+    "id": "9d40d5d6096e0f77",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 8 new roles ‎ 🔹 בוגר/ת תואר ראשון בהנדסת חשמל- עבודה באזור הדרום ‎ 🏢 Unitask Group · ‎ 📍 Southern District ‎ 🔹 Technical ",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://www.unitask-inc.com/jb-1387/",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "95f879d723663eed": {
+    "id": "95f879d723663eed",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 Full Stack Developer (C# / .NET /React) ‎ 🏢 Galooli · ‎ 📍 Tel Aviv-Yafo · ‎ 🧑 No experience required ‎ 🔹 ",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://galooli.com/careers/#opening-full-stack-developer-c-net-react",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T18:00:41.758041+00:00"
+  },
+  "e0bf0d0c46fa8c93": {
+    "id": "e0bf0d0c46fa8c93",
+    "source": "smartrecruiters",
+    "company": "Wix",
+    "title": "IT Support Engineer",
+    "location": "Tel Aviv, il",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://jobs.smartrecruiters.com/Wix2/744000169041128",
+    "updated_at": "2026-12-27T09:19:46.340Z",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "f0a22d80754f9c6e": {
@@ -517,33 +517,7 @@
     "match_reason": "stage1_title",
     "url": "https://jobs.ashbyhq.com/ora/309fc74c-dd75-4d47-9c15-694ba5ca15dd",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
-  },
-  "d9c1e31f2b4e7a5d": {
-    "id": "d9c1e31f2b4e7a5d",
-    "source": "rss",
-    "company": "Secret Tel Aviv Tech Jobs",
-    "title": "Fraud Analyst - Student position",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://jobs.secrettelaviv.com/job/fraud-analyst-student-position-10/",
-    "updated_at": "Thu, 24 Dec 2026 00:00:00 +0000",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
-    "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
-  },
-  "b229827535858b59": {
-    "id": "b229827535858b59",
-    "source": "rss",
-    "company": "Secret Tel Aviv Tech Jobs",
-    "title": "Junior FP&A Analyst",
-    "location": "Israel",
-    "bucket": "IL",
-    "match_reason": "stage1_title",
-    "url": "https://jobs.secrettelaviv.com/job/junior-fpa-analyst-6/",
-    "updated_at": "Tue, 22 Dec 2026 00:00:00 +0000",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "42928cf0104294c5": {
@@ -556,7 +530,7 @@
     "match_reason": "stage1_title",
     "url": "https://mize.tech/careers/co/tel-aviv/E0.772/data-analyst/all/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "40af932f5ad8579f": {
@@ -569,7 +543,20 @@
     "match_reason": "stage1_title",
     "url": "https://www.drushim.co.il/job/39510351/32a1c849/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
+    "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
+  },
+  "d9c1e31f2b4e7a5d": {
+    "id": "d9c1e31f2b4e7a5d",
+    "source": "rss",
+    "company": "Secret Tel Aviv Tech Jobs",
+    "title": "Fraud Analyst - Student position",
+    "location": "Israel",
+    "bucket": "IL",
+    "match_reason": "stage1_title",
+    "url": "https://jobs.secrettelaviv.com/job/fraud-analyst-student-position-10/",
+    "updated_at": "Thu, 24 Dec 2026 00:00:00 +0000",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "d4ad91ab2daf8b3d": {
@@ -582,7 +569,7 @@
     "match_reason": "stage2_body",
     "url": "https://weworkremotely.com/remote-jobs/unisys-systems-engineer-incident-response-support-team-overnight-shift?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
     "updated_at": "Tue, 22 Dec 2026 23:00:21 +0000",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "c7828b019a69c825": {
@@ -595,7 +582,7 @@
     "match_reason": "stage2_body",
     "url": "https://weworkremotely.com/remote-jobs/unisys-system-engineer-incident-response-support-team?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
     "updated_at": "Tue, 22 Dec 2026 21:20:21 +0000",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "89d7759606938c71": {
@@ -608,7 +595,7 @@
     "match_reason": "stage2_body",
     "url": "https://weworkremotely.com/remote-jobs/think-ahead-security-analyst-vulnerability-management?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
     "updated_at": "Tue, 22 Dec 2026 19:40:26 +0000",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "32c56e12b5ab088c": {
@@ -621,7 +608,7 @@
     "match_reason": "stage1_title",
     "url": "https://www.matrix.co.il/jobs/%D7%9E%D7%A9%D7%A8%D7%94/%D7%93%D7%A8%D7%95%D7%A9%D7%94-%D7%9E%D7%99%D7%99%D7%A9%D7%9D%D7%AA-sap-%D7%A2%D7%9D-%D7%94%D7%AA%D7%9E%D7%97%D7%95%D7%AA-%D7%91-trmcml/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "8ba059d52ee41ff6": {
@@ -634,7 +621,7 @@
     "match_reason": "stage2_body",
     "url": "https://www.drushim.co.il/job/39479856/7f9d15b6/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "a5cc21f326d89b89": {
@@ -647,7 +634,7 @@
     "match_reason": "stage2_body",
     "url": "https://careers.eladsoft.com/jobs/1008806/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "69e29767a4bae524": {
@@ -660,7 +647,7 @@
     "match_reason": "stage1_title",
     "url": "https://news.ycombinator.com/item?id=50841946",
     "updated_at": "2026-12-10T18:20:19Z",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   },
   "1dfe29716a0ad8ea": {
@@ -673,7 +660,7 @@
     "match_reason": "stage1_title",
     "url": "https://news.ycombinator.com/item?id=50753656",
     "updated_at": "2026-12-03T22:53:53Z",
-    "last_seen_utc": "2026-12-29T21:00:50.883883+00:00",
+    "last_seen_utc": "2026-12-29T21:07:21.773225+00:00",
     "first_seen_utc": "2026-12-29T21:00:50.883883+00:00"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "16.1",
   "verified_date": "2026-12-29",
-  "description": "Independently live-verified Israeli & Global Remote-First ATS, Enterprise, VC Getro, Telegram, and Free Public API/RSS registry for Job Radar v16.1 Master Poller (0-2 YOE / Student / Junior / New Grad)",
+  "description": "Independently live-verified Israeli & Global Remote-First ATS, Enterprise, VC Getro API v2, Telegram, and Free Public API/RSS registry for Job Radar v16.2 Master Poller (0-2 YOE / Student / Junior / New Grad)",
   "greenhouse": [
     {"company": "AppsFlyer", "token": "appsflyer", "tier": "il_unicorn"},
     {"company": "Gong", "token": "gongio", "tier": "il_unicorn"},
@@ -32,6 +32,9 @@
     {"company": "Sweet Security", "token": "sweetsecurity", "tier": "il_cyber"},
     {"company": "Legit Security", "token": "legitsecurity", "tier": "il_cyber"},
     {"company": "Optimove", "token": "optimove", "tier": "il_tech"},
+    {"company": "Cymulate", "token": "cymulate", "tier": "il_cyber"},
+    {"company": "Honeycomb Insurance", "token": "honeycombinsurance", "tier": "il_tech"},
+    {"company": "DoiT", "token": "doitintl", "tier": "il_tech"},
     {"company": "Figma", "token": "figma", "tier": "global_remote"},
     {"company": "Databricks", "token": "databricks", "tier": "global_il"},
     {"company": "Datadog", "token": "datadog", "tier": "global_il"},
@@ -62,6 +65,8 @@
     {"company": "monday.com", "token": "monday.com", "tier": "il_public"},
     {"company": "Lemonade", "token": "lemonade", "tier": "il_public"},
     {"company": "Finout", "token": "finout", "tier": "il_startup"},
+    {"company": "Semperis", "token": "semperis", "tier": "il_cyber"},
+    {"company": "Candex", "token": "candex", "tier": "il_tech"},
     {"company": "Linear", "token": "linear", "tier": "global_remote"},
     {"company": "PostHog", "token": "posthog", "tier": "global_remote"},
     {"company": "ElevenLabs", "token": "elevenlabs", "tier": "global_remote"},
@@ -74,7 +79,8 @@
   "lever": [
     {"company": "BioCatch", "token": "biocatch", "tier": "il_unicorn"},
     {"company": "WalkMe", "token": "walkme", "tier": "il_tech"},
-    {"company": "Cloudinary", "token": "cloudinary", "tier": "il_tech"}
+    {"company": "Cloudinary", "token": "cloudinary", "tier": "il_tech"},
+    {"company": "Mobileye", "token": "mobileye", "region": "eu", "tier": "il_public"}
   ],
   "comeet": [
     {"company": "VAST Data", "company_uid": "43.001", "token": "34110453411D4968234168209C31D49", "slug": "vastdata", "tier": "il_unicorn"},
@@ -84,7 +90,20 @@
     {"company": "Agora", "company_uid": "08.007", "token": "807302A201C483F3831302A4038100E201C3831", "slug": "agora", "tier": "il_startup"},
     {"company": "Vega", "company_uid": "C9.009", "token": "9C9447F139227241392272430ED30ED04E48", "slug": "vega", "tier": "il_startup"},
     {"company": "Nextta", "company_uid": "5A.006", "token": "A56485A295833AE3E0401F022958A562958", "slug": "nextta", "tier": "il_startup"},
-    {"company": "CGLMS", "company_uid": "69.003", "token": "96341B503852258C12C63852258C2EEF547B", "slug": "cglms", "tier": "il_startup"}
+    {"company": "CGLMS", "company_uid": "69.003", "token": "96341B503852258C12C63852258C2EEF547B", "slug": "cglms", "tier": "il_startup"},
+    {"company": "Upwind Security", "company_uid": "49.004", "token": "94440DC0944094401BCC12882510", "slug": "upwind", "tier": "il_cyber"},
+    {"company": "ZIM", "company_uid": "72.008", "token": "2789E01638768C58768ED013C011480", "slug": "zim", "tier": "il_public"},
+    {"company": "abra R&D", "company_uid": "15.007", "token": "517197323A1A2E1973A2E145CA2E0A2E", "slug": "abra_rnd", "tier": "il_tech"},
+    {"company": "INFINIDAT", "company_uid": "D6.003", "token": "6D328F2DA6221F221F221F221F002FC5", "slug": "infinidat", "tier": "il_unicorn"},
+    {"company": "Earnix", "company_uid": "93.00B", "token": "39B1207AD1AD1736736120739B193D736", "slug": "earnix", "tier": "il_unicorn"},
+    {"company": "DealHub", "company_uid": "86.005", "token": "685271E6853AAD1A14D0A2099138F2DA33428", "slug": "dealhub", "tier": "il_tech"},
+    {"company": "Rapyd", "company_uid": "73.00E", "token": "37E11766FC1F6E11761F6E6FC01BF06FC", "slug": "rapyd", "tier": "il_unicorn"},
+    {"company": "MazeBolt", "company_uid": "A7.00C", "token": "7AC2E081EB0F581EB07AC35B435B47AC35B4", "slug": "mazebolt", "tier": "il_cyber"},
+    {"company": "Rise Codes", "company_uid": "A9.000", "token": "9A043609A039C02680268030204D00134039C0", "slug": "risecodes", "tier": "il_startup"},
+    {"company": "inManage", "company_uid": "B7.006", "token": "7B62E441ED81722F6C35FA7B6268E172235FA", "slug": "inmanage", "tier": "il_tech"},
+    {"company": "Final", "company_uid": "C0.009", "token": "C9324192025B6483EDC971125B", "slug": "final", "tier": "il_tech"},
+    {"company": "Morphisec", "company_uid": "65.00C", "token": "56C1B1C2B600208825F42B601B1C0AD8", "slug": "morphisec", "tier": "il_cyber"},
+    {"company": "K2view", "company_uid": "D5.000", "token": "5D01D1034502E80117022E017405D05D05D0", "slug": "k2view", "tier": "il_tech"}
   ],
   "smartrecruiters": [
     {"company": "Wix", "token": "Wix2", "tier": "il_public"},
@@ -125,7 +144,10 @@
     {"name": "Vertex Ventures IL", "sitemap_url": "https://jobs.vertexventures.co.il/sitemap.xml", "tier": "il_vc"},
     {"name": "TLV Partners", "sitemap_url": "https://jobs.tlv.partners/sitemap.xml", "tier": "il_vc"}
   ],
-  "getro_vc_api": [],
+  "getro_vc_api": [
+    {"name": "Vertex Ventures IL", "collection_id": 393, "tier": "il_vc"},
+    {"name": "TLV Partners", "collection_id": 190, "tier": "il_vc"}
+  ],
   "telegram_public": [
     {"name": "HiTech Jobs Junior IL", "channel": "hitechjobsjunior"},
     {"name": "HiTech Jobs in Israel", "channel": "hitech_jobs_in_israel"},

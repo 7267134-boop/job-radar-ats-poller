@@ -545,6 +545,203 @@ class TestIndependentAuditFixes(unittest.TestCase):
             self.assertTrue(frozen)
             self.assertIn("Fail-closed", reason)
 
+    def test_v16_2_registry_expansion_and_no_duplicates(self):
+        reg_path = os.path.join(KIT_DIR, "ats_registry_v16.json")
+        with open(reg_path, "r", encoding="utf-8") as fh:
+            reg = json.load(fh)
+
+        self.assertGreaterEqual(len(reg.get("comeet", [])), 21)
+        for c in reg["comeet"]:
+            self.assertNotEqual(c.get("token"), c.get("company_uid"), f"Placeholder Comeet token for {c.get('company')}")
+
+        self.assertGreaterEqual(len(reg.get("getro_vc_api", [])), 2)
+        mobileye = [e for e in reg.get("lever", []) if e.get("company") == "Mobileye"]
+        self.assertEqual(len(mobileye), 1)
+        self.assertEqual(mobileye[0].get("region"), "eu")
+
+        seen = set()
+        for section, key in (
+            ("greenhouse", "token"),
+            ("ashby", "token"),
+            ("lever", "token"),
+            ("comeet", "company_uid"),
+            ("smartrecruiters", "token"),
+            ("getro_vc_api", "collection_id"),
+        ):
+            for entry in reg.get(section, []):
+                ident = (section, str(entry.get(key)).lower())
+                self.assertNotIn(ident, seen, f"Duplicate registry entry: {ident}")
+                seen.add(ident)
+
+    def test_v16_2_telegram_digest_splitting_and_forbidden_url_guard(self):
+        html_body = (
+            '<div data-post="hitechjobsjunior/3047">'
+            '<div class="tgme_widget_message_text">'
+            '<b>📬</b> <b>Goozali on Telegram</b> — all our channels<br/>'
+            '<b>🔹</b> <a href="https://t.me/hitechjobsisrael">Software Engineering</a>'
+            '</div></div>'
+            '<div data-post="hitechjobsjunior/3048">'
+            '<div class="tgme_widget_message_text">'
+            '<b>📬</b> <b>Junior roles</b> — 3 new roles<br/><br/>'
+            '<b>🔹</b> <a href="https://galooli.com/careers/#opening-full-stack">Full Stack Developer (C# / .NET /React)</a><br/>'
+            '<b>🏢</b> <a href="https://goozali.com/company/galooli">Galooli</a> · <b>📍</b> Tel Aviv<br/><br/>'
+            '<b>🔹</b> <a href="https://example.com/economist">כלכלן/ית ג׳וניור/ית - כפר סבא</a><br/>'
+            '<b>🏢</b> <a href="https://goozali.com/company/econ">EconCo</a><br/><br/>'
+            '<b>🔹</b> <a href="https://novidea.com/career/1cd2f5ba">Technical Support Engineer - Night Shifts (Student)</a><br/>'
+            '<b>🏢</b> <a href="https://goozali.com/company/novidea">Novidea</a> · <b>📍</b> Netanya'
+            '</div></div>'
+        )
+        client = MagicMock()
+        client.get.return_value = make_mock_response(text_data=html_body)
+        rows = ats.poll_telegram_entry(client, {"name": "HiTech Jobs Junior IL", "channel": "hitechjobsjunior"})
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["company"], "Galooli")
+        self.assertEqual(rows[0]["url"], "https://galooli.com/careers/#opening-full-stack")
+        self.assertEqual(rows[0]["location"], "Tel Aviv")
+        self.assertEqual(rows[1]["company"], "Novidea")
+        self.assertEqual(rows[1]["url"], "https://novidea.com/career/1cd2f5ba")
+        self.assertEqual(rows[1]["location"], "Netanya")
+        for r in rows:
+            self.assertNotIn("goozali.com", r["url"])
+
+    def test_v16_2_eu_lever_url_construction(self):
+        client = MagicMock()
+        client.get.return_value = make_mock_response(json_data=[])
+        ats.poll_lever_entry(client, {"company": "Mobileye", "token": "mobileye", "region": "eu", "tier": "il_public"})
+        called_url = client.get.call_args[0][0]
+        self.assertTrue(called_url.startswith("https://api.eu.lever.co/v0/postings/mobileye"))
+
+    def test_v16_2_getro_api_v2_fields_and_forbidden_filter(self):
+        payload = {
+            "results": {
+                "jobs": [
+                    {
+                        "id": 101,
+                        "title": "Software Engineer",
+                        "url": "https://jobs.ashbyhq.com/coolstartup/101",
+                        "organization": {"name": "CoolStartup"},
+                        "locations": [],
+                        "searchable_locations": ["Tel Aviv, Israel"],
+                        "work_mode": "hybrid",
+                        "seniority": "internship",
+                        "skills": ["React", "TypeScript"],
+                        "created_at": 1798549162,
+                    },
+                    {
+                        "id": 102,
+                        "title": "Junior Backend Engineer",
+                        "url": "https://www.alljobs.co.il/job/102",
+                        "organization": {"name": "BadBoard"},
+                        "locations": ["Tel Aviv, Israel"],
+                        "work_mode": "on_site",
+                        "seniority": "entry_level",
+                    },
+                ]
+            }
+        }
+        client = MagicMock()
+        client.post_json.return_value = make_mock_response(json_data=payload)
+        rows = ats.poll_getro_api_entry(client, {"name": "Vertex Ventures IL", "collection_id": 393, "tier": "il_vc"})
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["company"], "CoolStartup")
+        self.assertEqual(rows[0]["location"], "Tel Aviv, Israel")
+        self.assertEqual(rows[0]["bucket"], "IL")
+
+    def test_v16_2_skip_workday_flag(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as td:
+            reg_path = Path(td) / "reg.json"
+            reg_path.write_text(
+                json.dumps({
+                    "workday_cxs": [
+                        {"company": "NVIDIA", "host": "nvidia.wd5.myworkdayjobs.com", "tenant": "nvidia", "site": "Ext", "search": "Israel"}
+                    ]
+                }),
+                encoding="utf-8",
+            )
+            with patch.object(ats, "poll_workday_entry", return_value=[]) as mock_wd:
+                ats.run_poller(reg_path, Path(td), dry_run=True, skip_workday=True)
+                mock_wd.assert_not_called()
+
+    def test_v16_2_new_nontech_and_midlevel_vs_mobile_frontend_appsec(self):
+        for bad in (
+            "Software Engineer II",
+            "Data Engineer II",
+            "IT Procurement and Budget Coordinator",
+            "Supplier Quality Engineer",
+            "כלכלן/ית ג'וניור/ית",
+            "מהנדס/ת מכונות לתפקיד שטח",
+            "מהנדס.ת מערכות אלקטרומכניקה",
+            "רפרנט/ית הבטחת איכות (QA) למפעל פארמה",
+            "הנדסאי.ת אינטגרציה לייצור",
+            "מהנדס/ת תחזיות חשמל ואנרגיה",
+        ):
+            self.assertFalse(ats.is_target_job(bad, "Tel Aviv, Israel", "il_tech", "0-2 years")[0], f"Should reject: {bad}")
+
+        for good_title, good_desc in (
+            ("Junior Android Developer", ""),
+            ("React Frontend Student", ""),
+            ("AppSec Engineer", "0-2 years experience in application security"),
+            ("Threat Research Intern", ""),
+        ):
+            self.assertTrue(ats.is_target_job(good_title, "Tel Aviv, Israel", "il_tech", good_desc)[0], f"Should accept: {good_title}")
+
+    def test_v16_2_drushim_non_tech_and_structured_hebrew_fields(self):
+        self.assertFalse(drushim.is_valid_drushim_job("מהנדס/ת מכונות", "חברה לשיווק מזון", "", True)[0])
+        self.assertFalse(drushim.is_valid_drushim_job("הנדסאי.ת אינטגרציה לייצור", "רפאל", "", True)[0])
+        self.assertFalse(drushim.is_valid_drushim_job("נציג תמיכה טכנית", "סלקום", "מענק עד 6,000 ₪", True)[0])
+        self.assertFalse(drushim.is_valid_drushim_job("סטודנט/ית הנדסת חשמל", "אל-מור אנרגיות מתחדשות", "", True)[0])
+
+        nd = {
+            "props": {
+                "pageProps": {
+                    "dehydratedState": {
+                        "queries": [
+                            {
+                                "queryKey": ["search-results", "cat6"],
+                                "state": {
+                                    "data": {
+                                        "pages": [
+                                            {
+                                                "count": 1,
+                                                "jobs": [
+                                                    {
+                                                        "id": "99887766",
+                                                        "title": "מפתח/ת תוכנה ג'וניור",
+                                                        "companyName": "טכנולוגיות אבג",
+                                                        "city": "תל אביב",
+                                                        "cities": ["תל אביב"],
+                                                        "experience": "ללא נסיון",
+                                                        "scope": "משרה מלאה",
+                                                        "scopes": ["משרה מלאה", "עבודה מהבית"],
+                                                        "description": "דרוש מפתח תוכנה ללא ניסיון. ידע ב-Python ו-SQL.",
+                                                        "publishedAtIso": "2026-12-29T10:00:00",
+                                                        "jobUrl": "/job/99887766/abc/",
+                                                    }
+                                                ],
+                                            }
+                                        ]
+                                    }
+                                },
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+        html_doc = f'<script id="__NEXT_DATA__" type="application/json">{json.dumps(nd, ensure_ascii=False)}</script>'
+        parsed = drushim.parse_drushim_html(html_doc, "cat6", True)
+        self.assertEqual(len(parsed), 1)
+        item = parsed[0]
+        self.assertIn("Python", item["description"])
+        self.assertEqual(item["experience"], "ללא נסיון")
+        self.assertEqual(item["scope"], "משרה מלאה")
+        self.assertEqual(item["work_mode"], "Remote")
+        self.assertEqual(item["published_date"], "2026-12-29")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

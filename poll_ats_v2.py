@@ -79,10 +79,14 @@ TECH_TITLE_RE = re.compile(
     r"c\+\+|c#|\.net|python|java(?:script)?|typescript|golang|go|rust|node(?:\.js)?|react|sql|"
     r"software|developer|engineer|backend|back[\s\-]*end|frontend|front[\s\-]*end|"
     r"full[\s\-]*stack|fullstack|devops|sre|cloud|cyber|security|soc|secops|appsec|"
+    r"devsecops|cloudsec|android|ios|mobile|flutter|react[\s\-]*native|swift|kotlin|"
+    r"angular|vue|next(?:\.?js)?|malware|threat[\s\-]*research|vulnerability|reverse[\s\-]*engineer|"
     r"pentest|penetration|iam|grc|qa|quality|automation|test(?:ing|er)?|sdet|"
     r"data|analyst|bi|ml|ai|linux|sysadmin|system[\s\-]*admin|network|it|helpdesk|noc|"
     r"embedded|firmware|hardware|rtl|verification|chip|fpga|"
     r"[הבמל]?(?:מפתח(?:ת|ים)?|מתכנת(?:ת|ים)?|מהנדס(?:ת|ים)?|הנדסת|"
+    r"מובייל|אנדרואיד|אייפון|פרונט[\s\-]*אנד|בק[\s\-]*אנד|פול[\s\-]*סטאק|צד\s+(?:לקוח|שרת)|"
+    r"חוקר(?:ת)?\s+(?:אבטחה|סייבר|נוזקות)|בדיקות\s+חדירה|"
     r"בודק(?:ת|ים)?|בדיקות|אוטומציה|סייבר|אבטחת\s+מידע|נתונים|דאטה|"
     r"תשתיות|סיסטם|רשתות(?!\s+ה?(?:שיווק|מזון|אופנה|קמעונא|קפה|מלונות|מסעדות))|תמיכה|אינטגרציה|אלגוריתמים|חומרה|תוכנה)"
     r")(?=$|[\s\-_/|)\],.:])",
@@ -96,6 +100,7 @@ HARD_SENIOR_TITLE_RE = re.compile(
     r"architect|chief|cto|ceo|cfo|ciso|distinguished|fellow|"
     r"team[\s\-]*lead|tech[\s\-]*lead|group[\s\-]*manager|r&d[\s\-]*manager|"
     r"engineering[\s\-]*manager|mid[\s\-]*senior|mid[\s\-]*level|tier[\s\-]*[34]|"
+    r"(?:software|data|devops|cloud|security|qa|systems?|backend|frontend|full[\s\-]*stack|ml|ai|platform|infrastructure|network)\s+(?:engineer|developer|analyst|scientist)\s+ii|"
     r"iii|iv|level[\s\-]*[3456]|"
     r"בכיר(?:ה|ים)?|ראש\s+צוות|ר[\"״]צ|דירקטור|סמנכ[\"״]ל|ארכיטקט"
     r")(?=$|[\s\-_/|)\],.:])",
@@ -125,9 +130,14 @@ HARD_NON_TECH_RE = re.compile(
     r"copywriter|social[\s\-]*media|graphic[\s\-]*design|marketing|"
     r"sales[\s\-]*(?:representative|ops|engineer|intern)|account[\s\-]*executive|sdr|bdr|"
     r"founder[\s\-]*associate|unpaid|cnc[\s\-]*operator|fp&a|"
+    r"procurement|supplier[\s\-]+quality|budget[\s\-]+coordinator|economist|"
     r"industrial[\s\-]*waste|mechanical\s+team|physical[\s\-]*security|"
     r"מכירות|גיוס|מגייס(?:ת)?|משאבי\s+אנוש|הנהלת\s+חשבונות|שיווק|"
     r"מזכיר(?:ה)?|מנהל(?:ת)?\s+משרד|עורך\s+דין|כרסם|חרט|דייל(?:ים|ות)?|"
+    r"כלכלן(?:ית|ים)?|(?:מהנדס|הנדסאי)(?:[/\\.]?ת|ים)?[\s/\\]*(?:(?:מהנדס|הנדסאי)(?:[/\\.]?ת|ים)?[\s/\\]*)?מכונות|"
+    r"אלקטרומכניקה|פארמה|הבטחת\s+איכות\s*\(?qa\)?\s*למפעל|אינטגרציה\s+לייצור|"
+    r"אנרגיות\s+מתחדשות|תחזיות\s+חשמל\s+ואנרגיה|למחלקת\s+יבוא|מערכות\s+חשמל|"
+    r"הנדסת\s+חשמל(?!.*(?:embedded|firmware|fpga|vlsi|asic|chip|תוכנה|אמבדד|שבבים))|"
     r"מנועי\s+בוכנה|תעשיי?ה\s+וניהול"
     r")(?=$|[\s\-_/|)\],.:])",
     re.IGNORECASE,
@@ -252,6 +262,14 @@ def check_forbidden_url(url: str) -> None:
     host = (parsed.hostname or "").lower().rstrip(".")
     if any(host == bad or host.endswith("." + bad) for bad in FORBIDDEN_HOSTS):
         raise ValueError(f"Blocked forbidden host: {host}")
+
+
+def is_forbidden_url(url: str) -> bool:
+    try:
+        check_forbidden_url(url)
+        return False
+    except ValueError:
+        return True
 
 
 def validate_webhook_url(url: str) -> None:
@@ -464,6 +482,7 @@ def poll_greenhouse_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) 
                 "bucket": bucket,
                 "match_reason": reason,
                 "url": job_url,
+                "description": strip_html(desc)[:1200],
                 "updated_at": job.get("updated_at", ""),
             })
     except Exception as exc:
@@ -502,6 +521,7 @@ def poll_ashby_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) -> li
                 "bucket": bucket,
                 "match_reason": reason,
                 "url": job_url,
+                "description": strip_html(desc)[:1200],
                 "updated_at": job.get("publishedAt", ""),
             })
     except Exception as exc:
@@ -513,12 +533,14 @@ def poll_lever_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) -> li
     token = entry["token"]
     company = entry["company"]
     tier = entry.get("tier", "il_tech")
+    region = (entry.get("region") or "").strip().lower()
+    host = "api.eu.lever.co" if region == "eu" else "api.lever.co"
     out = []
     skip = 0
     limit = 100
     try:
         for _ in range(MAX_PAGES_SAFE):
-            url = f"https://api.lever.co/v0/postings/{token}?mode=json&skip={skip}&limit={limit}"
+            url = f"https://{host}/v0/postings/{token}?mode=json&skip={skip}&limit={limit}"
             data = client.get(url, host_delay=1.0).json()
             if not isinstance(data, list) or not data:
                 break
@@ -544,6 +566,7 @@ def poll_lever_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) -> li
                     "bucket": bucket,
                     "match_reason": reason,
                     "url": job_url,
+                    "description": strip_html(desc)[:1200],
                     "updated_at": str(job.get("createdAt", "")),
                 })
             if len(data) < limit:
@@ -598,6 +621,7 @@ def poll_comeet_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) -> l
                 "bucket": bucket,
                 "match_reason": reason,
                 "url": job_url,
+                "description": strip_html(desc)[:1200],
                 "updated_at": job.get("time_updated", ""),
             })
     except Exception as exc:
@@ -936,6 +960,7 @@ def poll_amazon_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) -> l
                     "bucket": bucket,
                     "match_reason": reason,
                     "url": job_url,
+                    "description": strip_html(desc)[:1200],
                     "updated_at": job.get("updated_time") or job.get("posted_date") or "",
                 })
             hits = int(data.get("hits") or 0)
@@ -1137,22 +1162,50 @@ def poll_getro_api_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) -
     out = []
     try:
         for page in range(10):
-            payload = {"hitsPerPage": 20, "page": page, "filters": {"page": page}}
+            payload = {"hitsPerPage": 20, "page": page, "filters": {}}
             data = client.post_json(url, payload, host_delay=2.0, jitter=0.7).json()
             results = (data.get("results") or {}).get("jobs", [])
             if not results:
                 break
             for job in results:
+                job_url = (job.get("url") or "").strip()
+                if not job_url or is_forbidden_url(job_url):
+                    continue
                 title = job.get("title", "")
                 org = (job.get("organization") or {}).get("name") or name
-                locs = job.get("locations") or []
-                loc = ", ".join(locs) if isinstance(locs, list) else str(locs)
-                if job.get("remote") and "remote" not in loc.lower():
+                raw_locs = []
+                for field in ("locations", "searchable_locations"):
+                    val = job.get(field)
+                    if isinstance(val, list):
+                        raw_locs.extend(str(x).strip() for x in val if x)
+                    elif val:
+                        raw_locs.append(str(val).strip())
+                loc = ", ".join(dict.fromkeys(raw_locs))
+                raw_wm = str(job.get("work_mode") or "").strip().lower()
+                if raw_wm == "remote":
+                    wp = "remote"
+                elif raw_wm == "hybrid":
+                    wp = "hybrid"
+                elif raw_wm in {"on_site", "onsite"}:
+                    wp = "onsite"
+                else:
+                    wp = raw_wm
+                if (job.get("remote") or wp == "remote") and "remote" not in loc.lower():
                     loc = f"{loc} (Remote)".strip()
-                ok, bucket, reason = is_target_job(title, loc, tier)
+                seniority = str(job.get("seniority") or "").strip().lower()
+                is_intern = "intern" in seniority
+                skills = job.get("skills")
+                skills_hint = ", ".join(str(x) for x in skills if x) if isinstance(skills, list) else ""
+                ok, bucket, reason = is_target_job(
+                    title,
+                    loc,
+                    tier,
+                    description=skills_hint,
+                    workplace_type=wp,
+                    is_intern_flag=is_intern,
+                )
                 if not ok:
                     continue
-                job_url = job.get("url") or ""
                 ext_id = str(job.get("id") or "")
                 out.append({
                     "id": make_job_id("getro", org, ext_id, job_url),
@@ -1224,7 +1277,12 @@ def poll_telegram_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) ->
         r'data-post="(?P<post>[^"]+)"[\s\S]*?<div class="tgme_widget_message_text[^"]*"[^>]*>(?P<text>[\s\S]*?)</div>',
         re.IGNORECASE,
     )
+    anchor_re = re.compile(r'<a[^>]+href="(https?://[^"]+)"[^>]*>([\s\S]*?)</a>', re.IGNORECASE)
     href_re = re.compile(r'href="(https?://[^"]+)"', re.IGNORECASE)
+    digest_split_re = re.compile(r'(?:<i[^>]*>\s*)?<b>\s*🔹\s*</b>(?:\s*</i>)?|🔹', re.IGNORECASE)
+    company_re = re.compile(r'🏢(?:\s*</b>(?:\s*</i>)?)?\s*(?:<a[^>]*>([\s\S]*?)</a>|([^<\n·]+))', re.IGNORECASE)
+    loc_re = re.compile(r'📍(?:\s*</b>(?:\s*</i>)?)?\s*([^<\n]+)', re.IGNORECASE)
+    today_iso = dt.datetime.now(dt.timezone.utc).date().isoformat()
     out = []
     try:
         body = client.get(url, accept="text/html", host_delay=0.5).text
@@ -1232,11 +1290,68 @@ def poll_telegram_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) ->
             post_id = match.group("post")
             raw_html = match.group("text")
             if re.search(
-                r"interested in advertising|buy me a coffee|t\.me/boost|פרסום בערוץ|תרומ",
+                r"goozali on telegram|all our channels|interested in advertising|"
+                r"buy me a coffee|t\.me/boost|פרסום בערוץ|תרומ",
                 raw_html,
                 re.IGNORECASE,
             ):
                 continue
+
+            if "🔹" in raw_html:
+                parts = digest_split_re.split(raw_html)
+                digest_header = strip_html(parts[0]).lower()
+                is_junior_digest = bool(
+                    re.search(r"\b(?:junior|student|entry|new\s*grad|intern)\b|ג['׳]?וניור|סטודנט|ללא\s+ני?סיון", digest_header)
+                )
+                for idx, block in enumerate(parts[1:], start=1):
+                    item_url = ""
+                    item_title = ""
+                    for a_match in anchor_re.finditer(block):
+                        cand_url = html.unescape(html.unescape(a_match.group(1))).strip()
+                        if "t.me/" in cand_url.lower() or is_forbidden_url(cand_url):
+                            continue
+                        item_url = cand_url
+                        item_title = strip_html(a_match.group(2))[:140]
+                        break
+                    if not item_url or not item_title:
+                        continue
+                    comp_match = company_re.search(block)
+                    if comp_match:
+                        raw_comp = comp_match.group(1) or comp_match.group(2) or ""
+                        item_company = strip_html(raw_comp).strip(" ·|-\u200e\u200f")[:80] or name
+                    else:
+                        item_company = name
+                    loc_match = loc_re.search(block)
+                    item_loc = strip_html(loc_match.group(1)).strip(" ·|-\u200e\u200f")[:80] if loc_match else "Israel"
+                    if not item_loc:
+                        item_loc = "Israel"
+                    block_desc = strip_html(block)
+                    if is_junior_digest:
+                        # Require a tech title inside curated junior digests so non-tech junior roles (e.g. economist) stay out
+                        if not TECH_TITLE_RE.search(item_title):
+                            continue
+                        block_desc = f"junior entry-level {block_desc}"
+                    ok, bucket, reason = is_target_job(
+                        item_title,
+                        item_loc,
+                        "il_tech",
+                        description=block_desc,
+                    )
+                    if not ok:
+                        continue
+                    out.append({
+                        "id": make_job_id("telegram", channel, f"{post_id}_{idx}", item_url),
+                        "source": "telegram_public",
+                        "company": item_company,
+                        "title": item_title,
+                        "location": item_loc,
+                        "bucket": bucket,
+                        "match_reason": reason,
+                        "url": item_url,
+                        "updated_at": today_iso,
+                    })
+                continue
+
             clean_text = strip_html(raw_html)
             bold_at = re.search(r"<b>([\s\S]*?)</b>\s+at\s+([^<\n]+)", raw_html, re.IGNORECASE)
             if bold_at:
@@ -1248,7 +1363,11 @@ def poll_telegram_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) ->
             ok, bucket, reason = is_target_job(title, "Israel", "il_tech", description=clean_text)
             if not ok:
                 continue
-            links = [u for u in href_re.findall(raw_html) if "t.me/" not in u]
+            links = [
+                html.unescape(html.unescape(u)).strip()
+                for u in href_re.findall(raw_html)
+                if "t.me/" not in u.lower() and not is_forbidden_url(html.unescape(html.unescape(u)).strip())
+            ]
             job_url = links[0] if links else f"https://t.me/{post_id}"
             out.append({
                 "id": make_job_id("telegram", channel, post_id, job_url),
@@ -1259,7 +1378,7 @@ def poll_telegram_entry(client: RateLimitedHttpClient, entry: dict[str, Any]) ->
                 "bucket": bucket,
                 "match_reason": reason,
                 "url": job_url,
-                "updated_at": dt.datetime.now(dt.timezone.utc).date().isoformat(),
+                "updated_at": today_iso,
             })
     except Exception as exc:
         print(f"[warn] telegram/{channel}: {exc}", file=sys.stderr)
@@ -1589,6 +1708,7 @@ def run_poller(
     state_dir: Path,
     known_filename: str = "known_jobs.json",
     dry_run: bool = False,
+    skip_workday: bool = False,
 ) -> dict[str, Any]:
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     if not dry_run:
@@ -1618,8 +1738,9 @@ def run_poller(
         tasks.append((poll_workable_entry, (client, e)))
     for e in registry.get("teamtailor", []):
         tasks.append((poll_teamtailor_entry, (client, e)))
-    for e in registry.get("workday_cxs", []):
-        tasks.append((poll_workday_entry, (client, e)))
+    if not skip_workday:
+        for e in registry.get("workday_cxs", []):
+            tasks.append((poll_workday_entry, (client, e)))
     for e in registry.get("amazon_jobs", []):
         tasks.append((poll_amazon_entry, (client, e)))
     for e in registry.get("breezyhr", []):
@@ -1734,6 +1855,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Run live poll without modifying state files or pushing webhooks",
     )
+    parser.add_argument(
+        "--skip-workday",
+        action="store_true",
+        default=os.environ.get("SKIP_WORKDAY", "").strip().lower() in {"1", "true", "yes"},
+        help="Skip Workday CXS entries (e.g., on CI where Azure IPs hit HTTP 429)",
+    )
     args = parser.parse_args(argv)
     state_arg = Path(args.state)
     if state_arg.suffix.lower() == ".json":
@@ -1742,7 +1869,13 @@ def main(argv: list[str] | None = None) -> int:
     else:
         state_dir = state_arg
         known_name = "known_jobs.json"
-    run_poller(Path(args.registry), state_dir, known_filename=known_name, dry_run=args.dry_run)
+    run_poller(
+        Path(args.registry),
+        state_dir,
+        known_filename=known_name,
+        dry_run=args.dry_run,
+        skip_workday=args.skip_workday,
+    )
     return 0
 
 

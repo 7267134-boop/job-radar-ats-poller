@@ -60,6 +60,30 @@ CONFIDENTIAL_COMPANY_RE = re.compile(
     re.IGNORECASE,
 )
 
+DRUSHIM_NON_TECH_RE = re.compile(
+    r"(מהנדס.*מכונות|הנדסאי.*מכונות|אלקטרומכניקה|למפעל\s+פארמה|הבטחת\s+איכות.*פארמה|"
+    r"אינטגרציה\s+לייצור|אנרגיות\s+מתחדשות|תחזיות\s+חשמל|למחלקת\s+יבוא|"
+    r"מענק\s+עד\s+[\d,]+\s*₪|מערכות\s+חשמל)",
+    re.IGNORECASE,
+)
+
+DRUSHIM_NON_TECH_COMPANY_RE = re.compile(
+    r"(אל-מור|חרמון מעבדות|נגה-?\s*ניהול מערכת החשמל|חברה לשיווק מזון|דוד וגוליית פארמה)",
+    re.IGNORECASE,
+)
+
+DRUSHIM_EXPLICIT_SW_RE = re.compile(
+    r"(תוכנה|software|embedded|firmware|fpga|vlsi|cyber|סייבר|אבטחת\s+מידע|python|c\+\+)",
+    re.IGNORECASE,
+)
+
+DRUSHIM_EXPLICIT_SW_IT_DATA_RE = re.compile(
+    r"(תוכנה|software|embedded|firmware|fpga|vlsi|cyber|סייבר|אבטחת\s+מידע|python|c\+\+|"
+    r"\bit\b|help\s*desk|תמיכה\s+טכנית|סיסטם|רשתות|data\s+(?:analyst|engineer|scientist)|"
+    r"דאטה|מפתח|מתכנת|בדיקות\s+תוכנה|\bqa\b|אוטומציה)",
+    re.IGNORECASE,
+)
+
 DRUSHIM_JOB_URL_RE = re.compile(r"^https?://(?:www\.)?drushim\.co\.il/job/(\d+)", re.IGNORECASE)
 NEXT_DATA_RE = re.compile(r'<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)</script>', re.IGNORECASE)
 
@@ -84,6 +108,12 @@ def is_valid_drushim_job(
         return False, "empty_title"
     if CONFIDENTIAL_COMPANY_RE.search(company or ""):
         return False, "confidential_company"
+    if DRUSHIM_NON_TECH_RE.search(title) and not DRUSHIM_EXPLICIT_SW_RE.search(title):
+        return False, "drushim_non_tech"
+    if DRUSHIM_NON_TECH_RE.search(snippet or "") and not DRUSHIM_EXPLICIT_SW_RE.search(title):
+        return False, "drushim_non_tech_snippet"
+    if DRUSHIM_NON_TECH_COMPANY_RE.search(company or "") and not DRUSHIM_EXPLICIT_SW_IT_DATA_RE.search(title):
+        return False, "drushim_non_tech_company"
     if HARD_NON_TECH_RE.search(title):
         return False, "hard_non_tech"
     if is_senior_title(title):
@@ -151,7 +181,15 @@ def parse_drushim_html(html_text: str, cat_code: str, require_tech_title: bool) 
             location = ", ".join(dict.fromkeys(loc_parts)) or "Israel"
             exp_str = str(job.get("experience") or "").strip()
             scope_str = str(job.get("scope") or "").strip()
+            scopes = job.get("scopes") if isinstance(job.get("scopes"), list) else []
+            if any("מהבית" in str(sc) or "מרחוק" in str(sc) for sc in scopes):
+                work_mode = "Remote"
+            elif any("היברידי" in str(sc) for sc in scopes):
+                work_mode = "Hybrid"
+            else:
+                work_mode = ""
             desc_str = str(job.get("description") or "").strip()
+            pub_date = str(job.get("publishedAtIso") or today_iso)[:10]
             snippet = " ".join(f"{desc_str} {exp_str} {scope_str}".split())[:500]
             raw_url = str(job.get("jobUrl") or "").strip()
             job_url = (
@@ -174,7 +212,12 @@ def parse_drushim_html(html_text: str, cat_code: str, require_tech_title: bool) 
                     "location": location,
                     "bucket": "IL",
                     "url": f"https://www.drushim.co.il/job/{job_num}/",
-                    "updated_at": str(job.get("publishedAtIso") or today_iso)[:10],
+                    "updated_at": pub_date,
+                    "published_date": pub_date,
+                    "description": desc_str[:1600],
+                    "experience": exp_str,
+                    "scope": scope_str,
+                    "work_mode": work_mode,
                 }
             )
         return found

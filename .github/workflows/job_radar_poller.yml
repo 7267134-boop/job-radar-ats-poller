@@ -67,9 +67,12 @@ jobs:
         run: |
           EXTRA=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          # Workday CXS is routed to Scheduled Gemini Tasks due to GitHub Actions Azure IP 429 limits;
+          # workday_cxs remains in ats_registry_v16.json for manual/local runs.
           python3 poll_ats_v2.py \
             --registry ats_registry_v16.json \
             --state state/known_jobs.json \
+            --skip-workday \
             $EXTRA
 
       - name: Run Drushim IL Poller v16.1

@@ -1,86 +1,128 @@
-name: Job Radar v15 — Hourly ATS Poller (Shabbat-Safe)
+name: Job Radar v16.1 Master Poller (ATS + Drushim + Open IL Boards)
 
 on:
   schedule:
-    # Runs hourly at minute 12 (Israel Shabbat guard below aborts immediately during Shabbat)
-    - cron: '12 * * * *'
+    # Runs every hour at :07 UTC.
+    # Shabbat & Yom Tov (Chagim) Guard runs on EVERY invocation (Sun-Sat)
+    # using Hebcal geonameid=294421 (Lod / Central Israel) with &maj=on&i=on
+    # and strict Fail-Closed safety.
+    - cron: '7 * * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (no webhook push, no git commit)'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+      only_board:
+        description: 'Run only a specific module'
+        required: false
+        default: 'all'
+        type: choice
+        options: ['all', 'ats', 'drushim', 'il_boards']
 
 permissions:
   contents: write
 
+concurrency:
+  group: job-radar-v16-poller
+  cancel-in-progress: false
+
 jobs:
-  poll-ats:
+  poll-jobs:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TZ: Asia/Jerusalem
+      PYTHONUNBUFFERED: '1'
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-      - name: Israel Shabbat Freeze Guard (Lod / Central Israel)
-        id: shabbat
-        run: |
-          python3 - << 'EOF'
-          import datetime as dt, json, os, urllib.request
-          from zoneinfo import ZoneInfo
-
-          il_tz = ZoneInfo("Asia/Jerusalem")
-          now_il = dt.datetime.now(il_tz)
-          wd = now_il.weekday()  # Mon=0 .. Fri=4, Sat=5, Sun=6
-
-          is_shabbat = False
-          reason = "weekday"
-
-          if wd in (4, 5):
-              try:
-                  url = "https://www.hebcal.com/shabbat?cfg=json&geonameid=294421&M=on"
-                  req = urllib.request.Request(url, headers={"User-Agent": "JobRadar-ShabbatGuard/1.0"})
-                  with urllib.request.urlopen(req, timeout=10) as resp:
-                      data = json.loads(resp.read())
-                  candles = None
-                  havdalah = None
-                  for item in data.get("items", []):
-                      if item.get("category") == "candles":
-                          candles = dt.datetime.fromisoformat(item["date"])
-                      elif item.get("category") == "havdalah":
-                          havdalah = dt.datetime.fromisoformat(item["date"])
-                  if candles and havdalah:
-                      # Add 15-minute safety margin before candles and after havdalah
-                      start = candles - dt.timedelta(minutes=15)
-                      end = havdalah + dt.timedelta(minutes=15)
-                      if start <= now_il <= end:
-                          is_shabbat = True
-                          reason = f"Shabbat active ({start.isoformat()} -> {end.isoformat()})"
-                  else:
-                      raise ValueError("Missing candles/havdalah")
-              except Exception:
-                  # Strict fail-closed fallback on Friday >= 15:30 or Saturday <= 21:00 IL
-                  if (wd == 4 and now_il.hour >= 15) or (wd == 5 and now_il.hour < 21):
-                      is_shabbat = True
-                      reason = "Fail-closed Shabbat fallback window"
-
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"is_shabbat={'true' if is_shabbat else 'false'}\n")
-          print(f"[shabbat-guard] IL time={now_il.isoformat()} | is_shabbat={is_shabbat} ({reason})")
-          EOF
-
-      - name: Setup Python
-        if: steps.shabbat.outputs.is_shabbat == 'false'
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Run ATS Poller
-        if: steps.shabbat.outputs.is_shabbat == 'false'
-        env:
-          JOB_RADAR_WEBHOOK_URL: ${{ secrets.JOB_RADAR_WEBHOOK_URL }}
-          JOB_RADAR_WEBHOOK_SECRET: ${{ secrets.JOB_RADAR_WEBHOOK_SECRET }}
-        run: python3 poll_ats.py
+      - name: Install dependencies
+        run: python3 -m pip install --quiet requests beautifulsoup4 lxml
 
-      - name: Commit updated ATS snapshot
-        if: steps.shabbat.outputs.is_shabbat == 'false'
+      - name: Shabbat & Yom Tov Guard (Lod / Central Israel - Fail-Closed, All Days)
+        id: shabbat
+        run: python3 shabbat_guard.py
+
+      - name: Run ATS Master Poller v16.1
+        id: run_ats
+        if: >-
+          steps.shabbat.outputs.is_shabbat == 'false' &&
+          (inputs.only_board == '' || inputs.only_board == 'all' || inputs.only_board == 'ats')
+        env:
+          WORKER_WEBHOOK_URL: ${{ secrets.WORKER_WEBHOOK_URL || secrets.JOB_RADAR_WEBHOOK_URL }}
+          WORKER_DIFF_WEBHOOK_URL: ${{ secrets.WORKER_DIFF_WEBHOOK_URL }}
+          WORKER_INGEST_TOKEN: ${{ secrets.WORKER_INGEST_TOKEN || secrets.JOB_RADAR_WEBHOOK_SECRET }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          python3 poll_ats_v2.py \
+            --registry ats_registry_v16.json \
+            --state state/known_jobs.json \
+            $EXTRA
+
+      - name: Run Drushim IL Poller v16.1
+        id: run_drushim
+        continue-on-error: true
+        if: >-
+          steps.shabbat.outputs.is_shabbat == 'false' &&
+          (inputs.only_board == '' || inputs.only_board == 'all' || inputs.only_board == 'drushim')
+        env:
+          WORKER_WEBHOOK_URL: ${{ secrets.WORKER_WEBHOOK_URL || secrets.JOB_RADAR_WEBHOOK_URL }}
+          WORKER_INGEST_TOKEN: ${{ secrets.WORKER_INGEST_TOKEN || secrets.JOB_RADAR_WEBHOOK_SECRET }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          python3 poll_drushim.py \
+            --state state/drushim_known.json \
+            $EXTRA
+
+      - name: Run Open IL Boards Poller v16.1
+        id: run_il_boards
+        continue-on-error: true
+        if: >-
+          steps.shabbat.outputs.is_shabbat == 'false' &&
+          (inputs.only_board == '' || inputs.only_board == 'all' || inputs.only_board == 'il_boards')
+        env:
+          WORKER_WEBHOOK_URL: ${{ secrets.WORKER_WEBHOOK_URL || secrets.JOB_RADAR_WEBHOOK_URL }}
+          WORKER_INGEST_TOKEN: ${{ secrets.WORKER_INGEST_TOKEN || secrets.JOB_RADAR_WEBHOOK_SECRET }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          python3 poll_il_boards.py \
+            --state state/il_boards_known.json \
+            $EXTRA
+
+      - name: Commit updated dedup state files
+        if: always() && steps.shabbat.outputs.is_shabbat == 'false' && inputs.dry_run != 'true'
         run: |
           git config user.name "job-radar-bot"
-          git config user.email "job-radar-bot@users.noreply.github.com"
-          git add state/known_jobs.json state/new_jobs.json state/vanished_jobs.json
-          git diff --cached --quiet || git commit -m "chore(poller): update ATS snapshot [skip ci]"
-          git push
+          git config user.email "actions@users.noreply.github.com"
+          ADDED=0
+          for f in \
+            state/known_jobs.json state/new_jobs.json state/vanished_jobs.json \
+            state/drushim_known.json state/drushim_new.json state/drushim_vanished.json \
+            state/il_boards_known.json state/il_boards_new.json state/il_boards_vanished.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+              ADDED=1
+            fi
+          done
+          if [ "$ADDED" -eq 0 ] || git diff --cached --quiet; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(poller-v16.1): update seen state [skip ci]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}"

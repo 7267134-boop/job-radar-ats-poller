@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "6e10e34a55a1c5cd",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 11 new roles ‎ 🔹 מבקר.ת איכות ללא ניסיון ‎ 🏢 Elbit Systems · 📍 Ramat HaSharon · 🧑 No experience requi",
+    "location": "Israel",
+    "bucket": "IL",
+    "url": "https://elbitsystemscareer.com/jobs/?jobId=21306",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  {
+    "id": "3d5e14ac3d00018b",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‏ 📬 משרות ג׳וניור - 5 משרות ‏ ▪️ צפון (1) ‏א. ‎ V&V Intern ‎ ‏ 🏢 ‎ GE HealthCare ‎ · 📍 חיפה ‏ ▪️ מרכז (3) ‏ב. סטודנט.ית ",
+    "location": "Israel",
+    "bucket": "IL",
+    "url": "https://goozali.com/he/jobs/1692aa90-99ee-4e56-a0b1-6aea179b74bc",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  {
+    "id": "a2dd364d4ad86af5",
+    "source": "arbeitnow",
+    "company": "SICODA GmbH",
+    "title": "Informationssicherheit - Junior (m/w/d)",
+    "location": "Berlin (Remote)",
+    "bucket": "INTL_REMOTE",
+    "url": "https://www.arbeitnow.com/jobs/companies/sicoda-gmbh/informationssicherheit-junior-berlin-462362",
+    "updated_at": "1798459252",
+    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  }
+]

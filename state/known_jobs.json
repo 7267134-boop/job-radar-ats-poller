@@ -8,7 +8,7 @@
     "bucket": "IL",
     "url": "https://www.wiz.io/careers/job/4615170006/:title?gh_jid=4615170006",
     "updated_at": "2026-11-20T08:45:21-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "9e6ea4c13cea3353": {
@@ -20,7 +20,7 @@
     "bucket": "IL",
     "url": "https://salt.security/job-board?gh_jid=5323330007",
     "updated_at": "2026-12-15T06:17:03-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "21ecf880a0bacd1a": {
@@ -32,7 +32,7 @@
     "bucket": "IL",
     "url": "https://job-boards.greenhouse.io/via/jobs/8980546002",
     "updated_at": "2026-12-10T04:54:01-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "095cfa472626aba6": {
@@ -44,7 +44,7 @@
     "bucket": "IL",
     "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8686204002",
     "updated_at": "2026-12-21T04:02:34-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "93606ee80bff63b9": {
@@ -56,7 +56,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/gitlab/jobs/8955474002",
     "updated_at": "2026-12-22T11:46:54-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "9ca55803eeb4c70b": {
@@ -68,7 +68,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/gitlab/jobs/8950794002",
     "updated_at": "2026-12-22T11:46:53-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "5f6f7eddccffc8e5": {
@@ -80,19 +80,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://www.coinbase.com/careers/positions/8382718?gh_jid=8382718",
     "updated_at": "2026-11-12T07:20:10-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "b9673fefcbf89ce8": {
-    "id": "b9673fefcbf89ce8",
-    "source": "greenhouse",
-    "company": "Coinbase",
-    "title": "Compliance, International Investigations Associate",
-    "location": "Remote - UK",
-    "bucket": "INTL_REMOTE",
-    "url": "https://www.coinbase.com/careers/positions/8224726?gh_jid=8224726",
-    "updated_at": "2026-10-30T11:09:24-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "8410b805ccfccf38": {
@@ -104,7 +92,19 @@
     "bucket": "INTL_REMOTE",
     "url": "https://www.coinbase.com/careers/positions/8382720?gh_jid=8382720",
     "updated_at": "2026-11-12T07:21:29-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
+    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "b9673fefcbf89ce8": {
+    "id": "b9673fefcbf89ce8",
+    "source": "greenhouse",
+    "company": "Coinbase",
+    "title": "Compliance, International Investigations Associate",
+    "location": "Remote - UK",
+    "bucket": "INTL_REMOTE",
+    "url": "https://www.coinbase.com/careers/positions/8224726?gh_jid=8224726",
+    "updated_at": "2026-10-30T11:09:24-04:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "f8f9bee4d12c6d70": {
@@ -116,7 +116,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://www.coinbase.com/careers/positions/8386659?gh_jid=8386659",
     "updated_at": "2026-12-04T11:31:59-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "e3d81ae276169dbd": {
@@ -128,7 +128,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://www.coinbase.com/careers/positions/7676009?gh_jid=7676009",
     "updated_at": "2026-12-16T11:29:22-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "4def0cb6e46a602b": {
@@ -140,7 +140,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://www.coinbase.com/careers/positions/8402367?gh_jid=8402367",
     "updated_at": "2026-11-20T13:48:51-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "4638a926ac2282d0": {
@@ -152,7 +152,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://www.coinbase.com/careers/positions/8501912?gh_jid=8501912",
     "updated_at": "2026-12-21T14:56:18-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "daec45000b7aad3a": {
@@ -164,7 +164,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/6448444",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "8465be71aaeb69e1": {
@@ -176,7 +176,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/5152303",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "ccc231cbde720311": {
@@ -188,7 +188,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/6464146",
     "updated_at": "2026-12-03T10:45:18-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "397bcf232ca69dd0": {
@@ -200,7 +200,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/5915299",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "ead406eed9f42621": {
@@ -212,7 +212,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/8456286",
     "updated_at": "2026-12-18T08:07:35-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "eba17168138d94d8": {
@@ -224,7 +224,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/6642933",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "29536844879b6b5d": {
@@ -236,7 +236,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/5370815",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "872f438f3794f53d": {
@@ -248,7 +248,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "45bf50d8ec07b28b": {
@@ -260,7 +260,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/4981245",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "64b4004ae65643fb": {
@@ -272,7 +272,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/8160237",
     "updated_at": "2026-08-26T14:40:27-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "ceac0af8037a7308": {
@@ -284,7 +284,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/canonical/jobs/5643282",
     "updated_at": "2026-08-05T18:23:33-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "558c302ba43734ba": {
@@ -296,7 +296,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6230145004",
     "updated_at": "2026-10-27T10:20:50-04:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "879d6aea01cb68d0": {
@@ -308,7 +308,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.dropbox.com/listing/8471857?gh_jid=8471857",
     "updated_at": "2026-12-28T13:16:38-05:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "91ae3fba30856b14": {
@@ -320,7 +320,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/5249e258-4751-437b-a858-4347c191d228",
     "updated_at": "2026-07-23T09:35:26.828+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "8cd968a551370b95": {
@@ -332,7 +332,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/d32cb49c-6dfe-4d61-992e-c6304a3e9750",
     "updated_at": "2026-07-23T09:34:42.165+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "f1e01343b8315de9": {
@@ -344,7 +344,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/af889ec8-49a5-4b2f-bdd1-9c32c1be896e",
     "updated_at": "2026-07-26T10:47:00.362+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "0e03cf03e6998740": {
@@ -356,7 +356,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/55838d5f-be7b-4bd9-90f0-6ad63e453234",
     "updated_at": "2026-07-26T10:47:54.093+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "2216703c7b110cb4": {
@@ -368,7 +368,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/e51f64a9-ef65-4d76-ae9e-5105ce4ee103",
     "updated_at": "2026-11-18T15:03:31.144+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "ba20097aae777692": {
@@ -380,7 +380,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/19d1196c-baff-4dde-805f-c1d8b541e311",
     "updated_at": "2026-10-20T10:45:21.724+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "c4c378b950e6c625": {
@@ -392,7 +392,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/29741625-d9c5-45bb-9aa6-3eeb2d116ba1",
     "updated_at": "2026-12-01T14:20:40.873+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "5bf97636ff78b106": {
@@ -404,7 +404,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/91e8807d-0cb1-4e5f-b9a0-576393af913c",
     "updated_at": "2026-12-21T21:52:48.740+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "5750c1d89eb52c73": {
@@ -416,7 +416,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/4ee9ca22-26ac-4374-a9dc-6eb81f6781ed",
     "updated_at": "2026-12-21T21:53:35.033+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "7ed6b9680d63758b": {
@@ -428,7 +428,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/2d858657-b82d-4c54-a067-023ed1b76326",
     "updated_at": "2026-12-21T21:54:55.102+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "4c99d878fe99a0be": {
@@ -440,7 +440,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/6e6902e3-26a1-4d54-b562-639d8c0ef490",
     "updated_at": "2026-12-21T21:55:25.091+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "6622c54a6db0a3d6": {
@@ -452,7 +452,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://jobs.ashbyhq.com/Omnea/fd893654-c58b-43e2-8b73-f8b07a14d6a9",
     "updated_at": "2026-12-21T21:58:08.918+00:00",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "9b0cf1323b34e021": {
@@ -464,31 +464,7 @@
     "bucket": "IL",
     "url": "https://jobs.smartrecruiters.com/Wix2/744000169090479",
     "updated_at": "2026-12-28T09:06:54.660Z",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "6e10e34a55a1c5cd": {
-    "id": "6e10e34a55a1c5cd",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‎ 📬 Junior roles — 11 new roles ‎ 🔹 מבקר.ת איכות ללא ניסיון ‎ 🏢 Elbit Systems · 📍 Ramat HaSharon · 🧑 No experience requi",
-    "location": "Israel",
-    "bucket": "IL",
-    "url": "https://elbitsystemscareer.com/jobs/?jobId=21306",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
-  },
-  "3d5e14ac3d00018b": {
-    "id": "3d5e14ac3d00018b",
-    "source": "telegram_public",
-    "company": "HiTech Jobs Junior IL",
-    "title": "‏ 📬 משרות ג׳וניור - 5 משרות ‏ ▪️ צפון (1) ‏א. ‎ V&V Intern ‎ ‏ 🏢 ‎ GE HealthCare ‎ · 📍 חיפה ‏ ▪️ מרכז (3) ‏ב. סטודנט.ית ",
-    "location": "Israel",
-    "bucket": "IL",
-    "url": "https://goozali.com/he/jobs/1692aa90-99ee-4e56-a0b1-6aea179b74bc",
-    "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "4547768a2f8dc260": {
@@ -500,7 +476,7 @@
     "bucket": "IL",
     "url": "https://goozali.com/he/jobs/72f72f80-c5be-44a6-8ab5-ddcd354fea21",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "67d867ed5a5845f0": {
@@ -512,7 +488,7 @@
     "bucket": "IL",
     "url": "https://career.rafael.co.il/job/14283/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "2f27503411f6dd84": {
@@ -524,7 +500,7 @@
     "bucket": "IL",
     "url": "https://career.rafael.co.il/job/14300/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "615a43af808b43ed": {
@@ -536,7 +512,7 @@
     "bucket": "IL",
     "url": "https://www.notraffic.com/careers/co/rd/F1.77F/junior-ai-builder/all/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "f5015b7fc1d3b467": {
@@ -548,7 +524,7 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39468247/ead9cd52/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "2b0ed71ee5b3420c": {
@@ -560,7 +536,7 @@
     "bucket": "IL",
     "url": "https://insightec.com/careers/co/israel-haifa/72.775/software-qa-engineer/all/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "5f10b6b541fe9c3b": {
@@ -572,7 +548,7 @@
     "bucket": "IL",
     "url": "https://altera.wd1.myworkdayjobs.com/en-GB/Altera/job/Jerusalem-Israel/Digital-Design-Verification-Engineer_R03462",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "c6e7e34205547c47": {
@@ -584,7 +560,7 @@
     "bucket": "IL",
     "url": "https://intel.wd1.myworkdayjobs.com/en-GB/External/job/Israel-Kiryat-Gat/Yield-Data-Analysis-Engineer_JR0290319-1",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "280127f7b08f7263": {
@@ -596,7 +572,7 @@
     "bucket": "IL",
     "url": "https://jobs.iai.co.il/job/76043177",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "8a01dc9bff0b897d": {
@@ -608,7 +584,7 @@
     "bucket": "IL",
     "url": "https://www.matrix.co.il/jobs/%D7%9E%D7%A9%D7%A8%D7%94/%D7%9B%D7%9C%D7%9B%D7%9C%D7%9F%D7%99%D7%AA-%D7%92%D7%95%D7%A0%D7%99%D7%95%D7%A8%D7%99%D7%AA-%D7%9B%D7%A4%D7%A8-%D7%A1%D7%91%D7%90/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "6558c6c2547218ca": {
@@ -620,7 +596,7 @@
     "bucket": "IL",
     "url": "https://careers.eladsoft.com/jobs/1008808/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "8abd13e219fdb13c": {
@@ -632,7 +608,7 @@
     "bucket": "IL",
     "url": "https://www.linkedin.com/jobs/view/4486883716/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "0638506fb3b0cbe0": {
@@ -644,7 +620,7 @@
     "bucket": "IL",
     "url": "https://careers.blumbergcapital.com/companies/check-point-software-technologies/jobs/104121831-administrative-assistant#content",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "5b590ae542d29911": {
@@ -656,7 +632,7 @@
     "bucket": "IL",
     "url": "https://www.linkedin.com/jobs/view/4504743512/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "9d40d5d6096e0f77": {
@@ -668,8 +644,44 @@
     "bucket": "IL",
     "url": "https://www.unitask-inc.com/jb-1387/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+  },
+  "95f879d723663eed": {
+    "id": "95f879d723663eed",
+    "source": "telegram_public",
+    "company": "HiTech Jobs Junior IL",
+    "title": "‎ 📬 Junior roles — 4 new roles ‎ 🔹 Full Stack Developer (C# / .NET /React) ‎ 🏢 Galooli · ‎ 📍 Tel Aviv-Yafo · ‎ 🧑 No expe",
+    "location": "Israel",
+    "bucket": "IL",
+    "url": "https://galooli.com/careers/#opening-full-stack-developer-c-net-react",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
+    "first_seen_utc": "2026-12-29T18:00:41.758041+00:00"
+  },
+  "643c4868eca7ff8d": {
+    "id": "643c4868eca7ff8d",
+    "source": "telegram_public",
+    "company": "HiTech Jobs in Israel",
+    "title": "Admin & Travel Associate- Maternity Leave Replacement at PI-Cardia Location: Rehovot, Israel Press here to apply",
+    "location": "Israel",
+    "bucket": "IL",
+    "url": "https://www.comeet.com/jobs/pi-cardia/A5.00B/admin--travel-associate--maternity-leave-replacement/09.777?utm_source=telegram&amp;amp;utm_medium=HiTech_Jobs_In_Israel&amp;amp;utm_campaign=job-updates",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
+    "first_seen_utc": "2026-12-29T18:00:41.758041+00:00"
+  },
+  "c80e6986dccafbc2": {
+    "id": "c80e6986dccafbc2",
+    "source": "telegram_public",
+    "company": "HiTech Jobs in Israel",
+    "title": "Associate Forward Deployed Engineer - Delivery at DoiT Location: Remote Israel Press here to apply",
+    "location": "Israel",
+    "bucket": "IL",
+    "url": "https://job-boards.greenhouse.io/doitintl/jobs/8202661003?utm_source=telegram&amp;amp;utm_medium=HiTech_Jobs_In_Israel&amp;amp;utm_campaign=job-updates",
+    "updated_at": "2026-12-29",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
+    "first_seen_utc": "2026-12-29T18:00:41.758041+00:00"
   },
   "4b8bcff541e1fade": {
     "id": "4b8bcff541e1fade",
@@ -680,7 +692,7 @@
     "bucket": "INTL_REMOTE",
     "url": "https://weworkremotely.com/remote-jobs/ignition-inc-msp-mac-help-desk-guru-work-from-home?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
     "updated_at": "Tue, 27 Oct 2026 03:42:29 +0000",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
   "b4bdafa9aa74a9d2": {
@@ -692,19 +704,31 @@
     "bucket": "INTL_REMOTE",
     "url": "https://weworkremotely.com/remote-jobs/crowdstrike-crowdstrike-next-gen-siem-associate-consultant-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
     "updated_at": "Fri, 25 Dec 2026 11:00:22 +0000",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
     "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
   },
-  "a2dd364d4ad86af5": {
-    "id": "a2dd364d4ad86af5",
+  "70e5ed370ff8b423": {
+    "id": "70e5ed370ff8b423",
     "source": "arbeitnow",
-    "company": "SICODA GmbH",
-    "title": "Informationssicherheit - Junior (m/w/d)",
+    "company": "IndieKidz GmbH",
+    "title": "Unpaid Internship- AI-Stable diffusion & Generative AI Image generation",
     "location": "Berlin (Remote)",
     "bucket": "INTL_REMOTE",
-    "url": "https://www.arbeitnow.com/jobs/companies/sicoda-gmbh/informationssicherheit-junior-berlin-462362",
-    "updated_at": "1798459252",
-    "last_seen_utc": "2026-12-29T09:29:42.544025+00:00",
-    "first_seen_utc": "2026-12-29T09:29:42.544025+00:00"
+    "url": "https://www.arbeitnow.com/jobs/companies/indiekidz-gmbh/unpaid-internship-ai-stable-diffusion-generative-ai-image-generation-berlin-291649",
+    "updated_at": "1798558256",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
+    "first_seen_utc": "2026-12-29T18:00:41.758041+00:00"
+  },
+  "f3deccf472a9b42c": {
+    "id": "f3deccf472a9b42c",
+    "source": "arbeitnow",
+    "company": "Eneto GmbH",
+    "title": "Werkstudent Growth Associate (m/w/d)",
+    "location": "Berlin (Remote)",
+    "bucket": "INTL_REMOTE",
+    "url": "https://www.arbeitnow.com/jobs/companies/eneto-gmbh/werkstudent-growth-associate-berlin-341024",
+    "updated_at": "1798558256",
+    "last_seen_utc": "2026-12-29T18:00:41.758041+00:00",
+    "first_seen_utc": "2026-12-29T18:00:41.758041+00:00"
   }
 }

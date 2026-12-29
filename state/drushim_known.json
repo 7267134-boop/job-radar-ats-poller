@@ -10,7 +10,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39291091/",
     "updated_at": "2026-12-03",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-03",
+    "description": "דרושים /ות בעלי /ות תואר מאוניברסיטה באחד מהמסלולים הבאים: מדעי המחשב, מערכות מידע. משרה מלאה, ימים א'-ה', בבית תוכנה בגני תקווה. ידע ב SQL נדרש לצורך התפקיד!",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "Remote",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "0f08cb3a0fa75d68": {
@@ -24,7 +29,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39258734/",
     "updated_at": "2026-12-01",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-01",
+    "description": "התפקיד דורש hands on של פיתוח והטמעת פתרונות AI ואוטומציה בארגון, בכפיפות למנהל המחשוב ובהתאם לתכנית העבודה של התחום: איתור הזדמנויות ברצפת הייצור וביחידות העסקיות יחד עם המשתמשים, אפיון ובנייה של פתרונות עד ייצור, תפעול שוטף של פלטפורמות ה- AI הארגוניות והחיבורים שלהן למערכות הארגון. תחומי אחריות: * יוזמה ופיתוח מהיר- זיהוי צרכים בשטח ובנייה עצמאית, בזמן אמת של אפליקציות וכלים טכנולוגיים פנימיים, מאב טיפוס עובד ועד כלי לייצור, ללא תלות בספקי פיתוח חיצוניים. * ביצוע תכנית העבודה- הובלת היוזמות שהוקצו בתכנית ה- AI השנתית, לפי תעדוף מנהל המחשוב מאפיון ועד מסירה למשתמשים- כולל הערכת זמנים, דיווח סטטוס ועדכון על חסמים. * KPI ומדידה- הגדרה יחד עם מנהל המחשוב של מדדי ההצלחה לכל יוזמה (חיסכון בשקלים ובשעות עבודה, זמן תהליך, איכות), בניית דשבורדים למעקב, איסוף הנתונים ודיווח תקופתי על תוצאות מול יעד. * תפעול פלטפורמות AI ארגוניות- ניהול שוטף של Copilot, Gemini, GPT, Claude Enterprise- משתמשים, הרשאות, SSO, ניטור שימוש ועלויות, תמיכה במשתמשים וטיפול בתקלות. * חיבור למערכות הארגון- הקמה, תחזוקה וניטור של שרתי MCP (לרבות MCP של BOW), קונקטורים, פלאגינים ואינטגרציות API מול SAP ומערכות ייצור. * אוטומציה- אפיון ופיתוח אוטומציות לתהליכים ידניים חוזרים- Power Automate, סקריפטים, עיבוד נתונים מ- SAP ומ- Excel. * כלים פנימיים- פיתוח כלים מבוססי LLM- ניתוח קבצי Excel, דשבורדים, פלטפורמות הדרכה, עוזרים ייעודיים למחלקות, כולל תיעוד טכני ותחזוקה שוטפת. * מודלים בהרצה עצמית- השתתפות בהערכה, בהקמה ובתפעול של מודלים פתוחים on premise לצד מודלים בענן, בדיקות ביצועים, תשתית וניטור. * כלי פיתוח מבוססי AI- התאמה והטמעה של כלים כמו Claude Code בסביבה ארגונית מאובטחת, כולל התאמה לפרוקסי ולבקרות אבטחה. *",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "0acc636011473bf6": {
@@ -38,7 +48,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39258354/",
     "updated_at": "2026-12-01",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-01",
+    "description": "At Admetec, we develop medical technologies that improve the daily work of healthcare professionals around the world. Our small development team owns the whole product: the device, the desktop and web applications, and the cloud services that connect them. We're looking for a smart, curious student or recent graduate who learns fast and wants to grow into a well-rounded engineer. You don't need to know our tech stack on day one. You do need strong fundamentals, a drive to understand how things work, and the ability to pick up new tools quickly. This is a full-time position, suitable for final-year students or recent graduates. What You'll Do • Build features across the whole product: web frontend, desktop application, device software, backend and cloud services. • Take features from requirements to production, with guidance at first and more independence over time. • Learn new languages, frameworks and domains as the work needs them (for example video, embedded Linux, cloud infrastructure). • Investigate and fix real-world issues, from a UI bug to a problem on a physical device. • Write tests and take part in code reviews. • Use modern development tools, including AI-assisted coding, as part of your daily work. • Work closely with developers, product and QA in a small team where your work has a direct impact.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "10d3ae6474d7983f": {
@@ -52,7 +67,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39335304/",
     "updated_at": "2026-12-08",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-08",
+    "description": "BlueBird Aero Systems is an industry leader in the design, development and manufacturing of advanced, tactical UAS (Unmanned Aerial Systems). We are building in-house target detection, tracking and Re-ID capabilities for our platforms. This is a chance to build a core capability from scratch and have a direct impact on the product. You'll work in a small, highly professional team and develop these capabilities end to end, from model selection through optimization to validation in field and flight tests. :Responsibilities • Develop Deep Learning–based target detection, tracking and re-identification. • Integrate and optimize the models on NVIDIA Jetson. • Build the training infrastructure and validate performance in flight tests.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "70ba4385f2e41991": {
@@ -66,7 +86,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39335323/",
     "updated_at": "2026-12-08",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-08",
+    "description": "BlueBird Aero Systems is an industry leader in the design, development and manufacturing of advanced, tactical UAS (Unmanned Aerial Systems). We are building in-house target detection, tracking and Re-ID capabilities for our platforms. This is a chance to build a core capability from scratch and have a direct impact on the product. You'll work in a small, highly professional team and develop these capabilities end to end, from model selection through optimization to validation in field and flight tests. :Responsibilities • Develop Deep Learning–based target detection, tracking and re-identification. • Integrate and optimize the models on NVIDIA Jetson. • Build the training infrastructure and validate performance in flight tests.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "2e9e47f18af90e2b": {
@@ -80,7 +105,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39412140/",
     "updated_at": "2026-12-15",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-15",
+    "description": "לאלקטרה קמעונאות דרוש/ה מומחה Microsoft 365, Copilot & AI Agents לתפקיד Hands-On הכולל אחריות מקצה לקצה, תוך שמירה על אבטחת מידע, ממשל ארגוני ובקרה. איך יראה היום שלך? • ניהול, תחזוקה ואופטימיזציה של סביבת Microsoft 365 ארגונית. • ניהול Exchange Online, SharePoint, Teams, OneDrive. • ניהול זהויות, הרשאות ומדיניות גישה באמצעות Microsoft Entra ID. • יישום והטמעת Microsoft Copilot ופתרונות AI ארגוניים. • פיתוח, יישום, הטמעה ותחזוקה של סוכני AI באמצעות Copilot Studio, לרבות חיבור למערכות ארגוניות ותהליכי אוטומציה. • ניהול סביבת Power Platform ותהליכי אוטומציה. • יישום מדיניות אבטחת מידע, Governance ומניעת זליגת מידע. • ניהול רישוי Microsoft 365 ו-Copilot, מעקב אחר צריכת Copilot Credits ובקרת עלויות.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "94b6a1b96edb626d": {
@@ -94,7 +124,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39358161/",
     "updated_at": "2026-12-10",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-10",
+    "description": "חברת יוטרון מגייסת אינטגרטור/ית למערכות אוטומציה ומרלו״גים חכמים יוטרון היא חברה ישראלית ציבורית העוסקת בפיתוח, תכנון והקמה של מרכזים לוגיסטיים וחניונים אוטומטיים בישראל ובעולם. אם את.ה אוהב טכנולוגיה, מערכות מורכבות, עבודה עם אנשים ופתרון תקלות בזמן אמת — כנראה שזה בשבילך. מה עושים בתפקיד? • אינטגרציה בין מערכות תוכנה ובקרה - משרת שטח! • עבודה מול מערכות WMS / WCS / PLC • הרצות מערכת ובדיקות End-to-End • תחקור תקלות ופתרון בעיות בזמן אמת • עבודה מול צוותי פיתוח ובקרה • השתתפות בפרויקטים בארץ ובחו״ל, משלב האפיון וההקמה ועד התקנות והטמעות בשטח • עבודה דינמית ואינטנסיבית בסביבה טכנולוגית מתקדמת",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "72b5220054e5c3e6": {
@@ -108,7 +143,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39477386/",
     "updated_at": "2026-12-22",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-22",
+    "description": "חברה יציבה וצומחת בתחום מערכות ERP מחפשת לצרף לשורותיה תומך/ת תוכנה החברה מעניקה הכשרה מלאה ואפשרויות קידום - הזדמנות מצוינת להשתלב בתחום גם כמשרה ראשונה ולהתקדם מקצועית. תיאור התפקיד: * מענה לפניות לקוחות (טלפוני/מרחוק). * הדרכה והטמעה של מודולים במערכת. * טיפול בתקלות שוטפות ומתן פתרונות בזמן אמת. * תיעוד קריאות שירות ומעקב עד סגירתן. **העבודה במשרה מלאה א' -ה' תל אביב | חדרה | רחובות | עכו** מה אנחנו מציעים? **הכשרה מלאה על חשבון החברה** **סביבת עבודה מקצועית ונעימה** **אפשרויות קידום והתפתחות** **מקפצה אמיתית לקריירה**",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "b6e6937115b3661a": {
@@ -122,7 +162,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39547211/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-29",
+    "description": "Infinity Labs R&D מזמינה אתכם למסלול הקריירה AI Software Engineer - הכשרה מקצועית ללא עלות למתקבלים, שבסיומה אנחנו דואגים לשלב אתכם במשרת הפיתוח הראשונה שלכם אצל אחת מ-300+ החברות שעובדות איתנו. בעידן שבו AI משנה את הדרך שבה מפתחים עובדים, חברות כבר לא מחפשות רק אנשים שיודעים לכתוב קוד. הן מחפשות מהנדסי תוכנה שמבינים מערכות, ארכיטקטורה, תכנון ופתרון בעיות מורכבות - ויודעים להשתמש ב-AI בצורה חכמה כחלק מתהליך הפיתוח. במהלך ההכשרה תעברו: הכשרה אינטנסיבית המדמה סביבת R&D אמיתית, עם תהליכים, אחריות וסטנדרטים של התעשייה. למידה אקטיבית באמצעות מחקר, הסבר, ניסוי ויישום. עבודה על מערכות מורכבות, ארכיטקטורה, ביצועים וחשיבה מערכתית. שימוש ב-AI ככלי הנדסי שמעצים את יכולות המפתח - לא מחליף אותו. ליווי של מנטורים שהם אנשי פיתוח פעילים. שיבוץ בתפקידי פיתוח שבדרך כלל דורשים 2–3 שנות ניסיון.. אנחנו לא מלמדים כלי אחד או טכנולוגיה אחת. אנחנו מכשירים מהנדסי תוכנה שיודעים ללמוד, להסתגל ולהוביל גם את הדור הבא של הטכנולוגיה. מיקומי ההכשרות: רמת גן: ז'בוטינסקי 1, במתחם הבורסה (צמוד לרכבת סבידור מרכז) חיפה: נחום חת 4, מת\"מ (לא רחוק מרכבת חוף הכרמל)",
+    "experience": "ללא נסיון",
+    "scope": "היברידי",
+    "work_mode": "Hybrid",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "8bea517cfce2bf23": {
@@ -136,7 +181,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39475904/",
     "updated_at": "2026-12-22",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-22",
+    "description": "בוא.י להיות חלק מקווליטסט, חברת שירותי התוכנה מבוססי ה-AI המובילה בעולם. כאן תוכל.י לצמוח ולהתפתח בסביבה יציבה, ליהנות מהשפעה אמיתית, לעבוד עם אנשים מעולים ולהיות שותף.ה להובלה מקצועית חדשנית. אנחנו מגייסים לצוות שלנו יקנעם בודק.ת QA למשרה התחלתית התפקיד כולל: אחריות על תהליך הבדיקות החל משלב הפיתוח עד למסירה ללקוח הטמעת מערכת אצל לקוח עבודה בצוות מול צוותי הפיתוח מעורבות במערכות השונות החל משלב האפיון ועד לשלב ההטמעה מדובר על משרה מלאה לטווח הארוך - אין אפשרות לעבוד מהבית",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "b917d05437335968": {
@@ -150,7 +200,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39331865/",
     "updated_at": "2026-12-08",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-08",
+    "description": "מחפש/ת תפקיד איכות אמיתי-עם השפעה, אחריות ומקצועיות ברמה הכי גבוהה? זה בדיוק המקום שלך! ב-Flex מגדל העמק-אחד מאתרי הייצור המתקדמים באירופה עם למעלה מ-2,800 עובדים מחפשים מהנדס/ת איכות (Quality Engineer) לתפקיד רב-תחומי עם אחריות מקצה לקצה על מוצר/תחום. אצלנו איכות זה לא סעיף בעלון החברה- זה DNA. על התפקיד: אחריות מלאה - מקצה לקצה - על תחום/מוצר באתר הייצור שלנו במגדל העמק. תהיה/י הכתובת המקצועית מול הייצור, ההנדסה, הלקוח והספקים - עם יכולת אמיתית להוביל שינוי ולהשפיע. מה תעשה/י אצלנו: *הובלת חקרי כשל (Failure Analysis) והגעה ל-Root Cause אמיתי-לא \"תשובות על הדרך\" *ניהול חריגות (MRB) וקבלת החלטות איכות משמעותיות *הובלת פעולות מתקנות ומונעות (CAPA) *עבודה שוטפת מול הלקוח -כולל הצגת סטטוסים וטיפול באסקלציות *הובלת תהליכים פרואקטיביים: PFMEA, Control Plans, Risk Analysis *ניתוח נתונים וזיהוי מגמות איכות ברמה עמוקה *עבודה מול קווי ייצור -כולל הטמעת שיפורים בשטח למה דווקא Flex מגדל העמק? *חברה גלובלית מהמובילות בעולם -Flex פועלת ב-30 מדינות עם מעל 170,000 עובדים בעולם *יציבות אמיתית -אתר הייצור במגדל העמק פועל שנים ומתרחב *מערך הסעות מאורגן מכל אזור הצפון-חיפה, קריות, עכו, נהריה, כרמיאל, עפולה, יקנעם, נצרת ועוד. הגעה נוחה, בלי צורך ברכב פרטי! *חדרי אוכל מסובסדים -בשרי וחלבי, אוכל טעים ומגוון *תנאים סוציאליים מלאים + בונוסים *ביטוח בריאות + ביטוח שיניים *מתנות לחגים, ימי גיבוש, מועדוני צרכנות (הייטקזון, הוט צרכנות) *אופק קידום פנימי אמיתי -Flex ידועה בקידום מבפנים *סביבה טכנולוגית מתקדמת -עבודה עם טכנולוגיות ייצור מתקדמות בעולם האלקטרוניקה זה תפקיד למי שמחפש/ת אתגר אמיתי - לא תפקיד \"לשמור על המצב\". פה מובילים איכות, לא רק מודדים אותה. ?? מוזמנ/ת להצטרף אלינו ולבנות איתנו קריירה מק",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "a037144b8960792a": {
@@ -164,7 +219,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39516906/",
     "updated_at": "2026-12-27",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-27",
+    "description": "Raicol Crystals מגייסת מהנדס/ת לצוות הפיתוח וההנדסה, לתפקיד Hands-on המשלב עבודה מעשית במעבדה, פיתוח ואופטימיזציה של תהליכים הנדסיים, ואינטראקציה מקצועית עם לקוחות בארץ ובעולם. התפקיד כולל הובלת תהליכים משלב הפיתוח והניסויים ועד להטמעתם בייצור, תוך עבודה עם טכנולוגיות מתקדמות בתחום האופטיקה הלא-לינארית. התפקיד תכנון וביצוע ניסויים במעבדת הלייזר: חקירת כשלים ותלונות לקוח, אפיון ביצועים של גבישים (יעילות המרה, נזק לייזר, gray tracking, ציפויים). ניתוח תוצאות וכתיבת תשובות טכניות, דוחות חקירה ודוחות 8 D ללקוחות בחו\"ל. תמיכה טכנית בצוות המכירות ושיחות ישירות עם לקוחות. הרצת תהליך ייצור מוליכי גל (WG) בחדר נקי: אצוות, אפיון אופטי (הפסדים, צימוד, פרופיל אופן), תיעוד ושיפור התהליך.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "6a808d2c1129c08e": {
@@ -178,7 +238,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39512156/",
     "updated_at": "2026-12-26",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-26",
+    "description": "לנס (Ness) דרוש/ה איש/אשת DevOps לפעילות מרתקת בארגון מוביל. התפקיד כולל ניהול ותחזוקה של תשתיות ושירותי ענן בסביבת GCP, כולל טיפול במערכות, לוגים ואבטחת מידע. בנוסף, עבודה שוטפת מול צוותים טכנולוגיים לתכנון, יישום ואופטימיזציה של פתרונות ענן מתקדמים. משרה מלאה, בירושלים.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "84841f805347c918": {
@@ -192,7 +257,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39384495/",
     "updated_at": "2026-12-13",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-13",
+    "description": "לצוות הדאטה של ארגון מוביל במרכז דרוש/ה Data Scientist לתפקיד המשלב עומק טכנולוגי ואנליטי עם חיבור משמעותי לעשייה העסקית. התפקיד כולל הובלת תהליכי דאטה מקצה לקצה – מהגדרת הבעיה העסקית וחקר הנתונים, דרך פיתוח מודלים של Machine Learning ויוזמות AI ו-GenAI בסביבת Databricks ו-Python, ועד להטמעה, מדידת ביצועים והצגת תובנות למקבלי החלטות. הזדמנות להצטרף לסביבה מתקדמת ועתירת נתונים ולהשפיע ישירות על תהליכי הליבה של הארגון.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "Hybrid",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "92447ec186698132": {
@@ -206,7 +276,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39453883/",
     "updated_at": "2026-12-20",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-20",
+    "description": "Cellact היא חברת טכנולוגיה ותקשורת ישראלית הקיימת משנת 2000, המפתחת פלטפורמות תוכנה ואפליקציות בתחום התקשורת הסלולרית לעסקים ולמפעילים בארץ ובעולם, ופועלת גם כמפעיל סלולרי וירטואלי בישראל. מטרת התפקיד היא ניהול, תחזוקה ושיפור תשתיות המחשוב והתקשורת של החברה, הבטחת זמינות ושרידות המערכות המבצעיות ושילוב AI ואוטומציה לייעול עבודת מחלקת ה-IT. העובד ישתלב לצד מנהל ה-IT ויחליף עובד קיים. תחומי אחריות • ניהול, תחזוקה, שדרוג, התקנה וניטור של שרתי החברה בסביבות Production ומעבדה. • אבחון ופתרון תקלות במערכות מבצעיות, לרבות טיפול עצמאי בהתאם להרשאות ולנהלים. • הקמה ותחזוקה של Firewalls, Switches ו-Routers. • ניהול סביבות וירטואליות, אחסון, גיבויים ושרידות. • מתן מענה לדרישות תשתית עבור שירותים חדשים ומחלקת הפיתוח. • פיתוח והטמעת סוכני AI ואוטומציות עבור מחלקת ה-IT לצורך ניטור, ניתוח תקלות, תיעוד וייעול פעולות חוזרות.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "109d8662934254ad": {
@@ -220,7 +295,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39303384/",
     "updated_at": "2026-12-06",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-06",
+    "description": "MATRIX צפון מגייסת בוגרי/בוגרות תואר מדמ\"ח, הנדסת תוכנה או מחשבים. הזדמנות להשתלב במערך הפיתוח של המערכות המתקדמות בתעשייה, לפיתוח כלי בדיקות אוטומציה בשילוב AI. התפקיד כולל הכשרה ממוקדת ומעמיקה, בדגש על הטכנולוגיות המובילות בתחום.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "1a98f4795327475e": {
@@ -234,7 +314,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39510275/",
     "updated_at": "2026-12-25",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-25",
+    "description": "אנו מחפשים data Engineer מנוסה להצטרפות לצוות ה-R D שלנו בקפריסין, התפקיד דורש מעבר לקפריסין! התפקיד כולל תכנון, בנייה ותחזוקה של פייפליינים מתקדמים לעיבוד נתוני טלמטריה ימית, תמונות ממצלמות כלי שיט והתרעות בזמן אמת. הזדמנות מצוינת להוביל תשתיות נתונים מקצה לקצה בסביבה מורכבת של תקשורת ימית לסירוגין. תחומי אחריות: פיתוח פייפליינים ( ETL /ELT): בנייה ותפעול של פייפליינים אמינים בפייתון לעיבוד נתוני טלמטריה ותמונות מצלמה, תוך התמודדות עם טעינות חלקיות וכשלים. ניהול דאטה עבור מודלי AI: סינון וגרסון של תמונות ותיוגים (בכלים כגון Label Studio), שמירה על חלוקה נכונה של הדאטה (Train/Val/ TEST Splits) והגדרת חוקי איכות תיוג. ניטור אמינות ועדכניות נתונים: מעקב אחר קצב העלאת הנתונים מכלי שיט, סנכרון תאריכים וזמנים (Timestamps) ושחזור מעבר מידע שנקטע ללא כפילויות. דאשבורדים ומדדים תפעוליים: תכנון טבל תכנון טבלאות דיווח ב- data Warehouse (כגון PostgreSQL / S3) אבטחה וממשל נתונים",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "c63458568045df0b": {
@@ -248,7 +333,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39488539/",
     "updated_at": "2026-12-23",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-23",
+    "description": "• ניתוח, אפיון ומיפוי מקורות מידע פנים וחוץ ארגוניים ומבני נתונים רלציוניים ולא רלציוניים. • פיתוח סקריפטים לצורך עיבוד, הסבה, קליטה וייצוא של מידע בין מערכות ומאגרי נתונים. • הכנת נתונים לצורך הקמה ואימון של מודלי AI. • איתור ומיפוי מקורות מידע חיצוניים ושימוש בכלי פיתוח מבוססי AI. • השתלבות בניתוח מערכות קיימות ובהקמת מערכות חדשות, תוך עבודה על מספר פרויקטים במקביל. משרה מלאה בתל אביב/ירושלים.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "Hybrid",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "ba6bc9b6a372cf2d": {
@@ -262,7 +352,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39468323/",
     "updated_at": "2026-12-21",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-21",
+    "description": "מפתח פולסטאק AI - אחראי על פיתוח ו/או עיצוב פתרונות מבוססי אינטרנט עבור הקבוצה. עבודה בצוות מפתחים,ביצירה, תחזוקה ועדכון של פתרונות הקבוצה * כתיבת קוד מעוצב היטב, ניתן לבדיקה ויעיל באמצעות שיטות פיתוח תוכנה מיטביות. * יצירת פריסת פתרונות מבוססי אינטרנט/ממשק משתמש על ידי שימוש בשיטות HTML/CSS. * שילוב נתונים משירותי קצה ומסדי נתונים שונים באמצעות PHP, MySQL. * איסוף וחידוד מפרטים ודרישות על בסיס צרכים טכניים. * יצירה ותחזוקה של תיעוד תוכנה. * אחריות לתחזוקה והרחבה של פתרונות מבוססי אינטרנט.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "7bc4040f4075b9ba": {
@@ -276,7 +371,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39414724/",
     "updated_at": "2026-12-16",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-16",
+    "description": "• פיתוח מקצה לקצה של פיצ'רים מורכבים במערכות החברה. • כתיבת קוד נקי, יעיל, מאובטח ובר תחזוקה. • ארכיטקטורה ועיצוב של רכיבי תוכנה חדשים ושיפור קיימים. • עבודה בצוות Agile ושיתוף פעולה הדוק עם מנהלי פרויקטים, מובילי יידע • פתרון בעיות מורכבות (Troubleshooting) וייעול ביצועי מערכות",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "764a9e5ddfe828ea": {
@@ -290,7 +390,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39399885/",
     "updated_at": "2026-12-15",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-15",
+    "description": "במסגרת התפקיד: • אחריות שוטפת לתפעול ותחזוקה של מערכות מידע. • עבודה עם מערכות WEB, PLM, BI • ניתוח צורכי משתמשים, אפיון והטמעה. • תמיכה והדרכת משתמשים. • זיהוי הזדמנויות לשילוב פתרונות AI בתהליכים עסקיים והנדסיים. • בחינה והטמעה של טכנולוגיות וכלים מבוססי AI לשיפור וייעול תהליכי עבודה.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "a5b8cf0eedc30998": {
@@ -304,7 +409,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39310053/",
     "updated_at": "2026-12-06",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-06",
+    "description": "תיאור המשרה הגדרה ואפיון של כלים ותהליכים לשיפור סביבת העבודה בתחומי תשתיות התקשורת המפעלית. תמיכה במהנדסי מערכת ומנהלי הפרויקטים בהיבט התקשורתי והנדסה תקשובית. תמיכה בפתרון תקלות ואיתור עומסים תקשורתיים בתשתיות המפעליות. הגדרה ואפיון של ממשקים בין כלי ניהול התקשורת לסביבות מערכתיות תומכות מפעליות. ניהול ברמת System Admin של תוכנות NAC. תמיכה בפרויקטים משלב התכנון דרך ניסויים, פעילויות שוטפות, הקמת תשתיות ועד מסירה ללקוחות. תמיכה וסיוע למוקד בפתרון תקלות כדרג 2. חיבור/ניתוק נקודות תקשורת בכלל המבנים במפעל. הגדרה, אכיפה וכתיבת נהלי עבודה בנושאי עדכוני גרסאות הקשחות מתגים והפעלת כלי ניטור.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "ea6a4927212b3700": {
@@ -318,7 +428,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39304980/",
     "updated_at": "2026-12-06",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-06",
+    "description": ".תיאור המשרה פיתוח אלגוריתמים מתקדמים עבור מערכות מורכבות בחזית הטכנולוגיה, משלבי בדיקת היתכנות ומחקר, עד ל-fixed point design ותמיכה בתהליך מימוש ובדיקות מעבדה. התפקיד כולל: פיתוח אלגוריתמים מתקדמים לעיבוד אות ותקשורת, כתיבת מודלים וסימולציות ב-Matlab/Python, פיתוח משלב האפיון הראשוני והמחקר, ותמיכה במימוש אלגוריתמים ב-FPGA/SW.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "fe2d5eb271467fae": {
@@ -332,7 +447,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39243610/",
     "updated_at": "2026-11-30",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-11-30",
+    "description": "About the Role ISCAR is looking for a Data Engineer to develop data solutions and contribute to the infrastructure supporting our data and AI service As part of our Data & AI Infrastructure team, you will work in a global manufacturing environment, supporting business decisions across operations, manufacturing, supply chain, and logistics. The role combines end-to-end BI development, data engineering, and infrastructure operations What You Will Do Develop and maintain scalable data pipelines, ETL/ELT processes, and DWH solutions integrating multiple enterprise systems Deliver end-to-end BI solutions, from requirements gathering and data modeling to Power BI semantic models and dashboards Optimize SQL queries, data models, and pipelines, and implement data quality checks and monitoring Collaborate with business stakeholders, developers, and IT teams to turn business needs into practical data solutions Contribute to the maintenance and monitoring of AKS clusters and containerized data and AI services Develop and maintain CI/CD pipelines and support platform reliability through logging, alerting, and troubleshooting Support integrations with Azure AI Foundry and LLM services, including connectivity, authentication, and operational monitoring",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "ae01fde96b7a3cf8": {
@@ -346,7 +466,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39280774/",
     "updated_at": "2026-12-03",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-03",
+    "description": "דרוש/ה סטודנט/ית לתפקיד בקר/ית SOC לארגון ביטחוני מוביל | באר יעקב רוצה לצבור ניסיון מעשי בסייבר, לעבוד בסביבה ביטחונית מתקדמת ולשלב עבודה עם הלימודים? זו ההזדמנות שלך להתחיל קריירה אמיתית בתחום! מה כולל התפקיד? ניטור ובקרה של אירועי אבטחת מידע עבודה בסביבת SOC מתקדמת עבודה במשמרות – כולל לילות וסופי שבוע הכשרה מקצועית וליווי צמוד",
+    "experience": "ללא נסיון",
+    "scope": "משרה חלקית",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "7192e9cc1924c12d": {
@@ -360,7 +485,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39432641/",
     "updated_at": "2026-12-17",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-17",
+    "description": "אנו מגייסים ?Integration Engineer לגוף פיננסי גדול בצוות האחראי על תפעול, תחזוקה ואינטגרציה של פלטפורמות Salesforce והמערכות הארגוניות התומכות בהן. התפקיד כולל עבודה עם Salesforce, Agentforce, Marketing Cloud, Data Cloud, כלי DevOps ו-CI/CD, ממשקי API, Apigee, Informatica ומערכות ארגוניות נוספות.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "f1b1a40de6eb6a69": {
@@ -374,7 +504,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39477766/",
     "updated_at": "2026-12-22",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-22",
+    "description": "הצטרפו ל-QualityAI וקחו חלק בעשייה חדשנית ומשפיעה בעולמות הטכנולוגיה. כשותפה אסטרטגית להנדסת איכות (Quality Engineering) מבוססת AI, אנו מסייעים לארגונים לתכנן, לפתח ולתפעל במהירות ובביטחון מערכות ומוצרים קריטיים. אצלנו תוכלו להשתלב בפרויקטים משמעותיים, להיחשף לטכנולוגיות מתקדמות ולהתפתח בסביבה יציבה, מקצועית ואנושית. QualityAI מגייסת Software Tester (Sensors System). במסגרת התפקיד: - ביצוע תהליך הבדיקות מקצה לקצה. - תכנון, כתיבה וביצוע של תרחישי בדיקה מקיפים. - ביצוע בדיקות API ואינטגרציה. - ביצוע ניתוח לוגים ובדיקות ידניות של ממשק משתמש.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "48a6963e5915c63b": {
@@ -388,7 +523,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39270533/",
     "updated_at": "2026-12-02",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-02",
+    "description": "לחברה טכנולוגית גדולה ומובילה באזור הצפון דרוש/ה מפתח/ת תוכניות בדיקה. התפקיד כולל תכנון, פיתוח וביצוע של תוכניות בדיקה אוטומטיות למערכות תוכנה מורכבות. מה כולל התפקיד? פיתוח בדיקות מקצה לקצה לפי צורכי הפרויקט, מניתוח הדרישות ועד להרצת הבדיקות והפקת דוחות. הגדרת אמצעי הבדיקה הנדרשים, ותכנון הארכיטקטורה והתכן של פתרונות האוטומציה. תכן ומימוש של תשתיות בדיקה וסימולציות. מימוש האוטומציה ובדיקת נכונותה. כתיבת מפרטי בדיקות ומסמכי תוצאות (STP, STD, STR). הרצת תוכניות הבדיקה וניהול התקלות. ניהול תוכנית העבודה.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "2e81a80d809a452b": {
@@ -402,7 +542,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39462794/",
     "updated_at": "2026-12-21",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-21",
+    "description": "iFOR Fintech, the technological division of the iFOREX Group, is a leading fintech development company, building the financial systems used by iFOREX and supporting the global marketing efforts of our leading trading platform, is seeking a hands-on, curious, and product-minded engineer who is passionate about AI and automation and enjoys turning business challenges into practical technology solutions. Key Responsibilities • Identify business needs and proactively propose AI-powered solutions. • Design, build, deploy, and maintain AI agents and automated workflows using LLMs and automation platforms. • Develop API integrations and write custom scripts to connect internal and external systems. • Translate business requirements into scalable technical solutions with measurable success criteria. • Test, monitor, and optimize AI solutions for accuracy, reliability, performance, and cost. • Take end-to-end ownership of solutions, from concept to production and continuous improvement",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "f040f978b42d7f56": {
@@ -416,7 +561,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39448696/",
     "updated_at": "2026-12-20",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-20",
+    "description": "דרוש/ה מומחה/ית BI לתפקיד מרכזי, הכולל אחריות על פיתוח, תחזוקה ושיפור פתרונות ה־BI בארגון ועבודה צמודה מול היחידות העסקיות. התפקיד מתאים למי שיודע/ת להבין צורך עסקי, לתרגם אותו למודל נתונים, דוח או דשבורד ברור, וללוות את המשתמשים עד לקבלת תוצר אמין ושימושי. מה כולל התפקיד? פיתוח ותחזוקה של דוחות ודשבורדים ב־Power BI. בניית מודלי נתונים, מדדים ו־KPI’s בהתאם לצרכים העסקיים. עבודה ישירה מול מנהלים ומשתמשים ביחידות הביזנס: איסוף דרישות, הבנת הצורך, אפיון הפתרון והצגת התוצרים. חיבור נתונים ממקורות שונים ובדיקת איכות, שלמות ואמינות הנתונים. תמיכה במשתמשים, הדרכה ושיפור מתמיד של פתרונות ה־BI הקיימים. שימוש באוטומציה כחלק מתהליכי ה־BI — למשל רענון נתונים, הפצת דוחות, התראות וחיבורים בין מקורות מידע. תיעוד הפתרונות ושמירה על ידע ארגוני מסודר.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "d2d6853bd2207777": {
@@ -430,7 +580,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39437923/",
     "updated_at": "2026-12-17",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-17",
+    "description": "חברת Mertens - MalamTeam מגייסת מיישמ.ת הגנת סייבר מנוסה לארגון ביטחוני בירושלים. תיאור התפקיד עבודה בצוות תקשורת הכוללת יישום שיטות אבטחת מידע וסייבר בתחום התקשורת בהתאם להנחיות מדור אבט\"מ והגנת הסייבר של מ\"י, וכן ניטור, בדיקות ותפעול אירועי אבטחת מידע בתחום התקשורת. בנוסף, התפקיד כולל קבלת צרכים מלקוחות ומסמכי ייזום של הצוות ופרויקטים, אפיון טופולוגיה, טכנולוגיה, רכיבים ותצורות חיבור, בדיקת מוצרים חדשים והטמעתם, והקמת סביבת פיילוט וביצוע בדיקות התאמה בהתאם לדרישות. כמו כן, התפקיד כולל תחזוקה של ציוד התקשורת בכל הארץ ממרכז התקשורת, תחזוקת הציוד והממשקים בליבת הרשת באתרי ה-DC, אחריות על זמינות הרשת כולל הוצאת דוחות להנהלה ועמידה ב-SLA, תיאום וסנכרון בין גורמים פנים-ארגוניים ומול חברות חוץ, ובדיקת טכנולוגיות חדשות בשוק התקשורת ואבטחת המידע.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "e6827deba87fbd48": {
@@ -444,7 +599,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39437315/",
     "updated_at": "2026-12-17",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-17",
+    "description": "חברת Mertens Malam Team מגייסת אנליסט.ית SOC לארגון ביטחוני מוביל בבאר יעקב התפקיד כולל ניטור אירועי אבטחת מידע וסייבר בסביבה טכנולוגית מתקדמת. הזדמנות מצוינת להשתלב בעולם הסייבר ולצבור ניסיון מקצועי במהלך הלימודים. העבודה במשמרות, שלוש פעמים בשבוע, כולל לילות וסופי שבוע.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "79f14283621f85cd": {
@@ -458,7 +618,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39437391/",
     "updated_at": "2026-12-17",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-17",
+    "description": "חברת Mertens - MalamTeam מגייסת איש.ת תשתיות אבטחת מידע וסייבר לארגון פיננסי מוביל בראשון לציון תיאור משרה: התפקיד כולל ניהול, תפעול ותחזוקה שוטפת של מערכות ומוצרי אבטחת מידע וסייבר בארגון, תוך אחריות על הגנה על מערכות המידע, ניהול זהויות והרשאות, אבטחת תחנות קצה ומניעת דלף מידע. במסגרת התפקיד, עבודה עם מערכות לניהול זהויות והרשאות כגון AD, IDM ו-CyberArk, תחזוקת פתרונות אבטחת תחנות קצה כגון EDR ו-ObserveIT, ניהול מוצרי הלבנה והשחרת קבצים (CDR, SB) ומערכות למניעת דלף מידע (DLP). בנוסף, תפעול ותחזוקת מערכות הגנת סייבר, לרבות מערכות מלכודות (Deception), זיהוי ומיפוי חשיפות אבטחה, טיפול באיומי פישינג ומתן מענה לאירועי אבטחה.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "0a279f676333aea0": {
@@ -472,7 +637,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39411988/",
     "updated_at": "2026-12-15",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-15",
+    "description": "לאלקטרה קמעונאות דרוש/ה מיישם/ת אבטחת מידע וסייבר לתפקיד Hands-on הכולל אחריות על יישום, תפעול ותחזוקה של פתרונות אבטחת מידע בסביבה ארגונית מגוונת ומרובת מערכות. איך יראה היום שלך? • יישום, תפעול ותחזוקה של פתרונות אבטחת מידע. • טיפול בהתראות אבטחה, תחקור ראשוני של אירועי סייבר ומעקב אחר הטיפול עד לסגירתם. • זיהוי חולשות אבטחה, מעקב אחר תיקונן וביצוע בקרות הקשחה. • עבודה שוטפת מול ספקי אבטחת מידע, שירותי SOC וגורמי תשתיות. • תיעוד שיטתי של אירועי אבטחת מידע וסייבר, לרבות תיאור האירוע, הפעולות שבוצעו, הגורמים שאליהם דווח, תוצאות הטיפול וסטטוס הסגירה, לצורכי בקרה וביקורת פנימית.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "cdf2e68de51c01c1": {
@@ -486,7 +656,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39475999/",
     "updated_at": "2026-12-22",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-22",
+    "description": "TrustNet is looking for a network and information security specialist. The role includes Working with the world's leading information security vendors Implementation, maintenance and troubleshooting Specializing in the world of Network Security Developing and deepening knowledge of leading information security solutions and certifications from the top vendors",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "6b0466def7d2273f": {
@@ -500,7 +675,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39383621/",
     "updated_at": "2026-12-14",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-14",
+    "description": "לארגון גדול ומוביל בתל אביב דרוש/ה SOC Analyst / בקר/ית אבטחת מידע להשתלבות בצוות אבטחת מידע וסייבר. תיאור התפקיד: - ניטור ובקרה של מערכות אבטחת מידע וסייבר. - ניתוח, חקירה וטיפול בהתראות ובאירועי אבטחת מידע. - עבודה עם מערכות SIEM וכלי אבטחת מידע מתקדמים. - תיעוד, מעקב וטיפול באירועים עד לסגירתם. - עבודה מול צוותי תשתיות, תקשורת ואבטחת מידע.",
+    "experience": "1-2 שנים",
+    "scope": "משרה חלקית",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "ddacc13f372a2c5d": {
@@ -514,7 +694,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39335247/",
     "updated_at": "2026-12-08",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-08",
+    "description": "דרוש/ה אנליסט/ית SOC – Tier 1 ליחידה מסווגת | סביבת עבודה מתקדמת ומאתגרת ליחידה טכנולוגית מסווגת דרוש/ה אנליסט/ית SOC Tier 1 להשתלבות בצוות סייבר מקצועי, הפועל בסביבת אבטחת מידע מתקדמת ובמשמרות 24/7. שכר שעתי 64.5 ש\"ח לשעה כולל דמי הבראה תנאים סוציאלים מלאים מהיום הראשון - קרן פנסיה מוגברת קרן השתלמות אישית תיאור התפקיד: • ניטור, זיהוי ותגובה לאירועי אבטחת מידע בזמן אמת • עבודה עם מערכות SIEM מתקדמות • ניתוח תעבורת רשת, לוגים והתראות אבטחה • תחקור ראשוני של אירועי סייבר והעברת ממצאים לגורמים רלוונטיים • עבודה מול מערכות הגנה, רשתות וענן • עבודה בצוות מקצועי, בסביבה דינמית ומאתגרת",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "4158d2bb2fe05c5b": {
@@ -528,7 +713,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39544247/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-29",
+    "description": "אנו מחפשים מיישם/ת סייבר שיצטרף/תצטרף לצוות אבטחת המידע ויהיה/תהיה אחראי/ת על הטמעת מערכות הגנה, תפעולן השוטף והטיפול באירועי אבטחה. מעקב וליווי של פרויקטי התקנה והקשחה של מערכות סייבר בארגון תחקור ארועי אבטחה ומתן מענה בזמן אמת תפעול שוטף של פלטפורמת TrendAI Vision One עבודה מול צוותי IT, רשתות ופיתוח תיעוד, דיווח ושיפור תהליכי עבודה",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "eaf868c225c17e21": {
@@ -542,7 +732,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39544266/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-29",
+    "description": "אחריות על זיהוי, תגובה ומניעת איומי סייבר ,מתן שירות בנושא אבטחת מידע כלל ארגוני, ידע כללי ב- DLP SIEM/SOC FW מתן מענה לדרישות רגולטוריות, התפקיד כולל ניטור ותגובה בזמן אמת, תחקור אירועי אבטחת מידע במערכת SIEM.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "73c7ab3cb7e79ef6": {
@@ -556,7 +751,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39391107/",
     "updated_at": "2026-12-14",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-14",
+    "description": "מדובר במשרת חוקר/ת סייבר בצוות SOC ארגוני, ברמת Tier 2–3. התפקיד כולל ניטור, זיהוי וחקירה מעמיקה של אירועי סייבר, ניתוח התראות חשודות, ביצוע Threat Hunting, עבודה עם מערכות SIEM/SOAR ו-EDR/XDR, חקירת אירועים ברמת רשת, תחנות קצה, משתמשים וסביבות ענן, וכן ביצוע פעולות ראשוניות לבלימת איומים וטיפול באירועים. בנוסף, התפקיד כולל כתיבת דוחות חקירה, תיעוד אירועים ועבודה מול צוותי Incident Response. **תנאי עבודה:** - **משרה מלאה (100%).** - **עבודה באתר הלקוח בהר חוצבים, ירושלים.** - **עבודה במשמרות ובזמינות 24/7, כולל סופי שבוע וחגים.** - **כוננויות On-Call בהתאם לצורך.** - נדרשת ניידות. מדובר בתפקיד שמיועד לאנשים עם ניסיון מעשי בתחום ה-SOC ויכולת לבצע חקירות עצמאיות, ולא בתפקיד התחלתי.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "15b6f9079bfc4d88": {
@@ -570,7 +770,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39268633/",
     "updated_at": "2026-12-02",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-02",
+    "description": "השתלבות בתפקיד בקר/ית SOC - עבודה כחלק מצוות בארגון מוביל עשייה מקצועית מיוחדת מאתגרת מעניינת ובעלת משמעות , משמרות 24/7 הזדמנות להתפתחות מקצועית משמעותית",
+    "experience": "ללא נסיון",
+    "scope": "משרה חלקית",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "964e049d873bc6c6": {
@@ -584,7 +789,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39318869/",
     "updated_at": "2026-12-07",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-07",
+    "description": "לנס (Ness) דרוש/ה מיישמ/ת אבטחת מידע. התפקיד כולל אחריות על יישום, תפעול ותחזוקת מערכות אבטחת מידע ארגוניות, הובלת תהליכי הקשחה ושיפור בקרה. בנוסף, ליווי פרויקטים טכנולוגיים והטמעת סטנדרטים אחידים בסביבת Microsoft 365. משרה מלאה, בקיבוץ מעגן מיכאל.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "6d596916a22a1560": {
@@ -598,7 +808,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39316817/",
     "updated_at": "2026-12-06",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-06",
+    "description": "חברת Mertens - MalamTeam מגייסת SOC לארגון במרכז תיאור משרה: יישום, ניהול, תפעול ותחזוקה של מערכות אבטחת מידע ותשתיות מחשוב. התפקיד כולל עבודה עם מוצרי הגנה ואבטחה, הקשחת שרתים ותחנות קצה, טיפול בתקלות, ניתוח לוגים ועבודה בסביבות תקשורת, וירטואליזציה ושרתים.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "9be31cdcf3c18197": {
@@ -612,7 +827,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39262800/",
     "updated_at": "2026-12-01",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-01",
+    "description": "אנחנו בבינת תקשורת מחשבים מגייסים איש/אשת מכירות להובלת פתרונות ושירותי אבטחת מידע וסייבר ללקוחות אסטרטגיים. התפקיד משלב הובלת תהליכי מכירה מקצה לקצה, פתיחת דלתות, ניהול קשרים עסקיים ארוכי טווח וסגירת עסקאות מורכבות ומשמעותיות. מה בתפקיד? הובלת תהליכי מכירה מורכבים ללקוחות Enterprise פתיחת דלתות ופיתוח הזדמנויות עסקיות חדשות ניהול קשרים עם לקוחות קיימים וחדשים אפיון צרכים עסקיים וטכנולוגיים ובניית פתרונות מותאמים עבודה מול יצרנים וגורמים מקצועיים בארגון ניהול משא ומתן וסגירת עסקאות בהיקפים משמעותיים",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "2c423b183dd63d9d": {
@@ -626,7 +846,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39510389/",
     "updated_at": "2026-12-25",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-25",
+    "description": "חברת Mertens Malam Team מגייסת מהנדס.ת סייבר לאמל\"ח לארגון ביטחוני מוביל ביהוד. במסגרת התפקיד הגדרת ארכיטקטורת הגנה ופתרונות סייבר למערכות לחימה קריטיות ולסביבות IT, גיבוש תקנים, מתודולוגיות ומדיניות הגנת סייבר, אפיון כלי הגנה והובלת פרויקטים ותהליכי הטמעה מקצה לקצה. התפקיד כולל הובלה מקצועית של צוותי הטמעה וצוותים אדומים, בדיקות חדירות, מחקר ופיתוח יכולות הגנה מתקדמות ובחינת פתרונות וטכנולוגיות חדשניות. הזדמנות להשתלב בפרויקטים טכנולוגיים מורכבים בעלי תרומה משמעותית לביטחון המדינה.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "233e7e4ea18e6cb6": {
@@ -640,7 +865,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39385198/",
     "updated_at": "2026-12-13",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-13",
+    "description": "אנחנו בחברת אמרל מחפשים מהנדס/ת QA למערכות Embedded ביצוע בדיקות ידניות למוצרי Embedded ומערכות משולבות חומרה ותוכנה ביצוע בדיקות מערכת ובדיקות פונקציונליות ניתוח דרישות, כתיבת תרחישי בדיקה (Test Cases) ומסמכי בדיקות איתור, תיעוד וחקירת תקלות במערכות Embedded ביצוע בדיקות אינטגרציה בין רכיבי חומרה, תוכנה ו־Firmware עבודה שוטפת בשיתוף פעולה עם צוותי הפיתוח, התוכנה וה־Firmware",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "Hybrid",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "8874b48f01218957": {
@@ -654,7 +884,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39535906/",
     "updated_at": "2026-12-28",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-28",
+    "description": "במסגרת התפקיד: ביצוע בדיקות במערכת אחריות על מעקב וטיפול שוטף בתקלות. ביצוע בדיקות במערכת. עבודה מול ממשקים מרובים בארגון.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "2eeaf73472f95e04": {
@@ -668,7 +903,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39546546/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-29",
+    "description": "הצטרפו ל-QualityAI וקחו חלק בעשייה חדשנית ומשפיעה בעולמות הטכנולוגיה. כשותפה אסטרטגית להנדסת איכות (Quality Engineering) מבוססת AI, אנו מסייעים לארגונים לתכנן, לפתח ולתפעל במהירות ובביטחון מערכות ומוצרים קריטיים. אצלנו תוכלו להשתלב בפרויקטים משמעותיים, להיחשף לטכנולוגיות מתקדמות ולהתפתח בסביבה יציבה, מקצועית ואנושית. QualityAI מגייסת בודק/ת תוכנה בעל/ת ניסיון מעשי של לפחות שנה, בבדיקות ידניות על Web, בדיקות API, עבודה עם דאטה בייסים ופוסטמן, בדיקות UI, ובהקהנד במסגרת התפקיד: - כתיבת תרחישי בדיקה (Test Cases) בהתאם לדרישות ולמפרטים של המערכת. - ביצוע בדיקות, הרצת תרחישי בדיקה ותיעוד תקלות. - ביצוע פעילויות אימות ותיקוף של המערכת (Verification & Validation). - ניתוח תוצאות בדיקות וסיוע בתהליכי איתור תקלות, troubleshooting וניתוח גורמי שורש (Root Cause Analysis). - השתתפות בבדיקות קבלה מול לקוחות ובאירועי אבני דרך בפרויקט. - עבודה בשיתוף פעולה עם צוותי הנדסת מערכת, פיתוח, אינטגרציה ו-QA. - הבטחת עקיבות מלאה בין דרישות המערכת, תרחישי הבדיקה ותוצאות הבדיקות (Traceability).",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "ab47e3541070705f": {
@@ -682,7 +922,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39334069/",
     "updated_at": "2026-12-08",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-08",
+    "description": "לחברת איתוראן נדרש.ת בודק.ת תוכנה בצוות Ima2. תנאים מעולים למתאימים.ות!",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "ac7a20dd0034779c": {
@@ -696,7 +941,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39475923/",
     "updated_at": "2026-12-22",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-22",
+    "description": "הצטרפו ל-QualityAI וקחו חלק בעשייה חדשנית ומשפיעה בעולמות הטכנולוגיה. כשותפה אסטרטגית להנדסת איכות (Quality Engineering) מבוססת AI, אנו מסייעים לארגונים לתכנן, לפתח ולתפעל במהירות ובביטחון מערכות ומוצרים קריטיים. אצלנו תוכלו להשתלב בפרויקטים משמעותיים, להיחשף לטכנולוגיות מתקדמות ולהתפתח בסביבה יציבה, מקצועית ואנושית. אנחנו מחפשים בודק/ת איכות מערכות (System QA Tester) במסגרת התפקיד: תכנון והגדרת בדיקות: כתיבת תוכניות בדיקה (Test Plans) ומקרי בחינה (Test Cases) מפורטים, מקיפים ומבניים היטב. הערכה, תעדוף, תכנון ותיאום של פעילויות הבדיקה. ניהול ותיעוד באגים: זיהוי, רישום, תיעוד יסודי ומעקב אחר באגים, לצד מעקב אחר תוצאות תהליך הדיבוג (Debugging). בדיקות רגרסיה: ביצוע בדיקות רגרסיה מקיפות לאחר תיקון באגים. פיתוח תהליכי בדיקה: פיתוח ויישום תהליכי בדיקה עבור מוצרים חדשים וקיימים כדי לענות על צורכי הלקוחות. עבודה מול צוותים פנימיים: ממשק שוטף עם צוותים פנימיים (כגון מפתחים ומנהלי מוצר) לצורך זיהוי והבנת דרישות המערכת.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "185762cb8d1f46eb": {
@@ -710,21 +960,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39475942/",
     "updated_at": "2026-12-22",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "ce60c25364825c94": {
-    "id": "ce60c25364825c94",
-    "source": "Drushim IL",
-    "category": "cat24",
-    "external_id": "39320123",
-    "company": "דוד וגוליית פארמה",
-    "title": "רפרנט/ית הבטחת איכות (QA) למפעל פארמה",
-    "location": "קריית מלאכי",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39320123/",
-    "updated_at": "2026-12-07",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-22",
+    "description": "הצטרפו ל-QualityAI וקחו חלק בעשייה חדשנית ומשפיעה בעולמות הטכנולוגיה. כשותפה אסטרטגית להנדסת איכות (Quality Engineering) מבוססת AI, אנו מסייעים לארגונים לתכנן, לפתח ולתפעל במהירות ובביטחון מערכות ומוצרים קריטיים. אצלנו תוכלו להשתלב בפרויקטים משמעותיים, להיחשף לטכנולוגיות מתקדמות ולהתפתח בסביבה יציבה, מקצועית ואנושית. אנחנו מחפשים בודק/ת מערכות (System Tester) להצטרפות לצוות שלנו ולקחת חלק בתהליכי אימות ותיקוף (Verification & Validation) של מערכות תעופתיות מורכבות, בסביבת פיתוח רב-תחומית. תחומי אחריות: - ביצוע בדיקות ברמת המערכת (System-Level Testing) בהתאם למסמכי מערכת ולמסמכי אפיון ודרישות. - כתיבה ותחזוקה של נהלי בדיקות (Test Procedures) ותסריטי בדיקה (Test Cases). - תיעוד, מעקב וניהול תקלות לאורך מחזור חיי הפיתוח. - עבודה בשיתוף פעולה עם מהנדסי מערכת וצוותי פיתוח לצורך חקירת תקלות וסיוע במציאת פתרונות. - ניתוח תוצאות הבדיקות ווידוא עמידת המערכת בדרישות שהוגדרו.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "d35f1c1bd0f27b8d": {
@@ -738,7 +979,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39438664/",
     "updated_at": "2026-12-18",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-18",
+    "description": "בוא.י להיות חלק מקווליטסט, חברת שירותי התוכנה מבוססי ה-AI המובילה בעולם. כאן תוכל.י לצמוח ולהתפתח בסביבה יציבה, ליהנות מהשפעה אמיתית, לעבוד עם אנשים מעולים ולהיות שותף.ה להובלה מקצועית חדשנית. אנחנו מחפשים אנחנו מחפשים Junior QA Engineer להצטרף לצוות שלנו במודיעין. במסגרת התפקיד: - ביצוע בדיקות ברמת המערכת על בסיס מסמכי מערכת ומפרטים. - כתיבה ותחזוקה של נהלי בדיקות מערכת ותסריטי בדיקה. - תיעוד, מעקב וניהול תקלות לאורך מחזור חיי הפיתוח. - עבודה משותפת עם מהנדסי מערכת וצוותי פיתוח לצורך חקירת תקלות ותמיכה בפתרונן. - ניתוח תוצאות הבדיקות ווידוא עמידת המערכת בדרישות שהוגדרו.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "6b958bc3d5f60c83": {
@@ -752,7 +998,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39443110/",
     "updated_at": "2026-12-20",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-20",
+    "description": "הצטרפו ל-QualityAI וקחו חלק בעשייה חדשנית ומשפיעה בעולמות הטכנולוגיה. כשותפה אסטרטגית להנדסת איכות (Quality Engineering) מבוססת AI, אנו מסייעים לארגונים לתכנן, לפתח ולתפעל במהירות ובביטחון מערכות ומוצרים קריטיים. אצלנו תוכלו להשתלב בפרויקטים משמעותיים, להיחשף לטכנולוגיות מתקדמות ולהתפתח בסביבה יציבה, מקצועית ואנושית. QualityAI מגייסת בודק/ת מערכות (System Tester) – אזור צפון הארץ . אנחנו מחפשים בודק/ת מערכות ואינטגרציה להצטרפות לצוות שלנו. התפקיד כולל ניתוח דרישות מערכת, תכנון וביצוע בדיקות ברמת המערכת, השתתפות בפעילויות אינטגרציה וניתוח תוצאות הבדיקות, במטרה להבטיח את תקינות המערכת, אמינותה וביצועיה. תחומי אחריות: - ניתוח דרישות מערכת ותרגומן למפרטי בדיקות מפורטים. - הכנה, סקירה ותחזוקה של מסמכי בדיקות ונהלי בדיקה. - תכנון, פיתוח וביצוע בדיקות ברמת המערכת בסביבת מעבדות. - ביצוע סקירות בדיקה והשתתפות בפעילויות אינטגרציה מערכתיות. - ניתוח תוצאות הבדיקות, זיהוי תקלות ברמת המערכת וביצוע חקר שורש התקלה (Root Cause Analysis). - דיווח על תקלות, מעקב אחר הטיפול בהן ואימות תיקונן. - הערכת השפעת התקלות על תפקוד המערכת וביצועיה הכוללים. - ביצוע פעילויות אינטגרציה ובדיקות באתרים חיצוניים, לרבות מחוץ למשרדי החברה. - עבודה בשיתוף פעולה עם צוותים רב-תחומיים וממשקים רבים לאורך תהליכי הבדיקות והאינטגרציה.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "0da134b5a1521a0c": {
@@ -766,7 +1017,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39459336/",
     "updated_at": "2026-12-21",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-21",
+    "description": "לנס (NESS) דרוש/ה בודק/ת תוכנה. התפקיד כולל ביצוע בדיקות ידניות למערכות תוכנה ופורטלים, ביצוע בדיקות E2E ואינטגרציה בין מערכות וממשקים, ניתוח מסמכי אפיון ודרישות עסקיות ותרגומם לתרחישי בדיקות וכן, איתור תקלות ומעקב אחר טיפולן. משרה מלאה בתל אביב",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "c2d3dbd685c48d3b": {
@@ -780,7 +1036,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39469900/",
     "updated_at": "2026-12-22",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-22",
+    "description": "שני פרופילים שונים נדרשים לרפאל מפתח תכניות בדיקה | בודק מערכתי | פרופיל 2 מפתח תוכניות בדיקה תיאור התפקיד: תכנון, פיתוח וביצוע של תכניות בדיקה אוטומטיות למערכות התוכנה התפקיד כולל פיתוח הבדיקות מקצה לקצה על פי צרכי הפרויקט משלב ניתוח הדרישות עבור הבדיקות, הגדרת אמצעי הבדיקה הנדרשים, ארכיטקטורה ותכן לאוטומציה, תכן ומימוש תשתיות וסימולציות נדרשות, מימוש האוטומציה לבדיקות, בדיקת נכונות האוטומציה, כתיבת מפרטי בדיקות, הרצת תכניות הבדיקה, ניהול התקלות, כתיבת מסמכי תוצאות הרצת הבדיקות וניהול תכנית העבודה דרישות התפקיד: השכלה הנדסאי/תואר ראשון/מהנדסבמקצועות הבאים: תוכנה, אלקטרוניקה, הנדסה ביו-רפואית, מערכות מידע או אקדמאי שעשה הסבה לאוטומציה יתרון להסמכתISTQB או קורס בדיקות תוכנה (במסגרת צבאית או אזרחית) כישורי חובה ניסיון בבדיקת מערכות מורכבות עדיפות לבעלי ניסיון וידע בפרוטוקולי תקשורת כגון: TCP/IP, RS422, SNMP, Web Socket, REST API ניסיון בכתיבת תוכנה וסקריפטים בדגש על -C#, Python, Java בעל ניסיון בכלי ניטור הודעות ברשת, עומסים וביצועים הבנה וידע במתודולוגיות בדיקות תוכנה, כולל שליטה במחזור חיי התוכנה ושילוב הבדיקות בהן היכרות עם מסמכי דרישות תוכנה ואפיון מערכת, יכולת ניתוח דרישות, גיבוש תפיסת הבדיקות והגדרתן (STP, STD, STR) ניסיון בעבודה עם כלים לניהול הבדיקות (Azure Dev Ops, JIRA) אנגלית טובה ברמת קריאה / כתיבה יתרון עדיפות לבעלי ניסיון בבדיקות מערכות מולטי-דיסציפלינאריות (כגון: תכנון משימה, מערכות שוב, תכנון משימה, מערכות משולבות אמלח) הכרת כלים אוטומטיים של Open Source לבדיקות תוכנה ופיתוח בסביבותWeb ו-Micro Services הכרת כלים אוטומטיים לבדיקות תוכנה ופיתוח בסביבות כגוןMatlab או Python ניסיון בפיתוח תשתיות בדיקה ניסיון בפיתוח מדמים (סימולאטורים) ניסיון בשימוש במודלי שפה בקונ",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "15b1b8569af92408": {
@@ -794,21 +1055,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39457930/",
     "updated_at": "2026-12-20",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "e88c9f40bc61e13e": {
-    "id": "e88c9f40bc61e13e",
-    "source": "Drushim IL",
-    "category": "cat4",
-    "external_id": "39396199",
-    "company": "אלסטום ישראל בע\"מ",
-    "title": "מהנדס/ת בדיקות ואימות מערכות חשמל",
-    "location": "חולון, הרצליה",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39396199/",
-    "updated_at": "2026-12-14",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-20",
+    "description": "חברת אמרל מגייסת בודק.ת מערכות לתפקיד Hands-o הכולל בדיקות מערכת ואינטגרציה המשלבות חומרה, תוכנה ותקשורת. תיאור התפקיד: ביצוע בדיקות מערכת, אינטגרציה ובדיקות מקצה לקצה (E2E). איתור, תחקור ותיעוד תקלות ומעקב אחר פתרונן. בדיקת ממשקים בין מערכות חומרה ותוכנה. ניתוח תעבורת תקשורת באמצעות כלי ניטור. עבודה מול צוותי פיתוח, הנדסת מערכת ואינטגרציה. כתיבת מסמכי בדיקות והשתתפות בניסויי שטח.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "862292360e252ae4": {
@@ -822,7 +1074,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39538091/",
     "updated_at": "2026-12-28",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-28",
+    "description": "דרוש/ה נציג/ת בקרת איכות רכבים למתחם הטכני בנשר! יש לכם ניסיון בעולם הרכב, הבנה טכנית ועין חדה לפרטים? מקומכם איתנו! לקבוצת הרכב UMI דרוש/ה נציג/ת הכנה ובקרת איכות רכבים למתחם הטכני בנשר. התפקיד כולל אחריות על בדיקה והכנת רכבים לקראת מסירתם ללקוחות, תוך הקפדה על איכות, תקינות וסטנדרט עבודה גבוה. מה כולל התפקיד? ביצוע בדיקות ובקרת איכות לרכבים לפני מסירה ללקוח. איתור וטיפול בליקויים קלים כגון החלפת פנסים, נורות, מגבים ועוד. ביצוע בקרה מכנית ראשונית וזיהוי תקלות הדורשות המשך טיפול. צילום ותיעוד הרכב בסיום תהליך ההכנה. עבודה מול גורמים מקצועיים וחיצוניים לצורך השלמת תהליך הכנת הרכב.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "771593ec56a19e64": {
@@ -836,7 +1093,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39338325/",
     "updated_at": "2026-12-08",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-08",
+    "description": "ליווי והובלת נושאי האיכות בפרויקטי פיתוח משמעותיים מקצה לקצה ביחידה מערכתית. בנייה ואפיון תשתיות איכות מתקדמות. ניהול הידע והגדרת שיטות עבודה. הובלת חקרי כשל וניתוח נתונים. הסמכת וליווי קבלנים, ספקים וחברות בנות. עריכת מבדקים פנימיים וחיצונים.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "4bd8585d808fa340": {
@@ -850,7 +1112,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39387706/",
     "updated_at": "2026-12-14",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-14",
+    "description": "חברת הייטק גלובלית בירושלים מגייסת Manual Data Annotator התפקיד כולל: תיוג ידני של נתונים כחלק מצוות, עבודה עם נתוני מפות ובהתאם להנחיות מפורטות, תיעוד תהליכי עבודה וממצאים ועבודה מול צוותים בינלאומיים ועוד.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "00854dfc0030a897": {
@@ -864,7 +1131,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39452135/",
     "updated_at": "2026-12-20",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-20",
+    "description": "למוסד פיננסי מוביל בתל אביב דרוש/ה בודק/ת תוכנה מתחיל/ה (Junior QA) לצוות Data & AI. הזדמנות מצוינת להשתלב בצוות טכנולוגי מתקדם, לעבוד עם סוכני AI ולהיחשף לטכנולוגיות החדשניות ביותר! מיקום: תל אביב מודל היברידי: יומיים עבודה מהבית לאחר תקופת חפיפה תחילת עבודה: מיידית מה עושים בתפקיד? - תכנון, כתיבה והרצה של תרחישי בדיקות ידניות באפליקציה. - בדיקת התנהגות סוכני AI בתרחישי שיחה שונים, לרבות דיוק תשובות והבנת כוונת המשתמש. - זיהוי תקלות, שחזורן ותיעוד באגים בצורה מקצועית ומדויקת. - תחקור ראשוני באמצעות לוגים וממשקי מערכת. - עבודה שוטפת מול מפתחים, מאפיינים ומנהלי מוצר.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "875ce12231f548b3": {
@@ -878,7 +1150,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39418239/",
     "updated_at": "2026-12-16",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-16",
+    "description": ".Admetec, a global leader in the medical device industry, is looking for a motivated and detail-oriented Quality Assurance Specialist to join our team. Key Responsibilities: Managing quality processes end-to-end, including NCRs, CAPAs, customer complaints, and training in accordance with ISO 13485. Support Engineering Change Orders (ECOs), ensuring proper implementation, ation, and compliance with quality requirements. Manage supplier quality management and incoming inspection processes. Maintain and improve quality procedures, workflows, and ation. Monitor quality trends and support continuous improvement initiatives. Participate in internal and external audits. Collaborate closely with R&D, Operations, Production, and other departments to resolve quality issues.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "45bc8d6428d47d1d": {
@@ -892,7 +1169,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39386680/",
     "updated_at": "2026-12-13",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-13",
+    "description": "פרוסיד מגייסת מנתח/ת מערכות! התפקיד כולל ניתוח ואפיון מערכות מידע ותהליכים עסקיים, איסוף דרישות מהגורמים העסקיים ותרגומן לפתרונות טכנולוגיים, כתיבת מסמכי אפיון פונקציונליים וטכניים, אפיון ממשקים ואינטגרציות בין מערכות ועבודה עם בסיסי נתונים. במסגרת התפקיד נדרשת עבודה שוטפת מול צוותי פיתוח, QA וגורמים עסקיים, תוך ליווי תהליכי הפיתוח, הבדיקות וההטמעה משלב האפיון ועד העלייה לייצור.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "43a22a9abefdad52": {
@@ -906,7 +1188,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39412634/",
     "updated_at": "2026-12-15",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-15",
+    "description": "דרוש/ה Junior System Administrator (איש/אשת סיסטם ג'וניור), AACC מערכות, רחובות AACC מערכות מנהלת את סביבות ה-IT של 180 ארגונים עסקיים: תשתיות רשת ותקשורת, אבטחת מידע, ענן, Microsoft 365 וטלפוניה. החברה מוסמכת ISO 9001 ו-ISO 27001. אצלנו לא מעבירים פניות הלאה, פותרים אותן. כאן לומדים בשנה מה שבמקומות אחרים לוקח שלוש. מה התפקיד כולל: תמיכה וטיפול בתקלות בסביבות IT של לקוחות עסקיים, מרחוק ובאתרים ניהול משתמשים, הרשאות ורישוי ב-Microsoft 365 / Entra ID, וניהול מכשירים ב-Intune תחזוקה שוטפת של שרתים ועמדות: עדכונים, ניטור וטיפול בהתראות בדיקת גיבויים ושחזורים (Acronis) עבודה עם תשתיות רשת: FortiGate, Meraki, VPN ו-Wi-Fi טיפול במרכזיות IP : שלוחות, ניתובים ותקלות השתתפות בפרויקטים, כמו הקמת משרדים, מיגרציות לענן והטמעת פתרונות אבטחה, בליווי הצוות הבכיר תיעוד מקצועי לפי נהלי ISO 27001 היקף משרה: משרה מלאה, ימים א'–ה' בין השעות 08:30–17:30, ימי שישי לסירוגין שכר חודשי, בהתאם לניסיון ולכישורים",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "62076b482048cb57": {
@@ -920,7 +1207,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39437239/",
     "updated_at": "2026-12-17",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-17",
+    "description": "חברת Mertens - Malam Team מגייסת תומכ.ת IT לצוות מקצועי ודינמי, בתפקיד עם חשיפה רחבה לעולמות התשתיות והתמיכה, באשדוד תיאור המשרה: מתן תמיכה טכנית לעובדי הארגון (Help Desk / PC) טיפול בתקלות מחשוב: רשת, חומרה, תוכנה ומערכות הפעלה ניהול משתמשים והרשאות ב־Active Directory טיפול בתקלות דוא״ל וסביבות עבודה ארגוניות עבודה שוטפת מול משתמשים ומתן פתרונות בזמן אמת השתלבות בצוות מקצועי עם ליווי והכשרה על חשבון החברה",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "047b17eb96dc05da": {
@@ -934,21 +1226,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39424737/",
     "updated_at": "2026-12-16",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "f56405771ad2fed0": {
-    "id": "f56405771ad2fed0",
-    "source": "Drushim IL",
-    "category": "cat5",
-    "external_id": "39297266",
-    "company": "סלקום",
-    "title": "נציגי/ות תמיכה טכנית -מענק עד 6,000 ₪ (ברוטו)*",
-    "location": "נתניה, אבן יהודה, תל מונד, אור עקיבא, הרצליה, רשפון, כפר יונה",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39297266/",
-    "updated_at": "2026-12-04",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-16",
+    "description": "חברת וויספין מחפשת את שחקנ/ית הצוות הבא/ה שלה! אנו חברת פיתוח העוסקת בתחום ה- VOIP, בוטים מבוססי AI וניהול תקשורת כתובה. אנו מגייסים משרת תומך/ת טכני/ת בעל/ת כישורים טכניים ושירותיות ברמה גבוהה מאד שיצטרף/תצטרף לצוות התמיכה הישראלי שלנו! אנו מחפשים שחקן/ית צוות, בעל/ת מוטיבציה גבוהה ורצון משמעותי ללמוד ולהתפתח ברמה הטכנית. איש/אשת התמיכה יעסקו במתן תמיכה שוטפת באמצעות Whatsapp, מיילים ובטלפון, הקמת סביבות חדשות וביצוע הדרכות מוצר למגוון רחב של לקוחות, תוך שימוש במספר כלים ופלטפורמות לחיבור מרחוק למערכות הלקוח, תוך הבטחת רמת שירות גבוהה במיוחד. אין צורך בניסיון קודם! תנאים טובים למתאימים/ות.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "9929df033d8290a9": {
@@ -962,7 +1245,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39434883/",
     "updated_at": "2026-12-17",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-17",
+    "description": "חיבור מנצח בין עולם הרכב לטכנולוגיה - תפקיד עם עומק טכני, אתגר אמיתי ואופק התפתחות בקבוצה. אצלנו בפריסבי - קבוצת הרכב הגדולה בישראל! מה מחכה לך בתפקיד? - מענה מקצועי ופתרון תקלות תוכנה ומולטימדיה במגוון דגמי הרכב. - ניהול תקלות מורכבות מול מרכזי השירות, כולל איסוף לוגים (Logs) וממשק ישיר מול היצרן. - מעקב, בקרה ואימות פתרונות במערכת Zendesk עד לסגירת הפנייה. - כתיבת הנחיות והעברת הדרכות מקצועיות לצוותי מרכזי השירות.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "12ff17c15042039c": {
@@ -976,7 +1264,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39506133/",
     "updated_at": "2026-12-24",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-24",
+    "description": "עבודה בחדר הבקרה הארצי (NOC) על רשתות ה- DWDM / השידורים בקרה ותפעול רשתות התמסורת, השידורים והמערכות האינטראקטיביות של הרשת הארצית של HOT ניהול ותפעול אירועים מהשלב הראשוני ועד מתן אישור תקינות סופי עבודה אל מול ממשקים פנים ארגוניים (צוותי תפעול, הנדסה, מוקדי השידורים הראשיים של החברה) וממשקים חיצוניים דיווח לכלל הארגון על אירועים ברשתות בזמן אמת",
+    "experience": "ללא נסיון",
+    "scope": "משמרות",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "89acf5d0b0768c34": {
@@ -990,7 +1283,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39421526/",
     "updated_at": "2026-12-16",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-16",
+    "description": "תפקיד טכנולוגי מאתגר, המהווה שער כניסה משמעותי לעולמות ההנדסה ומקנה אופק מקצועי ורחב בעולם הטכנולוגי. במסגרת התפקיד: ניטור ובקרה של כלל שירותי הארגון: רשת ה- IT הפנימית, חוות השרתים, רשת האינטרנט בארץ ובעולם ורשת ה- Voice הבינלאומית. ניתוח התראות ממערכות הבקרה ואחריות על גילוי תקלות 24/7 טיפול בתקלות מערכתיות בארגון ברמת First level Support עבודה מול ממשקים פנים ארגוניים וכן מול ספקים חיצוניים ומפעילים בינלאומיים נדרש לעבור תהליך לקבלת סיווג בטחוני מתאים לאחר הגיוס",
+    "experience": "ללא נסיון",
+    "scope": "משמרות",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "41b25cb006f20e07": {
@@ -1004,7 +1302,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39380980/",
     "updated_at": "2026-12-13",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-13",
+    "description": "חברה מובילה מגייסת נציגי/ות תמיכה והטמעה! לא צריך ניסיון ולא צריך לדעת לתכנת, את כל השאר נלמד אותך. תיאור התפקיד: - עונה ללקוחות החברה ונותן/ת להם תמיכה שוטפת - מאתר/ת ופותר/ת תקלות במערכות - מקים/ה, מעדכן/ת ומטמיע/ה תפריטים ומערכות אצל מסעדות - עובד/ת ישירות מול מסעדות ובעלי עסקים - לומד/ת לעבוד עם כל המוצרים הטכנולוגיים של החברה שכר ותנאים: - הכשרה מלאה במקום - משמרות מתחלפות שמתאימות גם לסטודנטים/ות - ניסיון מעשי בחברת טכנולוגיה שאפשר להמשיך איתו הלאה - חברה בצמיחה, עם אפשרויות התקדמות - מיקום: חיפה",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "a6c05c7f0159ff8a": {
@@ -1018,7 +1321,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39362113/",
     "updated_at": "2026-12-10",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-10",
+    "description": "לארגון גדול ומוביל דרוש/ה תומך/ת IT, למשרה מלאה התפקיד כולל מתן מענה טלפוני לעובדי החברה בתקלות חומרה ותוכנה, Office 365 ו-Windows, ניהול משתמשים ב-Active Directory, טיפול בתקלות רשת ונקודות תקשורת. ***הזמנות מעולה לחיילים משוחררים עם ניסיון בתחום***",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "b124d51a8925f9dc": {
@@ -1032,7 +1340,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39334715/",
     "updated_at": "2026-12-08",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-08",
+    "description": "?? דרוש/ה לתפקיד NOC - ללא צורך בניסיון קודם! מחפשים את ההזדמנות הראשונה שלכם בעולם הטכנולוגי? זו ההזדמנות שלכם להשתלב בצוות NOC בארגון גדול ומוביל בכפר סבא! ?? מה כולל התפקיד? * ניטור ובקרה שוטפת של מערכות טכנולוגיות. * זיהוי חריגות ותקלות ומתן מענה ראשוני. * תפעול תקלות והעברתן לגורמים המקצועיים בהתאם לצורך. * משמרות 24/7 - כולל לילות וסופי שבוע",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "3d4a7c0c2f623d89": {
@@ -1046,7 +1359,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39364298/",
     "updated_at": "2026-12-10",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-10",
+    "description": "חברת נדל\"ן יזמית מגייסת מטמיע/ת מערכות מידע ו-AI, שיאפיין/תאפיין את התהליכים ויבנה/תבנה את הפתרונות בעצמו/ה. העבודה בימים א׳-ה׳ בשעות גמישות ובלי שישי, ואחרי תקופת קליטה במשרד עוברים למודל היברידי. תיאור התפקיד: - אפיון תהליכים עסקיים, מתוך עבודה צמודה עם הצוותים במשרד - הובלת הטמעה של מערכות מידע, מהאפיון ועד השימוש השוטף - בניית אוטומציות, חיבור בין מערכות ושילוב כלי AI בתהליכי העבודה - הקמה ותחזוקה של התשתיות להפעלת הפתרונות - הדרכת משתמשים וליווי הצוותים שכר ותנאים: - שכר ייקבע במעמד הריאיון - משרה מלאה, א׳-ה׳, 8 שעות ביום בשעות גמישות, בלי שישי - עבודה מהמשרד בתקופה הראשונה, ובהמשך מודל היברידי מיקום: ירושלים (המשרדים עתידים לעבור למודיעין)",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "6493153eeb321cec": {
@@ -1060,21 +1378,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39289799/",
     "updated_at": "2026-12-03",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "883ec4d7ddd387fb": {
-    "id": "883ec4d7ddd387fb",
-    "source": "Drushim IL",
-    "category": "cat4",
-    "external_id": "39296924",
-    "company": "רפאל",
-    "title": "הנדסאי.ת אינטגרציה לייצור",
-    "location": "כרמיאל",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39296924/",
-    "updated_at": "2026-12-04",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-03",
+    "description": "חטיבת היועצים שלנו מגייסת Data Center Operations Technician לארגון הייטק גלובלי ומוביל! תיאור התפקיד: עבודה במשמרות 24/7 כחלק מצוות Data Center Operations. התקנות פיזיות של שרתים, ציוד תקשורת וסוויצ'ים בחוות שרתים. פתרון תקלות חומרה במגוון שרתים וסביבות מחשוב. מתן תמיכה למהנדסי תשתיות, רשתות ושרתים. ביצוע Rack & Stack, התקנת כרטיסי רשת, כבילה וחיבור ציוד תקשורת. עבודה עם מערכות ניטור ובקרה לזיהוי וטיפול בתקלות בזמן אמת. ביצוע בדיקות תקינות, החלפת רכיבי חומרה ותחזוקה שוטפת של סביבת ה-Data Center. עבודה בסביבה טכנולוגית דינמית וקריטית תוך עמידה בנהלים ותהליכי עבודה.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "452b1c401baca309": {
@@ -1088,21 +1397,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39324721/",
     "updated_at": "2026-12-07",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "cd4f857e42b52f57": {
-    "id": "cd4f857e42b52f57",
-    "source": "Drushim IL",
-    "category": "cat4",
-    "external_id": "39366635",
-    "company": "רפאל",
-    "title": "הנדסאי.ת אינטגרציה לייצור",
-    "location": "כרמיאל",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39366635/",
-    "updated_at": "2026-12-11",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-07",
+    "description": "למעבדה מוסמכת דרושים /ות מהנדסים /ות /הנדסאי /ות דרוש /ה בודק/ת מערכות כיבוי אש לפי תקנים ישראלים ותקנים בן לאומיים עבודת שטח מול לקוחות בפרויקטים בכל הארץ.",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "75ed3a7d3ef39e46": {
@@ -1116,21 +1416,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39427853/",
     "updated_at": "2026-12-17",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "69c12f71c84fed7d": {
-    "id": "69c12f71c84fed7d",
-    "source": "Drushim IL",
-    "category": "cat10",
-    "external_id": "39263180",
-    "company": "קבוצת אשטרום",
-    "title": "מהנדס.ת מערכות אלקטרומכניקה – מרכז",
-    "location": "תל אביב",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39263180/",
-    "updated_at": "2026-12-01",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-17",
+    "description": "למוסד ביטחוני דרוש/ה הנדסאי/ת / טכנאי/ת אינטגרציה ושילובים הפעלות צבדים אוטמטים וידנים ופענוח התוצאות חיבור שלב / מקטע למבדק, הפעלת המבדק והכנתו לביצוע הבדיקה, ביצוע בדיקה לשלב בעזרת מבדק/בדיקות ידניות ע\"פ ATP ישים, ביצוע בדיקת טלמטריה, תקשורת, בטיחות מוטס, RF, בדיקות מערכתיות וכו'...",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "9eacc248adc7e3fc": {
@@ -1144,7 +1435,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39551220/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-29",
+    "description": "לחברה יזמית קבלנית העוסקת בפרויקטי מגורים דרוש מהנדס ביצוע למשרה התחלתית, פרויקטים בפריסה ארצית רחבה. מתן מענה הנדסי בשטח, הזמנות חומרים, חישובי כמויות, ניהול קבלני משנה, התנהלות שוטפת מול גורמים שונים, עמידה בלוחות זמנים, השתתפות בישיבות ועוד",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "a5a9eb4f2ac4b8e2": {
@@ -1158,7 +1454,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39495607/",
     "updated_at": "2026-12-23",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-23",
+    "description": "לחברה יצרנית גלובלית מובילה באזור העמקים דרוש/ה מהנדס/ת בקרת תצורה מהות התפקיד: הובלת מחזור חיים מלא של המידע ההנדסי בארגון, מיצירתו הראשונית והבטחת שלמותו ותקינותו בעת ההקמה, ועד ניהול, פיקוח והובלה של תהליכי שינוי במידע הקיים במערכות, תוך שמירה על דיוק ועקביות הנתונים. אחריות עיקרית: מעקב וניהול שינויי תצורה במערכת, ניהול שדות קריטיים במערכת PLM ומחוץ ל-ENOVIA, הפקה וניתוח דוחות בקרה על פריטים חדשים ושינויים, תמיכה והדרכת משתמשים בנושאי בקרת תצורה. ממשקים: עבודה צמודה מול הנדסה, רכש, כספים ותפעול לאיתור ופתרון אי-התאמות בנתונים.",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "60135847280afd8f": {
@@ -1172,21 +1473,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39380258/",
     "updated_at": "2026-12-13",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "a3a49fec7f1cb8a6": {
-    "id": "a3a49fec7f1cb8a6",
-    "source": "Drushim IL",
-    "category": "cat10",
-    "external_id": "39539820",
-    "company": "חברה לשיווק מזון",
-    "title": "דרוש/ה מהנדס/ת מכונות לתפקיד מעשי בשטח באזור השרון",
-    "location": "פרדסייה",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39539820/",
-    "updated_at": "2026-12-28",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-13",
+    "description": "-אחריות על האיכות של פרויקטים, כולל ביקורות בקו הייצור ובחינת מוצרים. -ליווי פרויקטים קיימים או חדשים משלב ההתחלה ועד סיום היצור. -ייצוג האיכות בחברה מול הלקוח (טיפול בתלונות לקוח וחקירות כשל). -טיפול בחריגות מול הגופים השונים בחברה וספקיה. -שיפור מתמיד של האיכות. -משימות שונות כחלק ממערך האיכות בחברה (ניתוחים סטטיסטיים, מבדקים, תמיכה בביקורת קבלה)",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "e0f32e7586256c3e": {
@@ -1200,21 +1492,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39344557/",
     "updated_at": "2026-12-08",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "c52f1794b08b02b6": {
-    "id": "c52f1794b08b02b6",
-    "source": "Drushim IL",
-    "category": "cat10",
-    "external_id": "39539687",
-    "company": "אל-מור אנרגיות מתחדשות",
-    "title": "סטודנט/ית הנדסת חשמל במשרה חלקית",
-    "location": "כפר סבא",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39539687/",
-    "updated_at": "2026-12-28",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-08",
+    "description": "אחריות על ביצוע עבודות החלפה והרחבה של רשתות הביוב והניקוז העירוניות, קידום פרויקטים, הכנת חוזים והזמנות, בדיקה ואישור חשבונות קבלנים ונותני שירות, מתן מענה לתושבים וטיפול בתלונות .",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "e265e6f59fea51fb": {
@@ -1228,21 +1511,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39354114/",
     "updated_at": "2026-12-09",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "6fb0d088cdb2702b": {
-    "id": "6fb0d088cdb2702b",
-    "source": "Drushim IL",
-    "category": "cat10",
-    "external_id": "39411969",
-    "company": "אדוונס הנדסה בע\"מ",
-    "title": "מהנדס \\ הנדסאי מכונות לבדיקות קבלה בפרויקט תעשייתי",
-    "location": "דימונה",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39411969/",
-    "updated_at": "2026-12-15",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-09",
+    "description": "לנמל הדרום באשדוד דרוש/ה מהנדס/ת תעשייה וניהול שחי/ה את עולם הבקרה, חושב/ת מהר, פותר/ת בעיות בשניות ומסוגל/ת לקבל החלטות מצויינות בזמן אמת. אם את/ה מחפש/ת קריירה בתחום שבו הידע והיכולות שלך באמת עושים הבדל- מקומך איתנו! מה מחכה לך אצלנו? - אחריות על תהליכים תפעוליים בטרמינל, שליטה על ביצוע יעיל, בטוח ומאובטח של פעילות הנמל. - עבודה מול ממשקים רבים ומגוונים בנמל. - קריירה מבטיחה בארגון חדשני ומוביל - עבודה במשמרות נוחות - 24/6 ( בוקר/ערב/ לילה)",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "40a6aed5a8e5f36a": {
@@ -1256,21 +1530,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39188187/",
     "updated_at": "2026-12-06",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "8c99304344ba2f12": {
-    "id": "8c99304344ba2f12",
-    "source": "Drushim IL",
-    "category": "cat10",
-    "external_id": "39397054",
-    "company": "חרמון מעבדות",
-    "title": "בודק/ת חשמל ואלקטרוניקה למחלקת יבוא",
-    "location": "בנימינה-גבעת עדה",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39397054/",
-    "updated_at": "2026-12-14",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-06",
+    "description": "דרושים/ות אנשי/נשות תכנון והנדסה למפעל ניצני העמק המתמחה בייצור קונסטרוקציות ופלדה אנו מרחיבים את צוות התכנון ומגייסים: מהנדס/ת / הנדסאי/ת תכנון פלדה רשוי מהנדס/ת/ הנדסאי תכנון בטון אדריכל/ית תיאור התפקיד: * תכנון והפקת תוכניות בתחום הקונסטרוקציה, הפלדה והבטון * מידול ותכנון מבנים לתעשייה * עבודה בתוכנת Revit והפקת מודלים * ביצוע חישובי מחברים * עבודה מול מנהלי פרויקטים, יועצים וגורמי ביצוע * ליווי פרויקטים משלב התכנון ועד הביצוע * עבודה בסביבה מקצועית ודינמית",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "fb6c48be670d0cb8": {
@@ -1284,7 +1549,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39527014/",
     "updated_at": "2026-12-27",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-27",
+    "description": "לחברה מצליחה בתחום המיזוג אוויר דרוש/ה מהנדס/ת חברה התפקיד כולל אחריות על הנדסה, רכש ותמחור. תפקיד ניהולי ומקצועי בכיר ורחב היקף, בכפיפות למנכ\"ל החברה. שכר ותנאים מצויינים!",
+    "experience": "1-2 שנים",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "63b0fb0491c4a458": {
@@ -1298,21 +1568,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39348205/",
     "updated_at": "2026-12-09",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "7d94b237951a45c0": {
-    "id": "7d94b237951a45c0",
-    "source": "Drushim IL",
-    "category": "cat10",
-    "external_id": "39381968",
-    "company": "נגה- ניהול מערכת החשמל",
-    "title": "מהנדס/ת תחזיות חשמל ואנרגיה",
-    "location": "חיפה",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39381968/",
-    "updated_at": "2026-12-13",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-09",
+    "description": "מכרז חיצוני/פנימי - כ\"א 117/2026 בודק/ת בקשות בניה ציבורית כפיפות : למנהל אגף מבני ציבור. תיאור התפקיד: בדיקה וטיפול בבקשות להיתר במרחב התכנון המקומי של הוועדה, בהתאם לחוק התכנון והבנייה ולתקנות שהותקנו מכוחו, ובהתאם למדיניות הוועדה המקומית ולהנחיות מהנדס הוועדה. בקרה וטיפול בהיתרי בנייה: קליטה ובדיקה של בקשות להיתרי בנייה במרחב התכנון וליווי הבקשות בהתאם לתקנות הרישוי והנחיות הממונה. בדיקת שלמות ואיכות של בקשות להיתרי בנייה שבאחריותו, לרבות התאמתן לתיק המידע, לתוכניות בניין עיר ולתנאי חוק התכנון והבנייה. שליחת הערות במידת הצורך לתיקון הבקשה להיתר, לפני העברתה לוועדה לדיון. וידוא קיום התנאים להוצאת היתרי בנייה וריכוז כלל המסמכים הנלווים הנדרשים, בהתאם להחלטות הוועדה. הכנת נוסח פרסום לבקשות המוגשות להוצאת היתרי בנייה, כנדרש בחוק ובתקנות. מתן חוות דעת מקצועית בדיונים מקדמיים ו/או בישיבות הוועדה, ובמידת הצורך מעורבות בניסוח ההחלטות הנוגעות לתיקים באחריותו. הפקת היתרי בנייה. העברת נתונים לצורך עריכת חשבון והכנת שוברים לתשלום. הזנה ועדכון נתונים בשלבים השונים של הוצאת היתרי בנייה. בדיקת תוכניות וטיפול בהוצאת היתרים להנגשת מבני ציבור. ביצוע משימות נוספות על פי הנחיות הממונה. קבלת קהל ומענה לפניות: מענה לפניות של גורמים שונים בכל הקשור לתהליכי והליכי הרישוי הנדרשים להוצאת היתרי בנייה. מתן הנחיות בשלבי התכנון השונים לגורמים פנים וחוץ-רשותיים לגבי אפשרויות ומגבלות לבנייה בשטח, על פי תוכניות בניין עיר החלות עליו. מתן חוות דעת מקצועית בפורומים שונים (במידת הצורך): דיווח נתונים ומתן חוות דעת בתחומי אחריותו בישיבות ועדות שונות, בהתאם להנחיות הממונה. עיבוד וניתוח של נתונים והכנת ניירות עמדה, מצגות וחוות דעת בתחום אחריותו. קידום וליווי פרויקטים: טיפול בפרויקטים של הרשות עד לביצוע גמר סופי",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "dcdb03d0be0d413d": {
@@ -1326,7 +1587,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39341308/",
     "updated_at": "2026-12-08",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-08",
+    "description": "לקבוצת שבירו יזמות ובנייה דרוש/ה מהנדס/ת ביצוע למגה פרויקט בתחום המגורים. תיאור התפקיד: אחריות ובקרה על ביצוע עבודות הבניה בפרויקט, בהתאם לתוכניות הביצוע, לו\"ז, איכות ובטיחות. ניהול התארגנות האתר, ניהול עבודות חפירה ודיפון, ניהול ופיקוח על עבודת קבלני הביצוע, השלד והגמר השונים, על קבלני המשנה והספקים בפרויקט. הזמנות ברזל וחומרי בניה, פיקוח על אספקת ציוד לאתר. השתלבות לטווח ארוך בחברה מובילה, אפשרויות קידום ופיתוח. תנאים מצוינים למתאימים/ות! משרה מלאה, ימים א-ה, ימי ו' לסירוגין. מיקום המשרה: קריית גת / באר יעקב / כפר סבא",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "47451ab10700dd6c": {
@@ -1340,7 +1606,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39504860/",
     "updated_at": "2026-12-24",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-24",
+    "description": "חברת קטה גרופ נמצאת בתהליכי צמיחה ומזמינה מועמדים שמעוניינים להתפתח מקצועית להצטרף לצוות מוביל בפרויקטים מאתגרים ומשמעותיים. אחריות על ביצוע עבודות באתר בהתאם לתכניות ולמפרטים תיאום בין קבלני משנה, ספקים ויועצים בשטח ניהול יומני עבודה, חשבונות וכמויות מעקב אחר התקדמות העבודה בשטח ופתרון בעיות בזמן אמת",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "a0b9497afb4545db": {
@@ -1354,7 +1625,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39271350/",
     "updated_at": "2026-12-02",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-02",
+    "description": "חברת CBC ISRAEL המייצרת ומשווקת את המותגים קוקה-קולה, נביעות, פריגת, טרה ועוד מגייסת מהנדס.ת תהליך מילוי לקריית התעשייה באשקלון! הזדמנות להשתלב באחד מאתרי הייצור המתקדמים בישראל ולקחת אחריות על תהליכי המילוי בלב פעילות הייצור. התפקיד משלב עבודת שטח, ניתוח נתונים, פתרון בעיות מורכבות והובלת תהליכי שיפור מתמיד המשפיעים ישירות על איכות המוצר וביצועי הקווים. טעימה מהתפקיד: · אחריות מקצועית מלאה על תהליך המילוי והכנת המשקה בקווי הייצור · הובלת חקר שורש של תקלות מורכבות ופתרון בעיות תהליכיות · הגדרת פרמטרים תהליכיים, ייצוב תהליכים ושיפור ביצועי הקווים · ניתוח נתוני ייצור והטמעת פעולות מתקנות למניעת הישנות תקלות · הובלת פרויקטים לשיפור מתמיד, התייעלות וצמצום הפסדים · ליווי הקמה והטמעה של קווי ייצור ומערכות חדשות, משלב האפיון ועד העלייה לאוויר · הכשרת מפעילים ומנהלי משמרת ומתן תמיכה מקצועית שוטפת לקווים",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "9e445085430497d1": {
@@ -1368,7 +1644,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39379840/",
     "updated_at": "2026-12-13",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-13",
+    "description": "חברת CBC ISRAEL המייצרת ומשווקת את המותגים קוקה-קולה, נביעות, פריגת, טרה ועוד מגייסת מהנדס/ת תהליך למפעל בני ברק! טעימה מהתפקיד: • אחריות על תהליכי המילוי בקווי הייצור ובחדר הסירופ • ייצוב ושיפור תהליכים, טיפול בחריגות ותקלות מורכבות • ניתוח נתונים והובלת פעולות לשיפור ביצועים וצמצום הפסדים • תמיכה מקצועית ברצפת הייצור ועבודה מול ממשקים רבים • שילוב בין עבודת שטח לעבודה אנליטית הטעם המיוחד שמחכה לך כאן: • השפעה ישירה על תהליכי הייצור של המותגים המובילים בישראל • עבודה בסביבה טכנולוגית מתקדמת ומרובת ממשקים • הזדמנויות להתפתחות מקצועית ולקידום • קליטה כעובד/ת חברה מהיום הראשון",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "0098625ad90193a0": {
@@ -1382,7 +1663,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39521485/",
     "updated_at": "2026-12-27",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-27",
+    "description": "לחברת IDE Technologies, דרוש/ה סטודנט/ית להנדסה, לתפקיד מרתק ומשמעותי בתחום המחקר והפיתוח. הזדמנות מעולה להשתלב בחברה הנדסית גלובאלית ומובילה בתחום ההתפלה וטיפול במים. העבודה כוללת הפעלת פיילוטים פורצי דרך בתחום המו\"פ, הכוללים: הרצה של מערכות תוך מעקב אחר איכות מים בשלבים שונים של התהליך. דיגום של מים בנקודות שונות בתהליך. ביצוע אנליזות על מים בכל שלבי הפיילוט. מיקום: חדרה",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "456ee62d1bddadbe": {
@@ -1396,7 +1682,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39325785/",
     "updated_at": "2026-12-07",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-07",
+    "description": "תכנון מערכות ביוב בדיקת תוכניות הנדסיות עבודה מול גורמים חיצוניים ליווי פרויקטים אישורים מקצועיים",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   },
   "0b64a2c6416f4c09": {
@@ -1410,21 +1701,12 @@
     "bucket": "IL",
     "url": "https://www.drushim.co.il/job/39545064/",
     "updated_at": "2026-12-29",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
-    "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
-  },
-  "e7ab8dfc0e5724d9": {
-    "id": "e7ab8dfc0e5724d9",
-    "source": "Drushim IL",
-    "category": "cat10",
-    "external_id": "39507292",
-    "company": "עיר השעשועים",
-    "title": "הנדסאי/ת /מהנדס/ת מכונות לפארק שלנו",
-    "location": "ראשון לציון, תל אביב",
-    "bucket": "IL",
-    "url": "https://www.drushim.co.il/job/39507292/",
-    "updated_at": "2026-12-24",
-    "last_seen_utc": "2026-12-29T21:07:53.746327+00:00",
+    "published_date": "2026-12-29",
+    "description": "מיפוי וניתוח תהליכי עבודה הגדרת שיטות עבודה, מדדים ובקרות תפעוליות הגדרה והטמעת תהליכי עבודה במערכות המידע בקרה וניהול של פרויקט מעבר המרלוג לאתר חדש ניהול ובקרה של תוכנית העבודה וגאנט הפרויקט זיהוי פערים, ניהול סיכונים והצפת חריגים להנהלה מעקב אחר יישום הנהלים והתהליכים באתר החדש ליווי הטמעת מערכות WMS ו-ERP באתר החדש גיבוי מקצועי לפעילויות מידע ואוטומציה במרלוג כתיבה והטמעה של נהלים והוראות עבודה משרה מלאה - א’-ה’, 08:00-17:00 עם נכונות לשעות נוספות נמצאים בקיבוץ אייל ליד כפר סבא העבודה לסירוגין משני אתרים - קיבוץ אייל ואזור התעשייה בקיסריה",
+    "experience": "ללא נסיון",
+    "scope": "משרה מלאה",
+    "work_mode": "",
+    "last_seen_utc": "2026-12-29T21:35:42.569008+00:00",
     "first_seen_utc": "2026-12-29T21:01:49.525424+00:00"
   }
 }

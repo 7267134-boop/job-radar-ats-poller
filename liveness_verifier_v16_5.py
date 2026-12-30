@@ -143,7 +143,17 @@ def classify_rendered_page(
 
     redir_reason = detect_silent_redirect(orig_url, final_url, cfg)
     if redir_reason:
-        return "DEAD_REDIRECT", "HIGH", redir_reason
+        # High-confidence deterministic closure redirects: Drushim, Comeet lobby drop, or numeric job ID swap.
+        # Generic homepage/search redirects on other hosts are downgraded to SUSPECT_NO_APPLY to avoid WAF/geo-redirect FPs.
+        host_low = urlparse(orig_url).netloc.lower()
+        is_deterministic = (
+            "drushim.co.il" in host_low
+            or "comeet.com" in host_low
+            or "Job ID replaced" in redir_reason
+        )
+        if is_deterministic:
+            return "DEAD_REDIRECT", "HIGH", redir_reason
+        return "SUSPECT_NO_APPLY", "MEDIUM", f"Generic redirect (possible geo/WAF): {redir_reason}"
 
     title = (job.get("title") or "").strip()
     title_tokens = [t.lower() for t in re.split(r"[\s/\-()|,]+", title) if len(t) >= 3]
@@ -252,7 +262,22 @@ async def verify_via_playwright(page, url: str) -> Tuple[Optional[int], str, str
         await asyncio.sleep(2.0)
     final_url = page.url
     try:
-        text = await page.evaluate("() => document.body ? document.body.innerText : ''")
+        # Prefer primary job container (<main>, <article>, [role=main]) excluding sidebars/footers/navs
+        # so "Similar Jobs" or footer disclaimers never trigger false Soft-404s.
+        text = await page.evaluate("""() => {
+            const primary = document.querySelector('main, article, [role="main"], .job-description, #job-details');
+            if (primary) {
+                const clone = primary.cloneNode(true);
+                clone.querySelectorAll('aside, footer, nav, script, style').forEach(el => el.remove());
+                const t = (clone.innerText || '').trim();
+                if (t.length >= 120) return t;
+            }
+            if (!document.body) return '';
+            const clone = document.body.cloneNode(true);
+            clone.querySelectorAll('aside, footer, nav, script, style').forEach(el => el.remove());
+            const cleaned = (clone.innerText || '').trim();
+            return cleaned.length >= 80 ? cleaned : (document.body.innerText || '');
+        }""")
     except Exception:
         text = ""
     return status, final_url, text or ""

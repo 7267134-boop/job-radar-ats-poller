@@ -769,5 +769,89 @@ class TestIndependentAuditFixes(unittest.TestCase):
             self.assertEqual(_p.normalize_company_name(raw), expected, raw)
 
 
+class TestV1652AuditRemediation(unittest.TestCase):
+    def test_linkedin_and_amazon_numeric_id_dedup(self):
+        import stage_poller_v16_5 as sp
+
+        self.assertEqual(
+            sp.extract_linkedin_job_id("https://il.linkedin.com/jobs/view/junior-python-at-wix-4505865468?position=1"),
+            "4505865468",
+        )
+        self.assertEqual(
+            sp.extract_linkedin_job_id("https://www.linkedin.com/jobs/view/4505865468/"),
+            "4505865468",
+        )
+        self.assertEqual(
+            sp.extract_amazon_job_id("https://www.amazon.jobs/en/jobs/10594018/software-intern"),
+            "10594018",
+        )
+        self.assertEqual(
+            sp.extract_amazon_job_id("https://www.amazon.jobs/en-gb/jobs/10594018"),
+            "10594018",
+        )
+
+        deduped = sp.deduplicate_candidates([
+            {"source": "LI_S0", "company": "Wix", "title": "103294498 - Junior Python Developer", "location": "Tel Aviv", "url": "https://il.linkedin.com/jobs/view/junior-python-4505865468", "snippet": "Line1<br/>Line2"},
+            {"source": "LI_S1", "company": "Wix", "title": "Junior Python Developer", "location": "Tel Aviv", "url": "https://www.linkedin.com/jobs/view/4505865468/", "snippet": "dup"},
+            {"source": "Amazon_IL_API", "company": "Amazon", "title": "SDE Intern (#5721)", "location": "Haifa, Israel", "url": "https://www.amazon.jobs/en/jobs/10594018/sde-intern", "snippet": "Req<br>text"},
+            {"source": "Amazon_IL_API", "company": "Amazon", "title": "SDE Intern", "location": "Haifa, Israel", "url": "https://www.amazon.jobs/en-gb/jobs/10594018", "snippet": "dup"},
+            {"source": "Telegram:test", "company": "Seeker", "title": "Junior SWE", "location": "Israel", "url": "https://www.linkedin.com/in/john-doe-123/", "snippet": "open to work"},
+        ])
+        self.assertEqual(len(deduped), 2)
+        self.assertEqual(deduped[0]["title"], "Junior Python Developer")
+        self.assertNotIn("<br", deduped[0]["snippet"].lower())
+        self.assertEqual(deduped[1]["title"], "SDE Intern")
+
+    def test_pre_inbox_noise_and_yoe_rejection(self):
+        import stage_poller_v16_5 as sp
+
+        now_dec = dt.datetime(2026, 12, 30, 10, 0, tzinfo=dt.timezone.utc)
+        self.assertTrue(sp.is_forbidden_url("https://www.linkedin.com/in/someone/"))
+        # Workday Talent Pool / Evergreen
+        self.assertFalse(sp.passes_v16_5_filter("Junior Software Engineer", "Tel Aviv, Israel", "This requisition is used to advertise potential job opportunities and may not be open today", True, now_dec))
+        self.assertFalse(sp.passes_v16_5_filter("Software Student - Future Opportunities", "Haifa, Israel", "Join our talent pool", True, now_dec))
+        # "3 years" WITHOUT '+' sign, plus experienced engineer / leading tasks
+        self.assertFalse(sp.passes_v16_5_filter("Junior Backend Engineer", "Tel Aviv, Israel", "At least 3 years of Python experience", True, now_dec))
+        self.assertFalse(sp.passes_v16_5_filter("Junior Software Engineer", "Tel Aviv, Israel", "We seek an experienced engineer capable of leading tasks end to end", True, now_dec))
+        # Non-Tech roles
+        for bad_t in ("Junior FP&A Analyst", "FPA Intern", "Junior Finance Specialist", "HR Intern", "Legal Operations Student", "Procurement Coordinator"):
+            self.assertFalse(sp.passes_v16_5_filter(bad_t, "Tel Aviv, Israel", bad_t, True, now_dec), bad_t)
+        # Expired internship & US-only location
+        self.assertFalse(sp.passes_v16_5_filter("Software Engineering Intern - Summer 2026", "Tel Aviv, Israel", "Summer 2026 cohort", True, now_dec))
+        self.assertFalse(sp.passes_v16_5_filter("Junior Software Engineer", "Palo Alto, CA", "0-2 years", True, now_dec))
+        # Valid junior & B.Sc. 3-year degree mention MUST pass
+        self.assertTrue(sp.passes_v16_5_filter("Junior Software Engineer", "Tel Aviv, Israel", "0-2 years experience, 3 years of B.Sc. Computer Science degree", True, now_dec))
+
+    def test_telemetry_never_masks_failures_as_ok_and_workday_is_firefox_only(self):
+        import stage_poller_v16_5 as sp
+
+        st404, blk404 = sp.classify_telemetry_status(404, 0, is_active_board=True)
+        self.assertEqual(st404, "ERR:HTTP_404")
+        self.assertEqual(blk404, 1)
+
+        st0, blk0 = sp.classify_telemetry_status(0, 0, is_active_board=True)
+        self.assertEqual(st0, "ERR:NO_RESPONSE")
+        self.assertEqual(blk0, 1)
+
+        st429, blk429 = sp.classify_telemetry_status(429, 0, is_active_board=True)
+        self.assertEqual(st429, "BLOCKED_429")
+        self.assertEqual(blk429, 1)
+
+        st_empty, blk_empty = sp.classify_telemetry_status(200, 0, is_active_board=True)
+        self.assertEqual(st_empty, "EMPTY_200_SUSPECT")
+        self.assertEqual(blk_empty, 0)
+
+        st_ok, blk_ok = sp.classify_telemetry_status(200, 12, is_active_board=True)
+        self.assertEqual(st_ok, "OK")
+        self.assertEqual(blk_ok, 0)
+
+        # Verify workflow runs Firefox only (zero Chromium on Workday!)
+        wf_path = os.path.join(KIT_DIR, ".github", "workflows", "wf_stage_discovery_browsers.yml")
+        with open(wf_path, "r", encoding="utf-8") as fh:
+            wf_txt = fh.read()
+        self.assertNotIn("browser: chromium", wf_txt)
+        self.assertIn("browser: firefox", wf_txt)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

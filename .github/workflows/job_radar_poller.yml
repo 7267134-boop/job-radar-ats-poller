@@ -1,12 +1,12 @@
-name: Job Radar v16.1 Master Poller (ATS + Drushim + Open IL Boards)
+name: Job Radar v16.1 Master Poller (Manual Legacy Fallback Only — Superseded by v16.5.2 Staged Workflows)
 
 on:
-  schedule:
-    # Runs every hour at :07 UTC.
-    # Shabbat & Yom Tov (Chagim) Guard runs on EVERY invocation (Sun-Sat)
-    # using Hebcal geonameid=294421 (Lod / Central Israel) with &maj=on&i=on
-    # and strict Fail-Closed safety.
-    - cron: '7 * * * *'
+  # v16.5.2: Hourly cron disabled to prevent duplicate polling and direct-to-D1 writes bypassing Gemini.
+  # Scheduled discovery now runs via the staggered, Shabbat-gated v16.5.2 workflows:
+  #   - wf_stage_discovery_apis.yml
+  #   - wf_stage_discovery_browsers.yml
+  #   - wf_full_liveness_twostrike.yml
+  #   - wf_telemetry_os_benchmark.yml
   workflow_dispatch:
     inputs:
       dry_run:

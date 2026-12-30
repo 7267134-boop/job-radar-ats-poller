@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
 """
-Job Radar v16.5.1 — Hardened Parallel Staging Discovery & Telemetry Poller
+Job Radar v16.5.2 — Hardened Parallel Staging Discovery & Telemetry Poller
 --------------------------------------------------------------------------
-Stages clean, atomic, deduplicated 0-2 YOE junior/student tech jobs + full
+Stages clean, atomic, deduplicated 0-2 YOE junior/student tech jobs + honest
 OS/browser/ASN telemetry into Cloudflare Worker `POST /api/poller/stage-inbox`
 so Gemini curates, formats bilingual Hebrew+English cards, and promotes approved
 rows into `Gemini_Jobs_Live_Feed`.
 
-v16.5.1 Hardening Upgrades:
-  - Atomic Telegram digest splitter (parses each `🔹` entry with `🏢` company,
-    `📍` location, `🧑` experience, and exact per-job link; rejects `3+ years`
-    and `linkedin.com/in/` personal seeker profiles).
-  - Clean VC Getro company/title extraction (`/companies/<org>/jobs/<id>-<slug>`).
-  - Drushim `__NEXT_DATA__` JSON extraction inside Playwright (eliminates `raw=0`).
-  - SQLink category-hub rejection & expanded FPA/finance/admin non-tech filter.
-  - Added Microsoft Israel Students & Graduates JSON API, Workable, Teamtailor,
-    and expanded Israeli Workday portals (Altera, Cadence, Synopsys, Motorola).
-  - 12 diverse LinkedIn Guest queries using official `geoId=101620260` (Israel)
-    and `f_E=1,2` (Internship / Entry-Level), cleanly sharded 4 queries/runner
-    (`--browser-lane workday_ff | il_boards_ch | li_extra_win`) so runners NEVER
-    hammer the same targets simultaneously.
+v16.5.2 Audit Remediation Upgrades:
+  - Honest Telemetry (`classify_telemetry_status`): NEVER masks `http_status=0`
+    (`ERR:NO_RESPONSE`), `http_status>=400` (`ERR:HTTP_<code>` / `BLOCKED_<code>`),
+    or active-board `200 & raw=0` (`EMPTY_200_SUSPECT`) as `status=OK`.
+  - Microsoft Israel migrated from retired `gcsservices.careers.microsoft.com`
+    (expired TLS cert) to official Eightfold public search API
+    `https://apply.careers.microsoft.com/api/pcsx/search`.
+  - Israeli VCs switched from sitemap-only (which hardcoded "Israel") to Getro
+    API v2 (`getro_vc_api`) returning real employer names & real locations.
+  - Drushim `__NEXT_DATA__` parser fixed to delegate to `poll_drushim.parse_drushim_html`
+    + added structured Drushim HTTP, Ethosia Sitemap & Matrix Software RSS into
+    `apis_and_feeds` so `job_radar_poller.yml` hourly cron can be disabled safely.
+  - Fixed `PW:Sahbak` (404 `/jobs` -> `/`), `PW:Elbit` (`/search-results/`),
+    `PW:NessTech` (`/careers/` link selector), and LinkedIn Guest jitter/backoff
+    (12-18s + early abort on 429).
+  - Hardened pre-Inbox filters & dedup: LinkedIn + Amazon numeric ID dedup,
+    Workday Talent Pool/Evergreen blocker, strict `"3 years"` (without `+`) +
+    `"experienced engineer"`/`"leading tasks"` blocker, expired seasonal cohort
+    filter (`Summer 2026`), expanded Non-Tech (`FPA`/`Finance`/`Procurement`/`HR`/`Legal`),
+    and HTML `<br/>` + numeric job-ID title scrubbing.
 
 Strictly enforces FORBIDDEN_HOSTS (never scrapes misrotech, alljobs, goozali, indeed, glassdoor).
 """
@@ -28,6 +35,8 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import datetime as dt
+import html
 import json
 import os
 import platform
@@ -51,6 +60,8 @@ from poll_ats_v2 import (
     TECH_TITLE_RE,
     normalize_company_name,
 )
+from poll_drushim import DRUSHIM_CATEGORIES, build_drushim_url, parse_drushim_html
+from poll_il_boards import parse_rss_feed, parse_xml_sitemap
 
 try:
     from playwright.async_api import async_playwright
@@ -64,12 +75,28 @@ IL_LOC_RE = re.compile(
     r"(?i)\b(israel|tel\s+aviv|herzliya|haifa|jerusalem|ra'?anana|petah\s+tikva|ramat\s+gan|beer\s+sheva|rehovot|yokneam|netanya|holon|modiin|hod\s+hasharon|kfar\s+saba|lod|caesarea|migdal\s+haemek|ashdod|kiryat|tirat\s+carmel|isr|il)\b|ישראל|תל\s+אביב|הרצליה|חיפה|ירושלים|רעננה|פתח\s+תקווה|רמת\s+גן|באר\s+שבע|רחובות|יקנעם|נתניה|לוד|מרכז|צפון|דרום|שרון|שפלה|אשדוד|קריית"
 )
 EMEA_GLOBAL_RE = re.compile(r"(?i)\b(israel|emea|europe|worldwide|global|anywhere|international)\b|ישראל")
-US_ONLY_RE = re.compile(r"(?i)\b(us\s+only|usa\s+only|united\s+states\s+only|americas?\s+only|remote,?\s*amer|new\s+york|san\s+francisco|seattle|austin|boston|chicago|california|canada\s+only)\b")
-OVER_2_YOE_RE = re.compile(r"(?i)(?:\b[3-9]\+?\s*(?:years?|yrs?)|לפחות\s+[3-9]\s+שנות|מינימום\s+[3-9]\s+שנות|[3-9]\+?\s+שנות\s+ניסיון)")
-EXTRA_NON_TECH_RE = re.compile(
-    r"(?i)\b(fp&?a|financial\s+planning|bookkeeper|payroll|office\s+operations|administrative\s+support|legal\s+operations|employee\s+experience|general\s+counsel|sales\s+development|customer\s+experience|hr\s+coordinator|accountant|marketing\s+intern|social\s+media|content\s+writer)\b|אדמיניסטרציה|פיננסית|תפ[\"״]י|תעשיה\s+וניהול|הנהלת\s+חשבונות|משאבי\s+אנוש|שיווק|מכירות"
+US_ONLY_RE = re.compile(
+    r"(?i)\b(us\s+only|usa\s+only|united\s+states(?:\s+only)?|americas?\s+only|remote,?\s*amer|palo\s+alto|mountain\s+view|menlo\s+park|sunnyvale|santa\s+clara|san\s+jose|new\s+york|san\s+francisco|seattle|austin|boston|chicago|california|texas|florida|canada\s+only|united\s+kingdom|london)\b"
 )
-JOB_SEEKER_RE = re.compile(r"(?i)\b(hi\s+everyone,?\s+my\s+name\s+is|looking\s+for\s+my\s+next|open\s+to\s+work|seeking\s+a\s+new\s+role)\b|מחפש(?:ת)?\s+עבודה")
+# Blocks "3 years", "3+ years", "4 yrs", "10 years" while exempting "0-3 years", "1-3 years", and B.Sc./study years
+SAFE_YOE_RANGE_RE = re.compile(r"(?i)\b[0-2]\s*[-–]\s*3\s*(?:years?|yrs?|שנות)")
+OVER_2_YOE_RE = re.compile(
+    r"(?i)(?:(?<!\d)(?:[3-9]|[1-9]\d)\s*\+?\s*(?:years?|yrs?)\b(?!\s*(?:of\s+)?(?:b\.?sc|ba|degree|stud|academic|university|college|תואר|לימוד))|לפחות\s+[3-9]\s+שנות|מינימום\s+[3-9]\s+שנות|(?<!\d)[3-9]\+?\s+שנות\s+ניסיון)"
+)
+SENIOR_PHRASE_RE = re.compile(
+    r"(?i)\b(experienced\s+(?:software\s+|data\s+|devops\s+|qa\s+|security\s+|systems?\s+)?engineer|leading\s+tasks|proven\s+track\s+record\s+of\s+leading|architecting\s+large[- ]scale|software\s+engineer\s+ii\b|data\s+engineer\s+ii\b)"
+)
+TALENT_POOL_RE = re.compile(
+    r"(?i)(advertise\s+potential\s+job\s+opportunities|may\s+not\s+be\s+open\s+today|future\s+opportunities|talent\s+(?:pool|community|network)|evergreen\s+(?:req|requisition|pipeline)|general\s+application|speculative\s+application|expression\s+of\s+interest|מאגר\s+מועמדים)"
+)
+EXTRA_NON_TECH_RE = re.compile(
+    r"(?i)\b(fp&?a|finance|financial\s+planning|bookkeeper|payroll|office\s+operations|administrative\s+support|admin|legal(?:\s+operations)?|employee\s+experience|general\s+counsel|sales\s+development|customer\s+experience|hr(?:\s+coordinator|\s+bp|\s+intern)?|human\s+resources|procurement|accountant|marketing\s+intern|social\s+media|content\s+writer)\b|אדמיניסטרציה|פיננסית|תפ[\"״]י|תעשיה\s+וניהול|הנהלת\s+חשבונות|משאבי\s+אנוש|שיווק|מכירות|רכש"
+)
+JOB_SEEKER_RE = re.compile(r"(?i)\b(hi\s+everyone,?\s+my\s+name\s+is|my\s+name\s+is\b.*?\b(?:looking|seeking|graduate|student)|looking\s+for\s+my\s+next|open\s+to\s+work|seeking\s+a\s+new\s+role)\b|מחפש(?:ת)?\s+עבודה")
+SEASON_COHORT_RE = re.compile(r"(?i)\b(winter|spring|summer|fall|autumn)\s+(20\d{2})\b")
+SEASON_END_MONTH = {"winter": 3, "spring": 6, "summer": 8, "fall": 11, "autumn": 11}
+LINKEDIN_ID_RE = re.compile(r"(?:linkedin\.com/jobs/view/[^/?#]*?|-)(\d{8,12})(?:[/?#]|$)", re.I)
+AMAZON_ID_RE = re.compile(r"amazon\.jobs(?:/[a-z]{2}(?:-[a-z]{2})?)?/jobs/(\d{5,12})(?:[/?#]|$)", re.I)
 
 EXTRA_WORKDAY_IL = [
     {"company": "Altera", "host": "altera.wd1.myworkdayjobs.com", "site": "Altera", "search": "Israel"},
@@ -79,19 +106,20 @@ EXTRA_WORKDAY_IL = [
 ]
 
 ALLOWED_IL_PLAYWRIGHT = [
-    ("PW:Drushim_Software", "https://www.drushim.co.il/jobs/cat6/?experience=1", "drushim"),
-    ("PW:Drushim_Cyber", "https://www.drushim.co.il/jobs/cat30/?experience=1", "drushim"),
-    ("PW:Drushim_QA_IT", "https://www.drushim.co.il/jobs/cat24/?experience=1", "drushim"),
-    ("PW:SQLink", "https://www.sqlink.com/career/", "sqlink"),
+    ("PW:Drushim_Software", "https://www.drushim.co.il/jobs/cat6/?experience=1-2", "drushim"),
+    ("PW:Drushim_Cyber", "https://www.drushim.co.il/jobs/cat30/?experience=1-2", "drushim"),
+    ("PW:Drushim_QA_IT", "https://www.drushim.co.il/jobs/cat24/?experience=1-2", "drushim"),
+    ("PW:SQLink_QA_NoExp", "https://www.sqlink.com/career/qa-automation/qa-no-experience/", "sqlink"),
+    ("PW:SQLink_Cyber", "https://www.sqlink.com/career/cyber-security/", "sqlink"),
     ("PW:GotFriends", "https://www.gotfriends.co.il/jobslobby/software/", "gotfriends"),
-    ("PW:Matrix", "https://www.matrix.co.il/jobs/", "generic"),
-    ("PW:NessTech", "https://www.ness-tech.co.il/careers/", "generic"),
-    ("PW:Elbit", "https://elbitsystemscareer.com/", "generic"),
-    ("PW:Sahbak", "https://www.sahbak.co.il/jobs", "generic"),
+    ("PW:Matrix", "https://www.matrix.co.il/jobs/", "matrix"),
+    ("PW:NessTech", "https://www.ness-tech.co.il/careers/", "ness"),
+    ("PW:Elbit", "https://elbitsystemscareer.com/search-results/", "elbit"),
+    ("PW:Sahbak", "https://www.sahbak.co.il/", "sahbak"),
 ]
 
 # 12 targeted LinkedIn Guest queries (geoId=101620260 = Israel, f_E=1 Internship, f_E=2 Entry-Level, f_TPR=r86400 = 24h)
-# Sharded 4 queries per runner lane so each runner makes only 4 polite 9-12s requests (zero flood!)
+# Sharded 4 queries per runner lane so each runner makes only 4 polite 12-18s requests (zero flood!)
 LINKEDIN_SHARDS: Dict[int, List[Tuple[str, str]]] = {
     0: [
         ("LI_S0:IL_Junior_SWE", "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=Junior+Software+Engineer&geoId=101620260&f_E=1,2&f_TPR=r86400&start=0"),
@@ -114,6 +142,70 @@ LINKEDIN_SHARDS: Dict[int, List[Tuple[str, str]]] = {
 }
 
 
+def classify_telemetry_status(http_status: int, raw_found: int, is_active_board: bool = False) -> Tuple[str, int]:
+    """Honest telemetry classification: never masks 0, >=400, or active-board empty 200 as OK."""
+    if http_status == 0:
+        return "ERR:NO_RESPONSE", 1
+    if http_status in (401, 403, 429, 247, 491, 999):
+        return f"BLOCKED_{http_status}", 1
+    if http_status >= 400:
+        return f"ERR:HTTP_{http_status}", 1
+    if is_active_board and http_status == 200 and raw_found == 0:
+        return "EMPTY_200_SUSPECT", 0
+    return "OK", 0
+
+
+def clean_snippet(raw: str, max_len: int = 400) -> str:
+    txt = html.unescape(str(raw or ""))
+    txt = re.sub(r"<\s*br\s*/?\s*>", " ", txt, flags=re.I)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return txt[:max_len]
+
+
+def clean_job_title(raw: str, max_len: int = 160) -> str:
+    txt = html.unescape(str(raw or ""))
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = re.sub(r"[\u200e\u200f]+", "", txt)
+    # Strip leading/trailing bare numeric/requisition IDs (e.g. "103294498 - Title", "Title (#5721)", "Title - 5721")
+    txt = re.sub(r"^\s*(?:R[-_]?\d{4,}|\d{4,})\s*[-–|:]\s*", "", txt)
+    txt = re.sub(r"\s*[\(\[]\s*(?:#|ID[:\s]*|R[-_]?)?\d{4,}\s*[\)\]]\s*$", "", txt, flags=re.I)
+    txt = re.sub(r"\s*[-–|]\s*(?:#|ID[:\s]*)?\d{5,}\s*$", "", txt, flags=re.I)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return txt[:max_len]
+
+
+def extract_linkedin_job_id(url: str) -> str:
+    u = (url or "").strip()
+    if "linkedin.com" not in u.lower():
+        return ""
+    m = LINKEDIN_ID_RE.search(u)
+    return m.group(1) if m else ""
+
+
+def extract_amazon_job_id(url: str) -> str:
+    u = (url or "").strip()
+    if "amazon.jobs" not in u.lower():
+        return ""
+    m = AMAZON_ID_RE.search(u)
+    return m.group(1) if m else ""
+
+
+def is_expired_internship(text: str, now_utc: Optional[dt.datetime] = None) -> bool:
+    blob = str(text or "")
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    if re.search(r"(?i)\b202[0-5]\s+(?:intern|internship|grad|graduate|cohort)\b", blob):
+        return True
+    for m in SEASON_COHORT_RE.finditer(blob):
+        season = m.group(1).lower()
+        year = int(m.group(2))
+        if year < now.year:
+            return True
+        if year == now.year and now.month > SEASON_END_MONTH.get(season, 12):
+            return True
+    return False
+
+
 def is_forbidden_url(url: str) -> bool:
     u = (url or "").strip().lower()
     if "linkedin.com/in/" in u:
@@ -122,12 +214,23 @@ def is_forbidden_url(url: str) -> bool:
     return any(host == fh or host.endswith("." + fh) for fh in FORBIDDEN_HOSTS)
 
 
-def passes_v16_5_filter(title: str, location: str, snippet: str, require_il: bool = True) -> bool:
-    t = (title or "").strip()
+def passes_v16_5_filter(
+    title: str,
+    location: str,
+    snippet: str,
+    require_il: bool = True,
+    now_utc: Optional[dt.datetime] = None,
+) -> bool:
+    t = clean_job_title(title)
     if len(t) < 4 or len(t) > 180:
         return False
-    combined = f"{t} {snippet or ''}"
+    snip = clean_snippet(snippet)
+    combined = f"{t} {snip}"
     if JOB_SEEKER_RE.search(combined):
+        return False
+    if TALENT_POOL_RE.search(combined):
+        return False
+    if is_expired_internship(combined, now_utc=now_utc):
         return False
     if HARD_SENIOR_TITLE_RE.search(t):
         return False
@@ -135,7 +238,9 @@ def passes_v16_5_filter(title: str, location: str, snippet: str, require_il: boo
         return False
     if HARD_NON_TECH_RE.search(t) or EXTRA_NON_TECH_RE.search(t):
         return False
-    if OVER_2_YOE_RE.search(combined):
+    if SENIOR_PHRASE_RE.search(combined):
+        return False
+    if OVER_2_YOE_RE.search(SAFE_YOE_RANGE_RE.sub(" ", combined)):
         return False
     if not JUNIOR_TITLE_RE.search(combined):
         return False
@@ -143,6 +248,8 @@ def passes_v16_5_filter(title: str, location: str, snippet: str, require_il: boo
         return False
     loc_blob = f"{t} {location or ''}"
     if require_il:
+        if location and US_ONLY_RE.search(location) and not IL_LOC_RE.search(loc_blob):
+            return False
         if location and not IL_LOC_RE.search(loc_blob):
             return False
     else:
@@ -151,6 +258,32 @@ def passes_v16_5_filter(title: str, location: str, snippet: str, require_il: boo
         if location and not EMEA_GLOBAL_RE.search(loc_blob):
             return False
     return True
+
+
+def deduplicate_candidates(candidates: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Deduplicate by LinkedIn ID, Amazon ID, normalized URL, or company+title before staging."""
+    seen: Set[str] = set()
+    out: List[Dict[str, Any]] = []
+    for c in candidates:
+        u = str(c.get("url") or "").strip()
+        if not u or is_forbidden_url(u):
+            continue
+        li_id = extract_linkedin_job_id(u)
+        amz_id = extract_amazon_job_id(u)
+        if li_id:
+            key = f"li:{li_id}"
+        elif amz_id:
+            key = f"amz:{amz_id}"
+        else:
+            p = urlparse(u)
+            key = f"url:{p.netloc.lower()}{p.path.rstrip('/').lower()}"
+        if key in seen:
+            continue
+        seen.add(key)
+        c["title"] = clean_job_title(c.get("title", ""))
+        c["snippet"] = clean_snippet(c.get("snippet", "") or c["title"])
+        out.append(c)
+    return out
 
 
 def parse_telegram_digest_items(msg_el: Any, channel: str, fallback_url: str) -> List[Dict[str, str]]:
@@ -403,54 +536,165 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
         except Exception as e:
             telemetry.append({"source": "Amazon_IL_API", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
-        # 9. Microsoft Israel Students & Graduates official JSON API
+        # 9. Microsoft Israel Students & Graduates official Eightfold PCSX public JSON API
         t0 = time.monotonic()
         try:
-            ms_url = "https://gcsservices.careers.microsoft.com/search/api/v1/search?l=en_us&lc=Israel&exp=Students%20and%20graduates&pg=1&pgSz=20"
-            async with session.get(ms_url, timeout=aiohttp.ClientTimeout(total=20)) as r:
+            ms_url = "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=student+OR+intern+OR+junior+OR+graduate&location=Israel&start=0&sort_by=timestamp"
+            ms_headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+                "Accept": "application/json",
+            }
+            async with session.get(ms_url, headers=ms_headers, timeout=aiohttp.ClientTimeout(total=20)) as r:
                 if r.status == 200:
-                    jobs = ((await r.json()).get("operationResult") or {}).get("result", {}).get("jobs", [])
+                    payload_ms = await r.json()
+                    jobs = (payload_ms.get("data") or {}).get("positions", [])
                     passed = 0
                     for j in jobs:
-                        jid = j.get("jobId", "")
-                        title = j.get("title", "")
-                        props = j.get("properties") or {}
-                        loc = props.get("primaryLocation", "Israel")
-                        u = f"https://jobs.careers.microsoft.com/global/en/job/{jid}" if jid else ""
-                        if u and passes_v16_5_filter(title, loc, f"{title} student graduate", require_il=True):
+                        title = clean_job_title(j.get("name", ""))
+                        locs = j.get("locations") or ["Israel"]
+                        loc = ", ".join(str(x) for x in locs if x) or "Israel"
+                        pos_url = str(j.get("positionUrl") or j.get("canonicalPositionUrl") or "").strip()
+                        u = pos_url if pos_url.startswith("http") else (f"https://apply.careers.microsoft.com{pos_url}" if pos_url else "")
+                        dept = str(j.get("department", ""))
+                        if u and passes_v16_5_filter(title, loc, f"{title} {dept}", require_il=True):
                             passed += 1
-                            candidates.append({"source": "Microsoft_IL_API", "company": "Microsoft", "title": title, "location": loc, "url": u, "snippet": str(props.get("description", ""))[:350]})
-                    telemetry.append({"source": "Microsoft_IL_API", "status": "OK", "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                            candidates.append({"source": "Microsoft_IL_API", "company": "Microsoft", "title": title, "location": loc, "url": u, "snippet": clean_snippet(f"{title} - {dept}")})
+                    st_lbl, blk = classify_telemetry_status(200, len(jobs), is_active_board=False)
+                    telemetry.append({"source": "Microsoft_IL_API", "status": st_lbl, "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                 else:
-                    telemetry.append({"source": "Microsoft_IL_API", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=False)
+                    telemetry.append({"source": "Microsoft_IL_API", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
         except Exception as e:
-            telemetry.append({"source": "Microsoft_IL_API", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+            telemetry.append({"source": "Microsoft_IL_API", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
-        # 10. Israeli VC Sitemaps (clean company & title extraction from /companies/<org>/jobs/<id>-<slug>)
-        for vc in reg.get("getro_vc_sitemaps", []):
+        # 10. Israeli VC Getro API v2 (real employer names + real locations; rejects non-IL roles like Palo Alto)
+        for vc in reg.get("getro_vc_api", []):
             t0 = time.monotonic()
-            name, sm_url = vc["name"], vc["sitemap_url"]
+            name, col_id = vc["name"], vc["collection_id"]
+            api_url = f"https://api.getro.com/api/v2/collections/{col_id}/search/jobs"
+            raw_total = 0
+            passed = 0
+            last_status = 200
             try:
-                async with session.get(sm_url, timeout=aiohttp.ClientTimeout(total=15)) as r:
-                    if r.status != 200:
-                        telemetry.append({"source": f"VC:{name}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
-                        continue
-                    urls = [u for u in re.findall(r"<loc>(https?://[^<]+)</loc>", await r.text()) if "/jobs/" in u]
-                    passed = 0
-                    for u in urls:
-                        if is_forbidden_url(u):
-                            continue
-                        parts = [p for p in urlparse(u).path.split("/") if p]
-                        comp_slug = parts[parts.index("companies") + 1] if "companies" in parts and parts.index("companies") + 1 < len(parts) else name
-                        raw_slug = parts[-1]
-                        clean_title = re.sub(r"^\d+[\s\-]+", "", raw_slug).replace("-", " ").strip().title()
-                        clean_comp = normalize_company_name(comp_slug.replace("-", " ").title())
-                        if passes_v16_5_filter(clean_title, "Israel", clean_title, require_il=True):
-                            passed += 1
-                            candidates.append({"source": f"VC:{name}", "company": clean_comp, "title": clean_title, "location": "Israel", "url": u, "snippet": f"{clean_comp} - {clean_title}"})
-                    telemetry.append({"source": f"VC:{name}", "status": "OK", "http_status": 200, "raw_found": len(urls), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                for page_idx in range(6):
+                    async with session.post(
+                        api_url,
+                        json={"hitsPerPage": 20, "page": page_idx, "filters": {}},
+                        headers={"Accept": "application/json", "Content-Type": "application/json"},
+                        timeout=aiohttp.ClientTimeout(total=20),
+                    ) as r:
+                        last_status = r.status
+                        if r.status != 200:
+                            break
+                        data_vc = await r.json()
+                        jobs = (data_vc.get("results") or {}).get("jobs", [])
+                        if not jobs:
+                            break
+                        raw_total += len(jobs)
+                        for j in jobs:
+                            u = str(j.get("url") or "").strip()
+                            if not u or is_forbidden_url(u):
+                                continue
+                            org = str((j.get("organization") or {}).get("name") or "").strip()
+                            if not org:
+                                continue
+                            title = clean_job_title(j.get("title", ""))
+                            raw_locs = []
+                            for lf in ("locations", "searchable_locations"):
+                                lv = j.get(lf)
+                                if isinstance(lv, list):
+                                    raw_locs.extend(str(x).strip() for x in lv if x)
+                                elif lv:
+                                    raw_locs.append(str(lv).strip())
+                            real_loc = ", ".join(dict.fromkeys(raw_locs))
+                            if not real_loc:
+                                continue  # Never guess "Israel" blindly if location is missing
+                            sen = str(j.get("seniority") or "").lower()
+                            skills_txt = ", ".join(str(x) for x in (j.get("skills") or []) if x)
+                            snip = clean_snippet(f"{org} - {title} ({sen}) {skills_txt}")
+                            if passes_v16_5_filter(title, real_loc, snip, require_il=True):
+                                passed += 1
+                                candidates.append({
+                                    "source": f"VC:{name}",
+                                    "company": normalize_company_name(org),
+                                    "title": title,
+                                    "location": real_loc,
+                                    "url": u,
+                                    "snippet": snip,
+                                })
+                        if len(jobs) < 20:
+                            break
+                    await asyncio.sleep(random.uniform(2.0, 2.7))
+                st_lbl, blk = classify_telemetry_status(last_status, raw_total, is_active_board=True)
+                telemetry.append({"source": f"VC:{name}", "status": st_lbl, "http_status": last_status, "raw_found": raw_total, "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"VC:{name}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"VC:{name}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
+
+        # 10b. Drushim IL structured __NEXT_DATA__ HTTP feed + Ethosia Sitemap + Matrix Software RSS
+        # Replaces legacy hourly job_radar_poller.yml so ALL discovery stages cleanly into Raw_Poller_Inbox for Gemini
+        for dcfg in DRUSHIM_CATEGORIES[:5]:
+            cat = dcfg["cat"]
+            t0 = time.monotonic()
+            d_url = build_drushim_url(cat, 1, experience="1-2")
+            try:
+                async with session.get(d_url, headers={"Accept": "text/html,application/xhtml+xml,*/*"}, timeout=aiohttp.ClientTimeout(total=20)) as r:
+                    if r.status != 200:
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=True)
+                        telemetry.append({"source": f"DrushimHTTP:{cat}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        if r.status == 403:
+                            break
+                        continue
+                    parsed_d = parse_drushim_html(await r.text(), cat, True)
+                    passed = 0
+                    for dj in parsed_d:
+                        title_c = clean_job_title(dj.get("title", ""))
+                        snip_c = clean_snippet(f"{dj.get('experience', '')} {dj.get('description', '')}")
+                        if passes_v16_5_filter(title_c, dj.get("location", "Israel"), snip_c, require_il=True):
+                            passed += 1
+                            candidates.append({
+                                "source": f"DrushimHTTP:{cat}",
+                                "company": normalize_company_name(dj.get("company", "")),
+                                "title": title_c,
+                                "location": dj.get("location", "Israel"),
+                                "url": dj.get("url", ""),
+                                "snippet": snip_c,
+                            })
+                    st_lbl, blk = classify_telemetry_status(200, len(parsed_d), is_active_board=True)
+                    telemetry.append({"source": f"DrushimHTTP:{cat}", "status": st_lbl, "http_status": 200, "raw_found": len(parsed_d), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
+            except Exception as e:
+                telemetry.append({"source": f"DrushimHTTP:{cat}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
+            await asyncio.sleep(random.uniform(1.2, 2.0))
+
+        for extra_name, extra_url, extra_kind in (
+            ("Feed:Ethosia_Sitemap", "https://ethosia.co.il/job-sitemap.xml", "ethosia_sitemap"),
+            ("Feed:Matrix_RSS", "https://www.matrix.co.il/jobs/%D7%9E%D7%A9%D7%A8%D7%95%D7%AA/%D7%A4%D7%99%D7%AA%D7%95%D7%97-%D7%AA%D7%95%D7%9B%D7%A0%D7%94/feed/", "matrix_rss"),
+        ):
+            t0 = time.monotonic()
+            try:
+                async with session.get(extra_url, timeout=aiohttp.ClientTimeout(total=20)) as r:
+                    if r.status != 200:
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=True)
+                        telemetry.append({"source": extra_name, "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        continue
+                    raw_bytes = await r.read()
+                    parsed_ex = parse_xml_sitemap(raw_bytes, "Ethosia", "/content/") if extra_kind == "ethosia_sitemap" else parse_rss_feed(raw_bytes, "Matrix Careers Software RSS")
+                    passed = 0
+                    for ej in parsed_ex:
+                        title_c = clean_job_title(ej.get("title", ""))
+                        if passes_v16_5_filter(title_c, ej.get("location", "Israel"), title_c, require_il=True):
+                            passed += 1
+                            candidates.append({
+                                "source": extra_name,
+                                "company": normalize_company_name(ej.get("company", "")),
+                                "title": title_c,
+                                "location": ej.get("location", "Israel"),
+                                "url": ej.get("url", ""),
+                                "snippet": clean_snippet(title_c),
+                            })
+                    st_lbl, blk = classify_telemetry_status(200, len(parsed_ex), is_active_board=False)
+                    telemetry.append({"source": extra_name, "status": st_lbl, "http_status": 200, "raw_found": len(parsed_ex), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
+            except Exception as e:
+                telemetry.append({"source": extra_name, "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 11. Telegram Public Channels (atomic digest splitter!)
         for tg in reg.get("telegram_public", []):
@@ -496,33 +740,52 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                     if ftype == "rss":
                         soup = BeautifulSoup(await r.text(), "xml")
                         for it in soup.find_all("item"):
-                            items.append((name, it.title.get_text(strip=True) if it.title else "", "Israel" if "Secret Tel Aviv" in name else "Worldwide", it.link.get_text(strip=True) if it.link else ""))
+                            raw_t = it.title.get_text(strip=True) if it.title else ""
+                            raw_desc = clean_snippet(it.description.get_text(" ", strip=True) if it.description else "")
+                            raw_link = it.link.get_text(strip=True) if it.link else ""
+                            comp_val = name
+                            title_val = raw_t
+                            loc_val = "Israel" if "Secret Tel Aviv" in name else "Worldwide"
+                            if "Secret Tel Aviv" in name:
+                                # Extract real employer from "<title>" ("Role at Company" or "Company: Role") or <company>
+                                m_at = re.search(r"^(.+?)\s+at\s+([^|–-]+)$", raw_t, re.I)
+                                m_dash = re.search(r"^([^|–:-]{2,40})\s*[-–:]\s*(.+)$", raw_t)
+                                if m_at:
+                                    title_val, comp_val = m_at.group(1).strip(), m_at.group(2).strip()
+                                elif m_dash:
+                                    comp_val, title_val = m_dash.group(1).strip(), m_dash.group(2).strip()
+                                # Detect US/non-IL location in description so Palo Alto/NYC roles don't get hardcoded Israel
+                                if US_ONLY_RE.search(f"{raw_t} {raw_desc}") and not IL_LOC_RE.search(f"{raw_t} {raw_desc}"):
+                                    loc_val = "US (Non-IL)"
+                            items.append((comp_val, title_val, loc_val, raw_link, raw_desc))
                     elif ftype == "himalayas_json":
                         for j in (await r.json()).get("jobs", []):
-                            items.append((j.get("companyName", ""), j.get("title", ""), ",".join(j.get("locationRestrictions") or ["Worldwide"]), j.get("applicationLink") or j.get("guid", "")))
+                            items.append((j.get("companyName", ""), j.get("title", ""), ",".join(j.get("locationRestrictions") or ["Worldwide"]), j.get("applicationLink") or j.get("guid", ""), ""))
                     elif ftype == "remoteok_json":
                         d = await r.json()
                         for j in (d[1:60] if isinstance(d, list) else []):
-                            items.append((j.get("company", ""), j.get("position", ""), j.get("location", "Worldwide"), j.get("url", "")))
+                            items.append((j.get("company", ""), j.get("position", ""), j.get("location", "Worldwide"), j.get("url", ""), ""))
                     elif ftype == "workingnomads_json":
                         d = await r.json()
                         for j in (d[:50] if isinstance(d, list) else []):
-                            items.append((j.get("company_name", ""), j.get("title", ""), j.get("location", "Worldwide"), j.get("url", "")))
+                            items.append((j.get("company_name", ""), j.get("title", ""), j.get("location", "Worldwide"), j.get("url", ""), ""))
                     elif ftype == "remotive_json":
                         for j in (await r.json()).get("jobs", []):
-                            items.append((j.get("company_name", ""), j.get("title", ""), j.get("candidate_required_location", "Worldwide"), j.get("url", "")))
+                            items.append((j.get("company_name", ""), j.get("title", ""), j.get("candidate_required_location", "Worldwide"), j.get("url", ""), ""))
                     elif ftype == "jobicy_v24_json":
                         for j in (await r.json()).get("jobs", []):
-                            items.append((j.get("companyName", ""), j.get("jobTitle", ""), j.get("jobGeo", "Worldwide"), j.get("url", "")))
+                            items.append((j.get("companyName", ""), j.get("jobTitle", ""), j.get("jobGeo", "Worldwide"), j.get("url", ""), ""))
                     elif ftype == "arbeitnow_json":
                         for j in (await r.json()).get("data", [])[:60]:
-                            items.append((j.get("company_name", ""), j.get("title", ""), j.get("location", "Europe"), j.get("url", "")))
+                            items.append((j.get("company_name", ""), j.get("title", ""), j.get("location", "Europe"), j.get("url", ""), ""))
                     passed = 0
                     req_il = "Secret Tel Aviv" in name
-                    for comp, title, loc, u in items:
-                        if u and not is_forbidden_url(u) and passes_v16_5_filter(title, loc, title, require_il=req_il):
+                    for comp, title, loc, u, desc_txt in items:
+                        title_c = clean_job_title(title)
+                        snip_c = clean_snippet(desc_txt or title_c)
+                        if u and not is_forbidden_url(u) and passes_v16_5_filter(title_c, loc, snip_c, require_il=req_il):
                             passed += 1
-                            candidates.append({"source": f"Feed:{name}", "company": normalize_company_name(comp), "title": title, "location": loc, "url": u, "snippet": title})
+                            candidates.append({"source": f"Feed:{name}", "company": normalize_company_name(comp), "title": title_c, "location": loc, "url": u, "snippet": snip_c})
                     telemetry.append({"source": f"Feed:{name}", "status": "OK", "http_status": 200, "raw_found": len(items), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
                 telemetry.append({"source": f"Feed:{name}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
@@ -531,7 +794,21 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
 
 
 def extract_drushim_next_data(html_str: str) -> List[Dict[str, str]]:
-    """Extract structured Drushim jobs from Next.js __NEXT_DATA__ script tag."""
+    """Extract structured Drushim jobs from live Next.js __NEXT_DATA__ via poll_drushim parser."""
+    parsed = parse_drushim_html(html_str or "", "cat6", True)
+    if parsed:
+        return [
+            {
+                "company": normalize_company_name(j.get("company", "מעסיק בדרושים")),
+                "title": clean_job_title(j.get("title", "")),
+                "location": j.get("location", "Israel"),
+                "url": j.get("url", ""),
+                "snippet": clean_snippet(f"{j.get('experience', '')} {j.get('description', '')}"),
+            }
+            for j in parsed
+            if j.get("url") and j.get("title")
+        ]
+    # Legacy JobInfo fallback
     m = re.search(r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>', html_str or "", re.S)
     if not m:
         return []
@@ -546,10 +823,10 @@ def extract_drushim_next_data(html_str: str) -> List[Dict[str, str]]:
             if "JobInfo" in node and isinstance(node["JobInfo"], dict):
                 ji = node["JobInfo"]
                 code = ji.get("Code") or ji.get("JobCode") or node.get("Code")
-                title = str(ji.get("Name") or ji.get("JobTitle") or "").strip()
+                title = clean_job_title(str(ji.get("Name") or ji.get("JobTitle") or ""))
                 comp = str((node.get("Company") or {}).get("CompanyDisplayName") or "מעסיק בדרושים").strip()
                 link = str(ji.get("Link") or (f"/job/{code}/" if code else "")).strip()
-                desc = str(ji.get("Description") or ji.get("Requirements") or "")[:350]
+                desc = clean_snippet(str(ji.get("Description") or ji.get("Requirements") or ""))
                 if title and link:
                     full_u = link if link.startswith("http") else f"https://www.drushim.co.il/{link.lstrip('/')}"
                     found.append({"company": normalize_company_name(comp), "title": title, "location": "Israel", "url": full_u, "snippet": desc})
@@ -568,14 +845,29 @@ async def run_linkedin_shard(li_shard: int) -> Tuple[List[Dict[str, Any]], List[
     queries = LINKEDIN_SHARDS.get(li_shard, LINKEDIN_SHARDS[0])
     candidates: List[Dict[str, Any]] = []
     telemetry: List[Dict[str, Any]] = []
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"}
+    user_agents = [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
+        "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+    ]
+    headers = {
+        "User-Agent": random.choice(user_agents),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9,he;q=0.8",
+    }
     async with aiohttp.ClientSession(headers=headers) as session:
-        for name, url in queries:
+        # Initial polite jitter before first LinkedIn Guest request
+        await asyncio.sleep(random.uniform(2.5, 5.5))
+        for idx, (name, url) in enumerate(queries):
             t0 = time.monotonic()
             try:
                 async with session.get(url, timeout=aiohttp.ClientTimeout(total=20)) as r:
                     if r.status in (403, 429, 999):
                         telemetry.append({"source": name, "status": f"BLOCKED_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        if r.status == 429:
+                            # Polite early-exit backoff: do NOT hammer LinkedIn after a 429
+                            await asyncio.sleep(random.uniform(22.0, 28.0))
+                            break
                     elif r.status == 200:
                         soup = BeautifulSoup(await r.text(), "lxml")
                         cards = soup.select("li")
@@ -587,19 +879,22 @@ async def run_linkedin_shard(li_shard: int) -> Tuple[List[Dict[str, Any]], List[
                             c_el = card.select_one("h4.base-search-card__subtitle")
                             l_el = card.select_one("span.job-search-card__location")
                             if a and t_el:
-                                title = t_el.get_text(strip=True)
+                                title = clean_job_title(t_el.get_text(strip=True))
                                 comp = c_el.get_text(strip=True) if c_el else "LinkedIn Employer"
                                 loc = l_el.get_text(strip=True) if l_el else "Israel"
                                 ju = a.get("href", "").split("?")[0]
                                 if not is_forbidden_url(ju) and passes_v16_5_filter(title, loc, title, require_il=req_il):
                                     passed += 1
                                     candidates.append({"source": name, "company": normalize_company_name(comp), "title": title, "location": loc, "url": ju, "snippet": title})
-                        telemetry.append({"source": name, "status": "OK", "http_status": 200, "raw_found": len(cards), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(200, len(cards), is_active_board=False)
+                        telemetry.append({"source": name, "status": st_lbl, "http_status": 200, "raw_found": len(cards), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                     else:
-                        telemetry.append({"source": name, "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=False)
+                        telemetry.append({"source": name, "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
                 telemetry.append({"source": name, "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
-            await asyncio.sleep(random.uniform(9.0, 12.0))
+            if idx < len(queries) - 1:
+                await asyncio.sleep(random.uniform(12.0, 18.0))
     return candidates, telemetry
 
 
@@ -637,9 +932,11 @@ async def run_browsers_lane(registry_path: Path, browser_name: str, lane: str, l
                             j = await resp.json()
                             for jp in j.get("jobPostings", []):
                                 ext = jp.get("externalPath", "")
+                                bullets = " ".join(str(b) for b in (jp.get("bulletFields") or []) if b)
                                 captured.append({
-                                    "title": jp.get("title", ""),
+                                    "title": clean_job_title(jp.get("title", "")),
                                     "location": jp.get("locationsText", "Israel"),
+                                    "snippet": clean_snippet(f"{jp.get('title', '')} {bullets}"),
                                     "url": f"https://{wp['host']}/en-US/{wp['site']}{ext}" if ext else w_url,
                                 })
                         except Exception:
@@ -653,8 +950,9 @@ async def run_browsers_lane(registry_path: Path, browser_name: str, lane: str, l
                         await page.wait_for_load_state("networkidle", timeout=9000)
                     except Exception:
                         await asyncio.sleep(3.0)
-                    if st in (403, 429):
-                        telemetry.append({"source": f"WorkdayPW:{comp}", "status": f"BLOCKED_{st}", "http_status": st, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    if st == 0 or st >= 400:
+                        st_lbl, blk = classify_telemetry_status(st, 0, is_active_board=True)
+                        telemetry.append({"source": f"WorkdayPW:{comp}", "status": st_lbl, "http_status": st, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                     else:
                         seen_u: Set[str] = set()
                         passed = 0
@@ -662,10 +960,11 @@ async def run_browsers_lane(registry_path: Path, browser_name: str, lane: str, l
                             if it["url"] in seen_u:
                                 continue
                             seen_u.add(it["url"])
-                            if passes_v16_5_filter(it["title"], it["location"], it["title"], require_il=True):
+                            if passes_v16_5_filter(it["title"], it["location"], it.get("snippet", it["title"]), require_il=True):
                                 passed += 1
-                                candidates.append({"source": f"WorkdayPW:{comp}", "company": normalize_company_name(comp), "title": it["title"], "location": it["location"], "url": it["url"], "snippet": it["title"]})
-                        telemetry.append({"source": f"WorkdayPW:{comp}", "status": "OK", "http_status": st, "raw_found": len(seen_u), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                                candidates.append({"source": f"WorkdayPW:{comp}", "company": normalize_company_name(comp), "title": it["title"], "location": it["location"], "url": it["url"], "snippet": it.get("snippet", it["title"])})
+                        st_lbl, blk = classify_telemetry_status(st, len(seen_u), is_active_board=True)
+                        telemetry.append({"source": f"WorkdayPW:{comp}", "status": st_lbl, "http_status": st, "raw_found": len(seen_u), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                 except Exception as e:
                     telemetry.append({"source": f"WorkdayPW:{comp}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
                 finally:
@@ -686,8 +985,13 @@ async def run_browsers_lane(registry_path: Path, browser_name: str, lane: str, l
                             await asyncio.sleep(2.5)
                         vis = (await page.evaluate("() => document.body ? document.body.innerText : ''")) or ""
                         low_v = vis.lower()
-                        if st in (401, 403, 429, 247, 491) or ("just a moment" in low_v and "cloudflare" in low_v) or ("access denied" in low_v and len(low_v) < 2000):
-                            telemetry.append({"source": name, "status": f"BLOCKED_{st}", "http_status": st, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        if st == 0 or st >= 400 or ("just a moment" in low_v and "cloudflare" in low_v) or ("access denied" in low_v and len(low_v) < 2000):
+                            st_lbl, blk = classify_telemetry_status(st if st else 403, 0, is_active_board=True)
+                            if st == 0:
+                                st_lbl = "ERR:NO_RESPONSE"
+                            elif st == 200:
+                                st_lbl = "BLOCKED_WAF_200"
+                            telemetry.append({"source": name, "status": st_lbl, "http_status": st, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
                             continue
                         html_content = await page.content()
                         seen_u: Set[str] = set()
@@ -705,29 +1009,39 @@ async def run_browsers_lane(registry_path: Path, browser_name: str, lane: str, l
                             soup = BeautifulSoup(html_content, "lxml")
                             for a in soup.find_all("a", href=True):
                                 href = a["href"].strip()
-                                txt = a.get_text(" ", strip=True)
+                                txt = clean_job_title(a.get_text(" ", strip=True))
                                 hl = href.lower()
                                 if len(txt) < 6 or len(txt) > 150:
                                     continue
                                 if btype == "drushim" and not re.search(r"/job/\d+", hl):
                                     continue
                                 elif btype == "sqlink":
-                                    # Reject category hubs; keep only job pages containing numeric job IDs
                                     if not re.search(r"/career/.+\d{3,}", hl):
                                         continue
                                 elif btype == "gotfriends":
                                     if not re.search(r"/job/\d+|/jobs/\d+", hl):
                                         continue
-                                elif btype == "generic" and not any(k in hl for k in ("/job/", "jid=", "/משרה/", "misra")):
-                                    continue
+                                elif btype == "matrix":
+                                    if not re.search(r"/jobs/(?:%d7%9e%d7%a9%d7%a8%d7%94|משרה)/", hl):
+                                        continue
+                                elif btype == "ness":
+                                    if not re.search(r"/careers/[^/?#]+|/job/\d+|/position/", hl):
+                                        continue
+                                elif btype == "elbit":
+                                    if not re.search(r"/job/|/jobs/\d+|jobid=|/position", hl):
+                                        continue
+                                elif btype == "sahbak":
+                                    if not re.search(r"/job|/jobs/\d+|/position|/misra|/career", hl):
+                                        continue
                                 full_u = urljoin(url, href)
-                                if full_u in seen_u or is_forbidden_url(full_u):
+                                if full_u.rstrip("/") == url.rstrip("/") or full_u in seen_u or is_forbidden_url(full_u):
                                     continue
                                 seen_u.add(full_u)
                                 if passes_v16_5_filter(txt, "Israel", txt, require_il=True):
                                     passed += 1
-                                    candidates.append({"source": name, "company": normalize_company_name(name.split(":")[1]), "title": txt, "location": "Israel", "url": full_u, "snippet": txt})
-                        telemetry.append({"source": name, "status": "OK", "http_status": st, "raw_found": len(seen_u), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                                    candidates.append({"source": name, "company": normalize_company_name(name.split(":")[1].split("_")[0]), "title": txt, "location": "Israel", "url": full_u, "snippet": txt})
+                        st_lbl, blk = classify_telemetry_status(st, len(seen_u), is_active_board=True)
+                        telemetry.append({"source": name, "status": st_lbl, "http_status": st, "raw_found": len(seen_u), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                     except Exception as e:
                         telemetry.append({"source": name, "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
                     await asyncio.sleep(random.uniform(2.0, 3.5))
@@ -789,6 +1103,8 @@ async def main() -> None:
     else:
         candidates, telemetry = await run_browsers_lane(Path(args.registry), args.browser, "win_extra", args.li_shard)
         browser_label = f"{args.browser}_bench"
+
+    candidates = deduplicate_candidates(candidates)
 
     payload = {
         "workflow_name": args.workflow_name,

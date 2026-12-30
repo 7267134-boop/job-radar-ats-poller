@@ -1,4 +1,4 @@
-name: Job Radar v16.5 — Stage 2 Multi-OS Browser Discovery (Workday PW, IL Boards & LinkedIn Slow-Lane)
+name: Job Radar v16.5 — Stage 2 Multi-OS Sharded Browser Discovery (Workday FF, IL Boards & 12 LinkedIn Queries)
 
 on:
   schedule:
@@ -45,12 +45,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            browser: chromium
+          # Lane 0: Ubuntu Firefox -> all 11 Workday IL portals (proven 0% blocked on Firefox!) + LinkedIn Shard 0 (4 SWE/Student queries)
           - os: ubuntu-latest
             browser: firefox
+            lane: workday_ff
+            li_shard: "0"
+            delay: "0"
+          # Lane 1: Ubuntu Firefox -> Allowed IL Playwright boards (Drushim __NEXT_DATA__, Matrix, SQLink, GotFriends, Ness, Elbit, Sahbak) + LinkedIn Shard 1 (4 Cyber/QA/DevOps/IT queries)
+          - os: ubuntu-latest
+            browser: firefox
+            lane: il_boards
+            li_shard: "1"
+            delay: "35"
+          # Lane 2: Windows Firefox -> Workday backup (Applied Materials, Altera, Motorola) + LinkedIn Shard 2 (4 Data/AI/Chip/Hebrew/EMEA queries)
           - os: windows-latest
-            browser: chromium
+            browser: firefox
+            lane: win_extra
+            li_shard: "2"
+            delay: "70"
     env:
       TZ: Asia/Jerusalem
       PYTHONUNBUFFERED: "1"
@@ -75,7 +87,7 @@ jobs:
             python -m playwright install ${{ matrix.browser }}
           fi
 
-      - name: Run Multi-OS Browser Discovery (Workday PW, IL Boards, LinkedIn Slow-Lane)
+      - name: Run Sharded Multi-OS Browser Discovery (${{ matrix.lane }} / LI Shard ${{ matrix.li_shard }})
         shell: bash
         env:
           WORKER_INGEST_TOKEN: ${{ secrets.WORKER_INGEST_TOKEN || secrets.JOB_RADAR_WEBHOOK_SECRET }}
@@ -86,6 +98,9 @@ jobs:
             --mode browsers_workday_il \
             --registry ats_registry_v16.json \
             --browser "${{ matrix.browser }}" \
+            --lane "${{ matrix.lane }}" \
+            --li-shard "${{ matrix.li_shard }}" \
+            --startup-delay "${{ matrix.delay }}" \
             --workflow-name wf_stage_discovery_browsers \
             --output-dir reports \
             $EXTRA
@@ -93,6 +108,6 @@ jobs:
       - name: Upload compact telemetry artifact
         uses: actions/upload-artifact@v4
         with:
-          name: stage-browsers-${{ runner.os }}-${{ matrix.browser }}-${{ github.run_id }}
+          name: stage-browsers-${{ runner.os }}-${{ matrix.browser }}-${{ matrix.lane }}-${{ github.run_id }}
           path: reports/stage_browsers_workday_il_*.json
           retention-days: 3

@@ -1,0 +1,100 @@
+name: Job Radar v16.5 — Stage 4 Multi-OS & Multi-Browser Telemetry Benchmark (Sun/Tue/Thu)
+
+on:
+  schedule:
+    # Ultra-gentle 3x/week (Sun, Tue, Thu at 07:41 UTC — Shabbat & Yom Tov Fail-Closed gated)
+    - cron: '41 7 * * 0,2,4'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (do not POST telemetry to Worker)"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wf-telemetry-os-benchmark
+  cancel-in-progress: false
+
+jobs:
+  shabbat-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      is_shabbat: ${{ steps.shabbat.outputs.is_shabbat }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install --quiet requests
+      - id: shabbat
+        run: python3 shabbat_guard.py
+
+  os-browser-telemetry-matrix:
+    needs: shabbat-gate
+    if: needs.shabbat-gate.outputs.is_shabbat == 'false'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: chromium
+          - os: ubuntu-latest
+            browser: firefox
+          - os: ubuntu-latest
+            browser: webkit
+          - os: windows-latest
+            browser: chromium
+          - os: macos-latest
+            browser: webkit
+    env:
+      TZ: Asia/Jerusalem
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies & Browser (${{ matrix.browser }})
+        shell: bash
+        run: |
+          python -m pip install --quiet -r requirements-v16-5.txt
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            python -m playwright install ${{ matrix.browser }} --with-deps
+          else
+            python -m playwright install ${{ matrix.browser }}
+          fi
+
+      - name: Run Multi-OS & Multi-Browser Benchmark
+        shell: bash
+        env:
+          WORKER_INGEST_TOKEN: ${{ secrets.WORKER_INGEST_TOKEN || secrets.JOB_RADAR_WEBHOOK_SECRET }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          python stage_poller_v16_5.py \
+            --mode os_benchmark \
+            --registry ats_registry_v16.json \
+            --browser "${{ matrix.browser }}" \
+            --workflow-name wf_telemetry_os_benchmark \
+            --output-dir reports \
+            $EXTRA
+
+      - name: Upload telemetry artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: telemetry-bench-${{ runner.os }}-${{ matrix.browser }}-${{ github.run_id }}
+          path: reports/stage_os_benchmark_*.json
+          retention-days: 3

@@ -1,0 +1,98 @@
+name: Job Radar v16.5 — Stage 2 Multi-OS Browser Discovery (Workday PW, IL Boards & LinkedIn Slow-Lane)
+
+on:
+  schedule:
+    # Gentle every 2 hours at :33 UTC (Shabbat & Yom Tov Fail-Closed gated)
+    - cron: '33 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (do not POST to Worker Staging Inbox)"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wf-stage-discovery-browsers
+  cancel-in-progress: false
+
+jobs:
+  shabbat-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      is_shabbat: ${{ steps.shabbat.outputs.is_shabbat }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install --quiet requests
+      - id: shabbat
+        run: python3 shabbat_guard.py
+
+  stage-browsers-matrix:
+    needs: shabbat-gate
+    if: needs.shabbat-gate.outputs.is_shabbat == 'false'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: chromium
+          - os: ubuntu-latest
+            browser: firefox
+          - os: windows-latest
+            browser: chromium
+    env:
+      TZ: Asia/Jerusalem
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies & Browser (${{ matrix.browser }})
+        shell: bash
+        run: |
+          python -m pip install --quiet -r requirements-v16-5.txt
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            python -m playwright install ${{ matrix.browser }} --with-deps
+          else
+            python -m playwright install ${{ matrix.browser }}
+          fi
+
+      - name: Run Multi-OS Browser Discovery (Workday PW, IL Boards, LinkedIn Slow-Lane)
+        shell: bash
+        env:
+          WORKER_INGEST_TOKEN: ${{ secrets.WORKER_INGEST_TOKEN || secrets.JOB_RADAR_WEBHOOK_SECRET }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          python stage_poller_v16_5.py \
+            --mode browsers_workday_il \
+            --registry ats_registry_v16.json \
+            --browser "${{ matrix.browser }}" \
+            --workflow-name wf_stage_discovery_browsers \
+            --output-dir reports \
+            $EXTRA
+
+      - name: Upload compact telemetry artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-browsers-${{ runner.os }}-${{ matrix.browser }}-${{ github.run_id }}
+          path: reports/stage_browsers_workday_il_*.json
+          retention-days: 3

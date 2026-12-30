@@ -1,0 +1,68 @@
+name: Job Radar v16.5 — Stage 1 Fast Discovery (ATS APIs, Telegram, VCs & RSS -> Gemini Staging)
+
+on:
+  schedule:
+    # Off-minute every 30 min (Shabbat & Yom Tov Fail-Closed gated)
+    - cron: '19,49 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (do not POST to Worker Staging Inbox)"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wf-stage-discovery-apis
+  cancel-in-progress: false
+
+jobs:
+  stage-apis-and-feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Jerusalem
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install --quiet requests aiohttp beautifulsoup4 lxml
+
+      - name: Shabbat & Yom Tov Guard (Lod / Central Israel - Fail-Closed)
+        id: shabbat
+        run: python3 shabbat_guard.py
+
+      - name: Run Staging Discovery (APIs, Telegram, VCs, RSS)
+        if: steps.shabbat.outputs.is_shabbat == 'false'
+        env:
+          WORKER_INGEST_TOKEN: ${{ secrets.WORKER_INGEST_TOKEN || secrets.JOB_RADAR_WEBHOOK_SECRET }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          python3 stage_poller_v16_5.py \
+            --mode apis_and_feeds \
+            --registry ats_registry_v16.json \
+            --workflow-name wf_stage_discovery_apis \
+            --output-dir reports \
+            $EXTRA
+
+      - name: Upload compact telemetry artifact
+        if: steps.shabbat.outputs.is_shabbat == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-apis-report-${{ github.run_id }}
+          path: reports/stage_apis_and_feeds_*.json
+          retention-days: 3

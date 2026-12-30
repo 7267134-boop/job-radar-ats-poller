@@ -1,0 +1,91 @@
+name: Job Radar v16.5 — Stage 3 Full-Catalog Two-Strike Liveness & Soft-404 Verifier (5 Shards)
+
+on:
+  schedule:
+    # Twice daily at 01:11 and 13:11 UTC (Shabbat & Yom Tov Fail-Closed gated)
+    - cron: '11 1,13 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (do not POST to Worker Liveness Report)"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+      max_jobs_per_shard:
+        description: "Optional cap per shard (0 = 100% of catalog)"
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wf-full-liveness-twostrike
+  cancel-in-progress: false
+
+jobs:
+  shabbat-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      is_shabbat: ${{ steps.shabbat.outputs.is_shabbat }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install --quiet requests
+      - id: shabbat
+        run: python3 shabbat_guard.py
+
+  verify-liveness-shards:
+    needs: shabbat-gate
+    if: needs.shabbat-gate.outputs.is_shabbat == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard_index: [0, 1, 2, 3, 4]
+    env:
+      TZ: Asia/Jerusalem
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies & Chromium
+        run: |
+          python3 -m pip install --quiet -r requirements-v16-5.txt
+          python3 -m playwright install chromium --with-deps
+
+      - name: Run Two-Strike Liveness Verifier (Shard ${{ matrix.shard_index }}/5)
+        env:
+          WORKER_INGEST_TOKEN: ${{ secrets.WORKER_INGEST_TOKEN || secrets.JOB_RADAR_WEBHOOK_SECRET }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          python3 liveness_verifier_v16_5.py \
+            --config platforms_liveness_v16_5.json \
+            --shard-index ${{ matrix.shard_index }} \
+            --shard-total 5 \
+            --max-jobs "${{ inputs.max_jobs_per_shard || '0' }}" \
+            --output-dir reports \
+            $EXTRA
+
+      - name: Upload shard liveness report
+        uses: actions/upload-artifact@v4
+        with:
+          name: liveness-v16-5-shard-${{ matrix.shard_index }}-${{ github.run_id }}
+          path: reports/liveness_v16_5_shard_${{ matrix.shard_index }}.json
+          retention-days: 3

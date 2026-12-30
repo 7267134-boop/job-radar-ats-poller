@@ -39,6 +39,7 @@ from poll_ats_v2 import (
     TECH_TITLE_RE,
     is_senior_title,
     is_senior_yoe,
+    normalize_company_name,
     validate_webhook_url,
 )
 
@@ -207,7 +208,7 @@ def parse_drushim_html(html_text: str, cat_code: str, require_tech_title: bool) 
                     "source": "Drushim IL",
                     "category": cat_code,
                     "external_id": job_num,
-                    "company": company or "Drushim Employer",
+                    "company": normalize_company_name(company) or "Confidential Employer",
                     "title": title,
                     "location": location,
                     "bucket": "IL",
@@ -257,7 +258,7 @@ def parse_drushim_html(html_text: str, cat_code: str, require_tech_title: bool) 
                 "source": "Drushim IL",
                 "category": cat_code,
                 "external_id": job_num,
-                "company": company,
+                "company": normalize_company_name(company) or "Confidential Employer",
                 "title": title,
                 "location": location,
                 "bucket": "IL",

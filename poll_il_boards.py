@@ -37,6 +37,7 @@ from poll_ats_v2 import (
     TECH_TITLE_RE,
     is_senior_title,
     is_target_job,
+    normalize_company_name,
     validate_webhook_url,
 )
 
@@ -167,7 +168,7 @@ def parse_xml_sitemap(
             {
                 "id": make_il_board_id(source_name, job_url),
                 "source": source_name,
-                "company": source_name,
+                "company": normalize_company_name(source_name),
                 "title": title_candidate[:140],
                 "location": "Israel",
                 "bucket": "IL",
@@ -210,7 +211,7 @@ def parse_rss_feed(raw_xml: bytes, source_name: str) -> list[dict[str, Any]]:
             {
                 "id": make_il_board_id(source_name, link),
                 "source": source_name,
-                "company": source_name.replace(" Software RSS", ""),
+                "company": normalize_company_name(source_name.replace(" Software RSS", "")),
                 "title": title[:140],
                 "location": "Israel",
                 "bucket": bucket,
@@ -263,7 +264,7 @@ def parse_html_job_links(
             {
                 "id": make_il_board_id(source_name, full_url),
                 "source": source_name,
-                "company": source_name,
+                "company": normalize_company_name(source_name),
                 "title": title[:140],
                 "location": "Israel",
                 "bucket": bucket,

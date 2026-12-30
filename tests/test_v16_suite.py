@@ -742,6 +742,26 @@ class TestIndependentAuditFixes(unittest.TestCase):
         self.assertEqual(item["work_mode"], "Remote")
         self.assertEqual(item["published_date"], "2026-12-29")
 
+    def test_v164_normalize_company_name(self):
+        import poll_ats_v2 as _p
+        cases = [
+            ("אמזון", "Amazon"),
+            ("נס טכנולוגיות", "Ness"),
+            ("רפאל", "Rafael"),
+            ('אמרל בע"מ', "Amarel"),
+            ("ישקר", "Iscar"),
+            ("בזק בינלאומי", "Bezeq"),
+            ("קבוצת HOT!", "HOT"),
+            ("Matrix Careers", "Matrix"),
+            ("Ethosia Sitemap", "Ethosia"),
+            ("matrix (מרכז PS)", "Matrix"),
+            ("Elad Software", "Elad Systems"),
+            ("abra R&D", "abra"),
+            ("PCB", "PCB Technologies"),
+        ]
+        for raw, expected in cases:
+            self.assertEqual(_p.normalize_company_name(raw), expected, raw)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

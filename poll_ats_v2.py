@@ -40,12 +40,87 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-USER_AGENT = "JobRadar-v16-Poller/2.1 (+https://github.com/7267134-boop/job-radar)"
+USER_AGENT = "JobRadar-v16-Poller/2.2 (+https://github.com/7267134-boop/job-radar)"
 DEFAULT_TIMEOUT = 20
 COMEET_TIMEOUT = 60
 MAX_WORKERS = 8
 MAX_PAGES_SAFE = 20
 MAX_DETAIL_FETCHES_PER_COMPANY = 20
+
+# Canonical English company name map (v16.4 — mirrors worker.js & Doc 08 v16.3/v16.4)
+CANONICAL_COMPANY_MAP: dict[str, str] = {
+    "אמזון": "Amazon", "אמאזון": "Amazon", "amazon israel": "Amazon",
+    "annapurna labs": "Annapurna Labs (AWS)", "אנפורנה": "Annapurna Labs (AWS)",
+    "מיקרוסופט": "Microsoft", "מייקרוסופט": "Microsoft", "microsoft israel": "Microsoft",
+    "גוגל": "Google", "google israel": "Google",
+    "אפל": "Apple", "apple israel": "Apple",
+    "מטא": "Meta", "meta israel": "Meta", "פייסבוק": "Meta",
+    "אנבידיה": "NVIDIA", "נבידיה": "NVIDIA", "נווידיה": "NVIDIA",
+    "אינטל": "Intel", "intel israel": "Intel",
+    "מובילאיי": "Mobileye", "קוואלקום": "Qualcomm", "ברודקום": "Broadcom", "מארוול": "Marvell",
+    "אפלייד מטיריאלס": "Applied Materials", "אפלייד": "Applied Materials",
+    "סאפ": "SAP", "יבמ": "IBM", "אורקל": "Oracle", "סיסקו": "Cisco", "סיילספורס": "Salesforce",
+    "צק פוינט": "Check Point", "פאלו אלטו": "Palo Alto Networks", "סייברארק": "CyberArk",
+    "וויז": "Wiz", "וויקס": "Wix", "מאנדיי": "monday.com", "אמדוקס": "Amdocs", "נייס": "NICE",
+    "סולאראדג": "SolarEdge", "פייבר": "Fiverr", "סנדיסק": "Sandisk",
+    "נס": "Ness", "נס טכנולוגיות": "Ness", "ness tech": "Ness", "ness tech careers": "Ness", "g ness": "Ness",
+    "מטריקס": "Matrix", "matrix careers": "Matrix", "matrix careers software rss": "Matrix", "צפון matrix": "Matrix", "matrix פינטק": "Matrix", "matrix מרכז ps": "Matrix",
+    "מלם תים": "MalamTeam", "מלם": "MalamTeam", "malam team": "MalamTeam", "malamteam careers": "MalamTeam", "mertens malam team": "MalamTeam",
+    "וואן": "ONE Technologies", "one1": "ONE Technologies", "one systems": "ONE Technologies",
+    "אברא": "abra", "abra r d": "abra", "abra it": "abra",
+    "אלעד": "Elad Systems", "אלעד מערכות": "Elad Systems", "אלעד תוכנה": "Elad Systems", "elad software": "Elad Systems",
+    "קבוצת יעל": "Yael Group", "יעל": "Yael Group",
+    "אמן": "Aman Group", "קבוצת אמן": "Aman Group",
+    "קבוצת amanet": "AMANET Group", "amanet": "AMANET Group",
+    "בינת": "Bynet", "bynet semech": "Bynet",
+    "אמרל": "Amarel", "אמרל בעמ": "Amarel",
+    "ישקר": "Iscar",
+    "אלקטרה": "Electra", "אלקטרה קמעונאות חשמל": "Electra",
+    "עוז תוכנה": "Oz Software", "עוז תוכנה בעמ": "Oz Software",
+    "בזק": "Bezeq", "בזק בינלאומי": "Bezeq",
+    "הראל": "Harel Insurance", "הראל ביטוח ופיננסים": "Harel Insurance",
+    "א ש בינה": "AS Bina",
+    "צים": "ZIM",
+    "רפאל": "Rafael", "אלביט": "Elbit Systems", "אלביט מערכות": "Elbit Systems",
+    "תעשייה אווירית": "IAI", "התעשייה האווירית": "IAI", "אלתא": "IAI",
+    "יוטרון": "Utron", "יוטרון בעמ": "Utron",
+    "ש ב שמירה וביטחון": "SB Security",
+    "וובס": "Webs", "וובס בעמ": "Webs",
+    "סלקום": "Cellcom", "פרטנר": "Partner",
+    "הוט": "HOT", "קבוצת hot": "HOT",
+    "אדמטק": "Admetec", "אפרא": "Afra", "אינטרספייס": "Interspace",
+    "מנורה": "Menora Mivtachim", "מנורה מבטחים": "Menora Mivtachim", "מנורה מבטחים בעמ": "Menora Mivtachim",
+    "איתוראן": "Ituran", "pcb": "PCB Technologies", "מימון ישיר": "Mimun Yashir",
+    "cellact תקשורת": "Cellact", "youcc טכנולוגיות": "YouCC",
+    "ethosia sitemap": "Ethosia", "אתוסיה": "Ethosia",
+    "sqlink qa no experience": "SQLink", "sqlink cyber security": "SQLink", "sqlink careers": "SQLink",
+    "חברה חסויה": "Confidential Employer", "מעסיק חסוי": "Confidential Employer", "חסוי": "Confidential Employer",
+}
+
+
+def _company_lookup_key(raw: str) -> str:
+    s = re.sub(r'["״׳\'`!]', "", (raw or "").lower())
+    s = re.sub(r"\b(?:בעמ|ltd|inc|corp|llc|israel|ישראל|placement\s+agency)\b", " ", s, flags=re.IGNORECASE)
+    s = re.sub(r"[^a-z0-9\u0590-\u05ff]+", " ", s)
+    return " ".join(s.split())
+
+
+def normalize_company_name(raw_name: str) -> str:
+    """Enforce single canonical English company name (Doc 08 v16.3/v16.4)."""
+    s = " ".join(str(raw_name or "").split())
+    if not s:
+        return ""
+    k = _company_lookup_key(s)
+    if k in CANONICAL_COMPANY_MAP:
+        return CANONICAL_COMPANY_MAP[k]
+    cleaned = re.sub(r"!+$", "", s)
+    cleaned = re.sub(r"\s*\((?:via\s+[^)]+|placement\s+agency|פינטק|מרכז\s+ps|צפון|דרום|מרכז|מטריקס|רפאל|אלביט)\)\s*$", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"^(?:קבוצת|חברת|צפון|דרום)\s+", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r'\s*(?:בע["״]?מ|ltd\.?|inc\.?|corp\.?|llc\.?)\s*$', "", cleaned, flags=re.IGNORECASE).strip()
+    ck = _company_lookup_key(cleaned)
+    if ck in CANONICAL_COMPANY_MAP:
+        return CANONICAL_COMPANY_MAP[ck]
+    return cleaned or s
 
 # Forbidden domains safety rail (exact domain or subdomain match — never poll/scrape)
 FORBIDDEN_HOSTS = (
@@ -1775,6 +1850,8 @@ def run_poller(
     curr_jobs: dict[str, dict[str, Any]] = {}
     for job in all_found:
         jid = job["id"]
+        if job.get("company"):
+            job["company"] = normalize_company_name(job["company"])
         job["last_seen_utc"] = now_iso
         job["first_seen_utc"] = prev_jobs.get(jid, {}).get("first_seen_utc", now_iso)
         curr_jobs[jid] = job

@@ -110,7 +110,29 @@ def http_post_json(url: str, payload: dict[str, Any], headers: dict[str, str] | 
 
 def is_target_job(title: str, location: str, tier: str) -> tuple[bool, str]:
     """Return (matches, bucket) where bucket is 'IL' or 'INTL_REMOTE'."""
-    if not title or SENIOR_TITLE_RE.search(title):
+    if not title:
+        return False, ""
+    title_check = re.sub(r"אגף\s+בכיר", "אגף", title)
+    title_check = re.sub(
+        r"\b(?:junior|jr\.?|associate|entry[\s-]*level|graduate|new\s+grad|student|intern)\s+(?:technical\s+)?product\s+manager\b",
+        "junior product role",
+        title_check,
+        flags=re.IGNORECASE,
+    )
+    title_check = re.sub(
+        r"\b(?:junior|jr\.?|associate|entry[\s-]*level|graduate|new\s+grad|student|intern)\s+(?:cloud\s+|technical\s+)?solutions?\s+architect\b",
+        "junior solutions role",
+        title_check,
+        flags=re.IGNORECASE,
+    )
+    if re.search(r"\b(junior|jr\.?|graduate|new\s+grad|entry[\s-]*level|intern|student|early[\s-]*career)\b", title, re.IGNORECASE):
+        title_check = re.sub(
+            r"\b(?:early[\s-]*career|entry[\s-]*level|graduate|new\s+grad|junior|jr\.?|intern|student)\s*(?:/|to|[-–—]|,)\s*(?:(?:junior|jr\.?|mid[\s-]*level|mid|senior|sr\.?)\s*(?:/|to|[-–—]|,)\s*)*(?:mid[\s-]*level|mid|senior|sr\.?)\b",
+            "entry-band",
+            title_check,
+            flags=re.IGNORECASE,
+        )
+    if SENIOR_TITLE_RE.search(title_check):
         return False, ""
     if not JUNIOR_TITLE_RE.search(title):
         return False, ""

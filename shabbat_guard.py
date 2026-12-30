@@ -12,7 +12,7 @@ This guard uses:
   - `&c=on&maj=on&i=on&M=on&b=18` (Israel 1-day Yom Tov schedule, 2-day RH)
   - Sorted `candles` -> `havdalah` state machine with 74h boundary fallback
     (covers 2-day Yom Tov and 3-day Yom Tov + Shabbat sequences)
-  - ±20-minute safety buffer around both ends
+  - ±60-minute safety buffer (full hour before candle lighting & after havdalah)
   - Strict Fail-Closed (returns True / FREEZE) on ANY error on ALL days Sun-Sat
 """
 
@@ -28,7 +28,7 @@ import requests
 
 IL_TZ = ZoneInfo("Asia/Jerusalem")
 LOD_GEONAME_ID = 294421
-DEFAULT_BUFFER_MINUTES = 20
+DEFAULT_BUFFER_MINUTES = 60
 
 
 def build_hebcal_url(now_il: datetime.datetime) -> str:

@@ -76,7 +76,7 @@ IL_LOC_RE = re.compile(
 )
 EMEA_GLOBAL_RE = re.compile(r"(?i)\b(israel|emea|europe|worldwide|global|anywhere|international)\b|ישראל")
 US_ONLY_RE = re.compile(
-    r"(?i)\b(us\s+only|usa\s+only|united\s+states(?:\s+only)?|americas?\s+only|remote,?\s*amer|palo\s+alto|mountain\s+view|menlo\s+park|sunnyvale|santa\s+clara|san\s+jose|new\s+york|san\s+francisco|seattle|austin|boston|chicago|california|texas|florida|canada\s+only|united\s+kingdom|london)\b"
+    r"(?i)\b(us\s+only|usa\s+only|united\s+states(?:\s+only)?|americas?\s+only|north\s+america\s+only|latin\s+america|latam|brazil|argentina|mexico|colombia|apac|asia[- ]pacific|australia\s+only|india\s+only|remote,?\s*amer|palo\s+alto|mountain\s+view|menlo\s+park|sunnyvale|santa\s+clara|san\s+jose|new\s+york|san\s+francisco|seattle|austin|boston|chicago|california|texas|florida|canada\s+only|united\s+kingdom|london)\b"
 )
 # Blocks "3 years", "3+ years", "4 yrs", "10 years" while exempting "0-3 years", "1-3 years", and B.Sc./study years
 SAFE_YOE_RANGE_RE = re.compile(r"(?i)\b[0-2]\s*[-–]\s*3\s*(?:years?|yrs?|שנות)")
@@ -90,7 +90,7 @@ TALENT_POOL_RE = re.compile(
     r"(?i)(advertise\s+potential\s+job\s+opportunities|may\s+not\s+be\s+open\s+today|future\s+opportunities|talent\s+(?:pool|community|network)|evergreen\s+(?:req|requisition|pipeline)|general\s+application|speculative\s+application|expression\s+of\s+interest|מאגר\s+מועמדים)"
 )
 EXTRA_NON_TECH_RE = re.compile(
-    r"(?i)\b(fp&?a|finance|financial\s+planning|bookkeeper|payroll|office\s+operations|administrative\s+support|admin|legal(?:\s+operations)?|employee\s+experience|general\s+counsel|sales\s+development|customer\s+experience|hr(?:\s+coordinator|\s+bp|\s+intern)?|human\s+resources|procurement|accountant|marketing\s+intern|social\s+media|content\s+writer)\b|אדמיניסטרציה|פיננסית|תפ[\"״]י|תעשיה\s+וניהול|הנהלת\s+חשבונות|משאבי\s+אנוש|שיווק|מכירות|רכש"
+    r"(?i)\b(fp&?a|finance|financial\s+planning|bookkeeper|payroll|office\s+operations|administrative\s+support|admin|legal(?:\s+operations)?|employee\s+experience|general\s+counsel|sales\s+development|customer\s+experience|hr(?:\s+coordinator|\s+bp|\s+intern)?|human\s+resources|procurement|accountant|marketing\s+intern|social\s+media|content\s+writer|fire\s+(?:safety|protection)|sprinkler)\b|אדמיניסטרציה|פיננסית|תפ[\"״]י|תעשיה\s+וניהול|הנהלת\s+חשבונות|משאבי\s+אנוש|שיווק|מכירות|רכש|כיבוי\s+אש|גילוי\s+אש|ספרינקלר|בודק(?:ת|\/ת)?\s+בטיחות|בטיחות\s+אש|מענק\s+(?:הצטרפות|התמדה|עד\s+[\d,]+\s*₪)"
 )
 JOB_SEEKER_RE = re.compile(r"(?i)\b(hi\s+everyone,?\s+my\s+name\s+is|my\s+name\s+is\b.*?\b(?:looking|seeking|graduate|student)|looking\s+for\s+my\s+next|open\s+to\s+work|seeking\s+a\s+new\s+role)\b|מחפש(?:ת)?\s+עבודה")
 SEASON_COHORT_RE = re.compile(r"(?i)\b(winter|spring|summer|fall|autumn)\s+(20\d{2})\b")
@@ -101,7 +101,6 @@ AMAZON_ID_RE = re.compile(r"amazon\.jobs(?:/[a-z]{2}(?:-[a-z]{2})?)?/jobs/(\d{5,
 EXTRA_WORKDAY_IL = [
     {"company": "Altera", "host": "altera.wd1.myworkdayjobs.com", "site": "Altera", "search": "Israel"},
     {"company": "Cadence", "host": "cadence.wd1.myworkdayjobs.com", "site": "External_Careers", "search": "Israel"},
-    {"company": "Synopsys", "host": "synopsys.wd5.myworkdayjobs.com", "site": "External_Careers", "search": "Israel"},
     {"company": "Motorola Solutions", "host": "motorolasolutions.wd5.myworkdayjobs.com", "site": "Careers", "search": "Israel"},
 ]
 
@@ -114,7 +113,7 @@ ALLOWED_IL_PLAYWRIGHT = [
     ("PW:GotFriends", "https://www.gotfriends.co.il/jobslobby/software/", "gotfriends"),
     ("PW:Matrix", "https://www.matrix.co.il/jobs/", "matrix"),
     ("PW:NessTech", "https://www.ness-tech.co.il/careers/", "ness"),
-    ("PW:Elbit", "https://elbitsystemscareer.com/search-results/", "elbit"),
+    ("PW:Elbit", "https://elbitsystemscareer.com/", "elbit"),
     ("PW:Sahbak", "https://www.sahbak.co.il/", "sahbak"),
 ]
 
@@ -363,7 +362,8 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
             try:
                 async with session.get(f"https://boards-api.greenhouse.io/v1/boards/{tok}/jobs", timeout=aiohttp.ClientTimeout(total=15)) as r:
                     if r.status != 200:
-                        telemetry.append({"source": f"Greenhouse:{tok}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=False)
+                        telemetry.append({"source": f"Greenhouse:{tok}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                         continue
                     jobs = (await r.json()).get("jobs", [])
                     passed = 0
@@ -372,9 +372,10 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                         if u and not is_forbidden_url(u) and passes_v16_5_filter(title, loc, title, require_il=req_il):
                             passed += 1
                             candidates.append({"source": f"Greenhouse:{tok}", "company": normalize_company_name(comp), "title": title, "location": loc or "Israel", "url": u, "snippet": title})
-                    telemetry.append({"source": f"Greenhouse:{tok}", "status": "OK", "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, len(jobs), is_active_board=True)
+                    telemetry.append({"source": f"Greenhouse:{tok}", "status": st_lbl, "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"Greenhouse:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"Greenhouse:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 2. Ashby
         for entry in reg.get("ashby", []):
@@ -384,7 +385,8 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
             try:
                 async with session.get(f"https://api.ashbyhq.com/posting-api/job-board/{tok}", timeout=aiohttp.ClientTimeout(total=15)) as r:
                     if r.status != 200:
-                        telemetry.append({"source": f"Ashby:{tok}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=False)
+                        telemetry.append({"source": f"Ashby:{tok}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                         continue
                     jobs = (await r.json()).get("jobs", [])
                     passed = 0
@@ -393,9 +395,10 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                         if u and not is_forbidden_url(u) and passes_v16_5_filter(title, loc, title, require_il=req_il):
                             passed += 1
                             candidates.append({"source": f"Ashby:{tok}", "company": normalize_company_name(comp), "title": title, "location": loc or "Israel", "url": u, "snippet": title})
-                    telemetry.append({"source": f"Ashby:{tok}", "status": "OK", "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, len(jobs), is_active_board=True)
+                    telemetry.append({"source": f"Ashby:{tok}", "status": st_lbl, "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"Ashby:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"Ashby:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 3. Lever (US + EU)
         for entry in reg.get("lever", []):
@@ -405,7 +408,8 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
             try:
                 async with session.get(f"https://{api_host}/v0/postings/{tok}?mode=json", timeout=aiohttp.ClientTimeout(total=15)) as r:
                     if r.status != 200:
-                        telemetry.append({"source": f"Lever:{tok}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=False)
+                        telemetry.append({"source": f"Lever:{tok}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                         continue
                     jobs = await r.json()
                     jobs = jobs if isinstance(jobs, list) else []
@@ -415,9 +419,10 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                         if u and not is_forbidden_url(u) and passes_v16_5_filter(title, loc, title, require_il=True):
                             passed += 1
                             candidates.append({"source": f"Lever:{tok}", "company": normalize_company_name(comp), "title": title, "location": loc or "Israel", "url": u, "snippet": title})
-                    telemetry.append({"source": f"Lever:{tok}", "status": "OK", "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, len(jobs), is_active_board=True)
+                    telemetry.append({"source": f"Lever:{tok}", "status": st_lbl, "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"Lever:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"Lever:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 4. Comeet Direct API
         for entry in reg.get("comeet", []):
@@ -428,7 +433,8 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
             try:
                 async with session.get(f"https://www.comeet.co/careers-api/2.0/company/{uid}/positions?token={tok}", timeout=aiohttp.ClientTimeout(total=20)) as r:
                     if r.status != 200:
-                        telemetry.append({"source": f"ComeetAPI:{comp}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=False)
+                        telemetry.append({"source": f"ComeetAPI:{comp}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                         continue
                     jobs = await r.json()
                     jobs = jobs if isinstance(jobs, list) else []
@@ -441,9 +447,10 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                         if u and not is_forbidden_url(u) and passes_v16_5_filter(title, loc, title, require_il=True):
                             passed += 1
                             candidates.append({"source": f"ComeetAPI:{comp}", "company": normalize_company_name(comp), "title": title, "location": loc, "url": u, "snippet": title})
-                    telemetry.append({"source": f"ComeetAPI:{comp}", "status": "OK", "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, len(jobs), is_active_board=True)
+                    telemetry.append({"source": f"ComeetAPI:{comp}", "status": st_lbl, "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"ComeetAPI:{comp}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"ComeetAPI:{comp}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 5. SmartRecruiters
         for entry in reg.get("smartrecruiters", []):
@@ -452,7 +459,8 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
             try:
                 async with session.get(f"https://api.smartrecruiters.com/v1/companies/{tok}/postings?limit=100", timeout=aiohttp.ClientTimeout(total=15)) as r:
                     if r.status != 200:
-                        telemetry.append({"source": f"SmartRecruiters:{tok}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=False)
+                        telemetry.append({"source": f"SmartRecruiters:{tok}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                         continue
                     jobs = (await r.json()).get("content", [])
                     passed = 0
@@ -464,9 +472,10 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                         if passes_v16_5_filter(title, loc, title, require_il=True):
                             passed += 1
                             candidates.append({"source": f"SmartRecruiters:{tok}", "company": normalize_company_name(comp), "title": title, "location": loc or "Israel", "url": u, "snippet": title})
-                    telemetry.append({"source": f"SmartRecruiters:{tok}", "status": "OK", "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, len(jobs), is_active_board=True)
+                    telemetry.append({"source": f"SmartRecruiters:{tok}", "status": st_lbl, "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"SmartRecruiters:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"SmartRecruiters:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 6. Workable v3 public API
         for entry in reg.get("workable", []):
@@ -475,7 +484,8 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
             try:
                 async with session.post(f"https://apply.workable.com/api/v3/accounts/{tok}/jobs", json={"query": "", "location": [], "department": [], "worktype": [], "remote": []}, timeout=aiohttp.ClientTimeout(total=15)) as r:
                     if r.status != 200:
-                        telemetry.append({"source": f"Workable:{tok}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=False)
+                        telemetry.append({"source": f"Workable:{tok}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                         continue
                     jobs = (await r.json()).get("results", [])
                     passed = 0
@@ -490,9 +500,10 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                         if u and passes_v16_5_filter(title, loc, title, require_il=True):
                             passed += 1
                             candidates.append({"source": f"Workable:{tok}", "company": normalize_company_name(comp), "title": title, "location": loc, "url": u, "snippet": title})
-                    telemetry.append({"source": f"Workable:{tok}", "status": "OK", "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, len(jobs), is_active_board=True)
+                    telemetry.append({"source": f"Workable:{tok}", "status": st_lbl, "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"Workable:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"Workable:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 7. Teamtailor RSS/JSON public feed
         for entry in reg.get("teamtailor", []):
@@ -501,7 +512,8 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
             try:
                 async with session.get(f"https://{tok}.teamtailor.com/jobs.rss", timeout=aiohttp.ClientTimeout(total=15)) as r:
                     if r.status != 200:
-                        telemetry.append({"source": f"Teamtailor:{tok}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=False)
+                        telemetry.append({"source": f"Teamtailor:{tok}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                         continue
                     soup = BeautifulSoup(await r.text(), "xml")
                     items = soup.find_all("item")
@@ -512,9 +524,10 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                         if u and passes_v16_5_filter(title, "EMEA", title, require_il=False):
                             passed += 1
                             candidates.append({"source": f"Teamtailor:{tok}", "company": normalize_company_name(comp), "title": title, "location": "EMEA Remote", "url": u, "snippet": title})
-                    telemetry.append({"source": f"Teamtailor:{tok}", "status": "OK", "http_status": 200, "raw_found": len(items), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, len(items), is_active_board=True)
+                    telemetry.append({"source": f"Teamtailor:{tok}", "status": st_lbl, "http_status": 200, "raw_found": len(items), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"Teamtailor:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"Teamtailor:{tok}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 8. Amazon Israel search.json
         t0 = time.monotonic()
@@ -530,11 +543,13 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                         if passes_v16_5_filter(title, loc, qual, require_il=True):
                             passed += 1
                             candidates.append({"source": "Amazon_IL_API", "company": "Amazon", "title": title, "location": loc, "url": u, "snippet": qual})
-                    telemetry.append({"source": "Amazon_IL_API", "status": "OK", "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, len(jobs), is_active_board=True)
+                    telemetry.append({"source": "Amazon_IL_API", "status": st_lbl, "http_status": 200, "raw_found": len(jobs), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                 else:
-                    telemetry.append({"source": "Amazon_IL_API", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=True)
+                    telemetry.append({"source": "Amazon_IL_API", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
         except Exception as e:
-            telemetry.append({"source": "Amazon_IL_API", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+            telemetry.append({"source": "Amazon_IL_API", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 9. Microsoft Israel Students & Graduates official Eightfold PCSX public JSON API
         t0 = time.monotonic()
@@ -679,19 +694,34 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                     raw_bytes = await r.read()
                     parsed_ex = parse_xml_sitemap(raw_bytes, "Ethosia", "/content/") if extra_kind == "ethosia_sitemap" else parse_rss_feed(raw_bytes, "Matrix Careers Software RSS")
                     passed = 0
-                    for ej in parsed_ex:
+                    for ej in parsed_ex[:12]:
                         title_c = clean_job_title(ej.get("title", ""))
-                        if passes_v16_5_filter(title_c, ej.get("location", "Israel"), title_c, require_il=True):
+                        job_u = ej.get("url", "")
+                        snip_c = clean_snippet(ej.get("description", ""))
+                        # P1 #6: Never stage Ethosia title-only stubs without fetching real description & verifying 0-2 YOE
+                        if extra_kind == "ethosia_sitemap":
+                            try:
+                                async with session.get(job_u, timeout=aiohttp.ClientTimeout(total=12)) as pr:
+                                    if pr.status == 200:
+                                        psoup = BeautifulSoup(await pr.text(), "lxml")
+                                        main_el = psoup.select_one("main, article, .field--name-body, .job-description")
+                                        snip_c = clean_snippet(main_el.get_text(" ", strip=True) if main_el else "", 450)
+                                await asyncio.sleep(random.uniform(0.6, 1.1))
+                            except Exception:
+                                snip_c = ""
+                            if len(snip_c) < 40:
+                                continue
+                        if passes_v16_5_filter(title_c, ej.get("location", "Israel"), snip_c or title_c, require_il=True):
                             passed += 1
                             candidates.append({
                                 "source": extra_name,
                                 "company": normalize_company_name(ej.get("company", "")),
                                 "title": title_c,
                                 "location": ej.get("location", "Israel"),
-                                "url": ej.get("url", ""),
-                                "snippet": clean_snippet(title_c),
+                                "url": job_u,
+                                "snippet": snip_c or clean_snippet(title_c),
                             })
-                    st_lbl, blk = classify_telemetry_status(200, len(parsed_ex), is_active_board=False)
+                    st_lbl, blk = classify_telemetry_status(200, len(parsed_ex), is_active_board=True)
                     telemetry.append({"source": extra_name, "status": st_lbl, "http_status": 200, "raw_found": len(parsed_ex), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
                 telemetry.append({"source": extra_name, "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
@@ -703,7 +733,8 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
             try:
                 async with session.get(f"https://t.me/s/{ch}", timeout=aiohttp.ClientTimeout(total=15)) as r:
                     if r.status != 200:
-                        telemetry.append({"source": f"Telegram:{ch}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=True)
+                        telemetry.append({"source": f"Telegram:{ch}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                         continue
                     soup = BeautifulSoup(await r.text(), "lxml")
                     msgs = soup.select(".tgme_widget_message_wrap")
@@ -721,9 +752,10 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                             if passes_v16_5_filter(pj["title"], pj["location"], pj["snippet"], require_il=True):
                                 passed += 1
                                 candidates.append({"source": f"Telegram:{ch}", **pj})
-                    telemetry.append({"source": f"Telegram:{ch}", "status": "OK", "http_status": 200, "raw_found": raw_items, "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, raw_items, is_active_board=True)
+                    telemetry.append({"source": f"Telegram:{ch}", "status": st_lbl, "http_status": 200, "raw_found": raw_items, "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"Telegram:{ch}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"Telegram:{ch}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
         # 12. RSS & Remote APIs
         for feed in reg.get("rss_and_public_apis", []):
@@ -734,7 +766,8 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
             try:
                 async with session.get(url, timeout=aiohttp.ClientTimeout(total=20)) as r:
                     if r.status != 200:
-                        telemetry.append({"source": f"Feed:{name}", "status": f"HTTP_{r.status}", "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                        st_lbl, blk = classify_telemetry_status(r.status, 0, is_active_board=True)
+                        telemetry.append({"source": f"Feed:{name}", "status": st_lbl, "http_status": r.status, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
                         continue
                     items = []
                     if ftype == "rss":
@@ -743,20 +776,33 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                             raw_t = it.title.get_text(strip=True) if it.title else ""
                             raw_desc = clean_snippet(it.description.get_text(" ", strip=True) if it.description else "")
                             raw_link = it.link.get_text(strip=True) if it.link else ""
+                            region_el = it.find("region")
+                            region_txt = region_el.get_text(strip=True) if region_el else ""
                             comp_val = name
                             title_val = raw_t
-                            loc_val = "Israel" if "Secret Tel Aviv" in name else "Worldwide"
                             if "Secret Tel Aviv" in name:
-                                # Extract real employer from "<title>" ("Role at Company" or "Company: Role") or <company>
+                                loc_val = "Israel"
                                 m_at = re.search(r"^(.+?)\s+at\s+([^|–-]+)$", raw_t, re.I)
                                 m_dash = re.search(r"^([^|–:-]{2,40})\s*[-–:]\s*(.+)$", raw_t)
                                 if m_at:
                                     title_val, comp_val = m_at.group(1).strip(), m_at.group(2).strip()
                                 elif m_dash:
                                     comp_val, title_val = m_dash.group(1).strip(), m_dash.group(2).strip()
-                                # Detect US/non-IL location in description so Palo Alto/NYC roles don't get hardcoded Israel
                                 if US_ONLY_RE.search(f"{raw_t} {raw_desc}") and not IL_LOC_RE.search(f"{raw_t} {raw_desc}"):
                                     loc_val = "US (Non-IL)"
+                            else:
+                                # P1 #6: WeWorkRemotely / remote RSS — extract REAL region; NEVER blind-default "Worldwide"!
+                                m_comp = re.search(r"^([^:]{2,45}):\s*(.+)$", raw_t)
+                                if m_comp:
+                                    comp_val, title_val = m_comp.group(1).strip(), m_comp.group(2).strip()
+                                loc_val = region_txt
+                                if not loc_val:
+                                    if US_ONLY_RE.search(f"{raw_t} {raw_desc}"):
+                                        loc_val = "Non-EMEA / Restricted"
+                                    elif EMEA_GLOBAL_RE.search(f"{raw_t} {raw_desc}"):
+                                        loc_val = "EMEA / Global"
+                                    else:
+                                        continue  # Drop remote RSS entries with unverifiable region
                             items.append((comp_val, title_val, loc_val, raw_link, raw_desc))
                     elif ftype == "himalayas_json":
                         for j in (await r.json()).get("jobs", []):
@@ -786,9 +832,10 @@ async def run_apis_and_feeds(registry_path: Path) -> Tuple[List[Dict[str, Any]],
                         if u and not is_forbidden_url(u) and passes_v16_5_filter(title_c, loc, snip_c, require_il=req_il):
                             passed += 1
                             candidates.append({"source": f"Feed:{name}", "company": normalize_company_name(comp), "title": title_c, "location": loc, "url": u, "snippet": snip_c})
-                    telemetry.append({"source": f"Feed:{name}", "status": "OK", "http_status": 200, "raw_found": len(items), "passed_v16_filter": passed, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                    st_lbl, blk = classify_telemetry_status(200, len(items), is_active_board=True)
+                    telemetry.append({"source": f"Feed:{name}", "status": st_lbl, "http_status": 200, "raw_found": len(items), "passed_v16_filter": passed, "blocked_count": blk, "elapsed_sec": round(time.monotonic() - t0, 2)})
             except Exception as e:
-                telemetry.append({"source": f"Feed:{name}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "elapsed_sec": round(time.monotonic() - t0, 2)})
+                telemetry.append({"source": f"Feed:{name}", "status": f"ERR:{type(e).__name__}", "http_status": 0, "raw_found": 0, "passed_v16_filter": 0, "blocked_count": 1, "elapsed_sec": round(time.monotonic() - t0, 2)})
 
     return candidates, telemetry
 

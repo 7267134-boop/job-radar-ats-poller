@@ -513,11 +513,12 @@ class TestIndependentAuditFixes(unittest.TestCase):
             {"category": "candles", "date": "2024-10-04T18:01:00+03:00", "title": "Candle lighting"},
             {"category": "havdalah", "date": "2024-10-05T18:56:00+03:00", "title": "Havdalah"},
         ]
-        self.assertTrue(shabbat_guard.evaluate_sacred_windows(items_3day, dt.datetime(2024, 10, 2, 17, 45, tzinfo=il_tz))[0])  # 18m before
+        self.assertTrue(shabbat_guard.evaluate_sacred_windows(items_3day, dt.datetime(2024, 10, 2, 17, 10, tzinfo=il_tz))[0])  # 53m before (within 60m buffer)
         self.assertTrue(shabbat_guard.evaluate_sacred_windows(items_3day, dt.datetime(2024, 10, 3, 12, 0, tzinfo=il_tz))[0])
         self.assertTrue(shabbat_guard.evaluate_sacred_windows(items_3day, dt.datetime(2024, 10, 4, 12, 0, tzinfo=il_tz))[0])
-        self.assertTrue(shabbat_guard.evaluate_sacred_windows(items_3day, dt.datetime(2024, 10, 5, 19, 10, tzinfo=il_tz))[0])  # 14m after
-        self.assertFalse(shabbat_guard.evaluate_sacred_windows(items_3day, dt.datetime(2024, 10, 5, 19, 30, tzinfo=il_tz))[0])  # 34m after
+        self.assertTrue(shabbat_guard.evaluate_sacred_windows(items_3day, dt.datetime(2024, 10, 5, 19, 45, tzinfo=il_tz))[0])  # 49m after (within 60m buffer)
+        self.assertFalse(shabbat_guard.evaluate_sacred_windows(items_3day, dt.datetime(2024, 10, 5, 20, 10, tzinfo=il_tz))[0])  # 74m after (outside 60m buffer)
+        self.assertEqual(shabbat_guard.DEFAULT_BUFFER_MINUTES, 60)
 
         # Midweek Yom Kippur
         items_yk = [
@@ -813,9 +814,12 @@ class TestV1652AuditRemediation(unittest.TestCase):
         # "3 years" WITHOUT '+' sign, plus experienced engineer / leading tasks
         self.assertFalse(sp.passes_v16_5_filter("Junior Backend Engineer", "Tel Aviv, Israel", "At least 3 years of Python experience", True, now_dec))
         self.assertFalse(sp.passes_v16_5_filter("Junior Software Engineer", "Tel Aviv, Israel", "We seek an experienced engineer capable of leading tasks end to end", True, now_dec))
-        # Non-Tech roles
-        for bad_t in ("Junior FP&A Analyst", "FPA Intern", "Junior Finance Specialist", "HR Intern", "Legal Operations Student", "Procurement Coordinator"):
+        # Non-Tech roles (incl. fire safety / sprinklers / call-center grant)
+        for bad_t in ("Junior FP&A Analyst", "FPA Intern", "Junior Finance Specialist", "HR Intern", "Legal Operations Student", "Procurement Coordinator", "טכנאי גילוי וכיבוי אש", "בודק בטיחות ספרינקלרים", "נציג תמיכה טכנית - מענק עד 6,000 ₪"):
             self.assertFalse(sp.passes_v16_5_filter(bad_t, "Tel Aviv, Israel", bad_t, True, now_dec), bad_t)
+        # Non-EMEA remote (Brazil / LATAM / APAC) MUST be rejected even when require_il=False
+        for bad_rem in ("Brazil", "LATAM Only", "APAC Remote"):
+            self.assertFalse(sp.passes_v16_5_filter("Junior Software Engineer", bad_rem, "0-2 years", False, now_dec), bad_rem)
         # Expired internship & US-only location
         self.assertFalse(sp.passes_v16_5_filter("Software Engineering Intern - Summer 2026", "Tel Aviv, Israel", "Summer 2026 cohort", True, now_dec))
         self.assertFalse(sp.passes_v16_5_filter("Junior Software Engineer", "Palo Alto, CA", "0-2 years", True, now_dec))

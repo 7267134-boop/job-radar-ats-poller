@@ -416,13 +416,26 @@ async def run_shard(args: argparse.Namespace) -> None:
     for host, cnt in host_counts.items():
         tot = sum(cnt.values())
         blocked = cnt["BLOCKED_WAF"] + cnt["ERROR_NETWORK"]
+        live_c = cnt["LIVE"]
+        dead_c = sum(cnt[v] for v in DEAD_SET)
+        suspect_c = cnt["SUSPECT_NO_APPLY"]
+        if tot > 0 and blocked == tot:
+            h_status = "BLOCKED"
+        elif blocked > 0:
+            h_status = "PARTIAL_BLOCKED"
+        elif tot > 0 and suspect_c > 0 and live_c == 0 and dead_c == 0:
+            h_status = "SUSPECT"
+        elif suspect_c > 0:
+            h_status = "PARTIAL_SUSPECT"
+        else:
+            h_status = "OK"
         telemetry.append({
             "host": host,
-            "status": "BLOCKED" if blocked > tot * 0.35 else "OK",
+            "status": h_status,
             "total": tot,
-            "live": cnt["LIVE"],
-            "dead": sum(cnt[v] for v in DEAD_SET),
-            "suspect": cnt["SUSPECT_NO_APPLY"],
+            "live": live_c,
+            "dead": dead_c,
+            "suspect": suspect_c,
             "blocked_or_err": blocked,
         })
 

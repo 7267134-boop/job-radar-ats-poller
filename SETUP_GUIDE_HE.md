@@ -56,3 +56,19 @@
 ### מה נשאר 100% אוטומטי ב-GitHub Actions → Cloudflare Worker (`16.1.0-d1-edge-opt`)
 - `44` Greenhouse, `21` Ashby, `3` Lever, `8` Comeet (עם טוקני API ציבוריים חיים שחולצו ואומתו), `8` SmartRecruiters, `2` Workable, `2` Teamtailor, `Amazon Israel`, `2` Getro VC Sitemaps, `9` ערוצי טלגרם פעילים, `10` RSS/Public APIs (כולל `Secret Tel Aviv RSS` המתוקן), `Drushim IL` (`__NEXT_DATA__`), `Ethosia` (`/content/`) ו-`Matrix` (`/משרה/`).
 - בכל המשימות המתוזמנות של ג'מיני נשמרים כללי הברזל: אפס עלות, הקפאת שבת ויום טוב 100% (לוד `294421`, Fail-Closed), Zero-Deletion, ואיסור גישה למשאבים האסורים (`AllJobs`/`Goozali`/`Indeed`/`Glassdoor` HTML, `misrotech.com`, `JobRadar_CV_Vault`, `JobRadar_Private_CV_Queue`).
+
+---
+
+## חלק 6: שדרוג v16.5.2 (2026-12-30) — ארכיטקטורת Parallel Staging, Firefox Workday (0% 429), Two-Strike וטלמטריה כנה
+מאז **v16.5.0–v16.5.2** המערכת עברה מ-Poller שעתי יחיד ל-**4 Workflows מדורגים ונעולי שבת/חג** שמזינים תור Staging (`JobRadar_Poller_Staging_Hub` דרך `Cloudflare D1`) כך ש-Gemini נותר השער היחיד לניסוח דו-לשוני והכנסה ל-`Gemini_Jobs_Live_Feed`:
+
+1. **`wf_stage_discovery_apis.yml` (`:11 UTC` כל שעתיים):** Greenhouse, Ashby, Lever, Comeet, SmartRecruiters, Workable, Teamtailor, Amazon Israel, **Microsoft Israel Eightfold PCSX API** (`apply.careers.microsoft.com/api/pcsx/search` — פתר את תקלת ה-TLS של `gcsservices`), **Getro VC API v2** (חברה ומיקום אמיתיים ללא הקשחת `"Israel"`), **DrushimHTTP (`__NEXT_DATA__`)**, **Ethosia Sitemap**, **Matrix Software RSS**, Telegram (מפוצל אטומית לפי `🔹`), ו-Remote APIs.
+2. **`wf_stage_discovery_browsers.yml` (`:33 UTC` כל שעתיים — 3 נתיבי Firefox בלבד):**
+   - **11 פורטלי Workday ישראל על Firefox בלבד (`0%` חסימות 429!)** — Chromium הוסר לחלוטין ממסלול Workday.
+   - לוחות ישראליים מותרים ב-Playwright (`Drushim`, `SQLink`, `GotFriends`, `Matrix`, `NessTech`, `Elbit /search-results/`, `Sahbak`).
+   - 12 שאילתות LinkedIn Guest (`geoId=101620260&f_E=1,2`) מדורגות עם Backoff של `12–18s` ועצירה מנומסת ב-`429` הראשון.
+3. **`wf_full_liveness_twostrike.yml` (`01:11` ו-`13:11 UTC`, 5 Shards):** מאמת חיות של 100% המשרות הפעילות (בדיקת Soft-404 על תוכן ראשי בלבד, ללא `aside`/`footer`/`nav`). ארכוב מותר רק ב-**Two-Strike קשיח**: `run_id` שונה + פער ≥ 6 שעות + שמירת שני ציטוטי ההוכחה `[S1] ... || [S2] ...`.
+4. **`wf_telemetry_os_benchmark.yml` (`:51 UTC` כל 6 שעות):** השוואת Ubuntu / Windows / macOS.
+5. **ניטרול `job_radar_poller.yml` הישן:** הטריגר השעתי `cron: '7 * * * *'` הוסר (`workflow_dispatch` ידני בלבד).
+6. **טלמטריה כנה וסינון קשיח:** `http_status=0` → `ERR:NO_RESPONSE`, `>=400` → `ERR:HTTP_<code>` / `BLOCKED_<code>`, ו-`200` עם `raw=0` בלוחות פעילים → `EMPTY_200_SUSPECT`. נחסמים לפני ה-Inbox: `linkedin.com/in/`, Workday Talent Pools/Evergreen, `"3 years"` ללא `+`, `"experienced engineer"`/`"leading tasks"`, התמחויות שפגו (`Summer 2026`), תפקידי `FPA`/`Finance`/`Procurement`/`HR`/`Legal`, וכפילויות לפי LinkedIn ID + Amazon Numeric ID.
+7. **6 האתרים החסומים לענן נשארים אצל Gemini/Muse:** `Goozali`, `Jobify360`, `Rafael` ישיר, `IAI` ישיר, `MalamTeam` ו-`Indeed`.
